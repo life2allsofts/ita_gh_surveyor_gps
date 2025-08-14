@@ -1,0 +1,289 @@
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:ita_gh_surveyor_gps/models/feature.dart';
+import 'package:ita_gh_surveyor_gps/utils/colors.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class ControlPointsScreen extends StatefulWidget {
+  const ControlPointsScreen({super.key});
+
+  @override
+  State<ControlPointsScreen> createState() => _ControlPointsScreenState();
+}
+
+class _ControlPointsScreenState extends State<ControlPointsScreen> {
+  List<Feature> _controlPoints = [];
+  List<Feature> _filteredPoints = [];
+  final TextEditingController _searchController = TextEditingController();
+  bool _isLoading = false;
+  String _searchMessage = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadControlPoints();
+    _searchController.addListener(_filterPoints);
+  }
+
+  Future<void> _loadControlPoints() async {
+    setState(() {
+      _isLoading = true;
+      _searchMessage = '';
+    });
+
+    try {
+      final jsonString = await rootBundle.loadString('assets/control_points.geojson');
+      final jsonData = json.decode(jsonString);
+      final features = jsonData['features'] as List<dynamic>;
+      
+      final points = features.map((feature) {
+        final properties = Map<String, dynamic>.from(feature['properties']);
+        final geometry = feature['geometry'];
+        final coordinates = geometry['coordinates'] as List<dynamic>;
+        
+        return Feature(
+          id: properties['id'] ?? 'N/A',
+          lat: coordinates[1] as double,
+          lon: coordinates[0] as double,
+          town: properties['town'],
+          properties: properties,
+        );
+      }).toList();
+
+      setState(() {
+        _controlPoints = points;
+        _filteredPoints = points;
+        // Initialize card keys for scrolling
+        _cardKeys = List.generate(_controlPoints.length, (index) => GlobalKey());
+      });
+    } catch (e) {
+      setState(() => _searchMessage = 'Error loading points: ${e.toString()}');
+    } finally {
+      setState(() => _isLoading = false);
+    }
+  }
+
+  void _filterPoints() {
+    final query = _searchController.text.trim();
+    setState(() {
+      _filteredPoints = _controlPoints.where((point) => 
+        point.matchesQuery(query)).toList();
+      
+      _searchMessage = _filteredPoints.isEmpty && query.isNotEmpty
+          ? 'No points match "$query"'
+          : '';
+    });
+  }
+
+  List<String> _getSuggestions(String query) {
+    if (query.isEmpty) return [];
+    
+    final allSuggestions = <String>[];
+    final lowerQuery = query.toLowerCase();
+    
+    for (final point in _controlPoints) {
+      if (point.id.toLowerCase().contains(lowerQuery)) {
+        allSuggestions.add(point.id);
+      }
+      if (point.town != null && point.town!.toLowerCase().contains(lowerQuery)) {
+        allSuggestions.add(point.town!);
+      }
+    }
+
+    return allSuggestions.toSet().toList(); // Remove duplicates
+  }
+
+  void _searchAndScroll(String id) {
+    final index = _controlPoints.indexWhere((point) => point.id == id);
+    if (index != -1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Scrollable.ensureVisible(
+          _cardKeys[index].currentContext!,
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeInOut,
+        );
+      });
+    }
+  }
+
+  late List<GlobalKey> _cardKeys;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Control Point Navigator'),
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Autocomplete<String>(
+              optionsBuilder: (TextEditingValue textEditingValue) {
+                return _getSuggestions(textEditingValue.text);
+              },
+              onSelected: (String selection) {
+                _searchController.text = selection;
+                _searchAndScroll(selection);
+              },
+              fieldViewBuilder: (
+                BuildContext context,
+                TextEditingController controller,
+                FocusNode focusNode,
+                VoidCallback onFieldSubmitted,
+              ) {
+                return TextField(
+                  controller: controller,
+                  focusNode: focusNode,
+                  decoration: InputDecoration(
+                    labelText: 'Search by ID or Town',
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: IconButton(
+                      icon: const Icon(Icons.clear),
+                      onPressed: () {
+                        controller.clear();
+                        _filterPoints();
+                      },
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                );
+              },
+              optionsViewBuilder: (
+                BuildContext context,
+                AutocompleteOnSelected<String> onSelected,
+                Iterable<String> options,
+              ) {
+                return Align(
+                  alignment: Alignment.topLeft,
+                  child: Material(
+                    elevation: 4.0,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: 200,
+                        maxWidth: MediaQuery.of(context).size.width - 32,
+                      ),
+                      child: ListView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: options.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          final option = options.elementAt(index);
+                          return InkWell(
+                            onTap: () => onSelected(option),
+                            child: Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Text(option),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          if (_searchMessage.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                _searchMessage,
+                style: TextStyle(color: AppColors.errorRed),
+              ),
+            ),
+          Expanded(
+            child: _isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : _buildPointsList(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPointsList() {
+    if (_filteredPoints.isEmpty) {
+      return const Center(child: Text('No control points found'));
+    }
+
+    return ListView.builder(
+      itemCount: _filteredPoints.length,
+      itemBuilder: (context, index) {
+        final point = _filteredPoints[index];
+        
+        return Card(
+          key: _cardKeys[index],
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: ListTile(
+            leading: Icon(
+              point.properties['status'] == 'Damaged'
+                  ? Icons.warning
+                  : Icons.location_pin,
+              color: AppColors.darkRed,
+            ),
+            title: Text(point.id),
+            subtitle: Text(point.town ?? 'Unknown location'),
+            trailing: IconButton(
+              icon: const Icon(Icons.navigation),
+              onPressed: () => _launchMaps(point.lat, point.lon),
+            ),
+            onTap: () => _showPointDetails(point),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _launchMaps(double lat, double lon) async {
+    final uri = Uri.parse('https://www.google.com/maps?q=$lat,$lon');
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not launch maps')),
+      );
+    }
+  }
+
+  void _showPointDetails(Feature point) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(point.id),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Town: ${point.town ?? "N/A"}'),
+            Text('Lat: ${point.lat.toStringAsFixed(6)}'),
+            Text('Lon: ${point.lon.toStringAsFixed(6)}'),
+            if (point.properties.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              const Divider(),
+              const Text('Properties:'),
+              ...point.properties.entries.map(
+                (e) => Text('${e.key}: ${e.value}'),
+              ),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            child: const Text('Close'),
+            onPressed: () => Navigator.pop(ctx),
+          ),
+          TextButton(
+            child: const Text('Navigate'),
+            onPressed: () {
+              Navigator.pop(ctx);
+              _launchMaps(point.lat, point.lon);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}

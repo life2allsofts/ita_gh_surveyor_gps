@@ -1,0 +1,5224 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17513043825860827,
+          5.5882189833796785
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX/06/1(EX SMD HQ 37)",
+        "town": "EX SMD HQ 37",
+        "label": "SGGA EX/06/1",
+        "original_easting_ft": 1199669.571,
+        "original_northing_ft": 333455.777
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17531720853343138,
+          5.588359255552263
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX/06/2(EX SMD HQ 37)",
+        "town": "EX SMD HQ 37",
+        "label": "",
+        "original_easting_ft": 1199601.618,
+        "original_northing_ft": 333506.562
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17549732617125455,
+          5.588410875311387
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX/06/3(EX SMD HQ 37)",
+        "town": "EX SMD HQ 37",
+        "label": "SGGA EX/06/3",
+        "original_easting_ft": 1199536.128,
+        "original_northing_ft": 333525.194
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1752747324894835,
+          5.588717021124996
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX/06/4(EX SMD HQ 37)",
+        "town": "EX SMD HQ 37",
+        "label": "SGGA EX/06/4",
+        "original_easting_ft": 1199616.874,
+        "original_northing_ft": 333636.354
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17549454919003993,
+          5.588118335369695
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX/06/5(EX SMD HQ 37)",
+        "town": "EX SMD HQ 37",
+        "label": "SGGA EX/06/5",
+        "original_easting_ft": 1199537.286,
+        "original_northing_ft": 333419.084
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1751845977759172,
+          5.588238090431221
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX/06/6(EX SMD HQ 37)",
+        "town": "EX SMD HQ 37",
+        "label": "SGGA EX/06/6",
+        "original_easting_ft": 1199649.877,
+        "original_northing_ft": 333462.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0003114249640478288,
+          5.698946034267617
+        ]
+      },
+      "properties": {
+        "id": "GM 2(GREENWHICH MERIDIAN)",
+        "town": "GREENWHICH MERIDIAN",
+        "label": "GM 2",
+        "original_easting_ft": 1263366.46,
+        "original_northing_ft": 373720.119
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0003111052109443087,
+          5.699594388442387
+        ]
+      },
+      "properties": {
+        "id": "GM 3(GREENWHICH MERIDIAN)",
+        "town": "GREENWHICH MERIDIAN",
+        "label": "GM 3",
+        "original_easting_ft": 1263365.936,
+        "original_northing_ft": 373955.305
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.04124440961103204,
+          5.747669277987035
+        ]
+      },
+      "properties": {
+        "id": "GA 158/96/1(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "GA 158/96/1",
+        "original_easting_ft": 1278209.51,
+        "original_northing_ft": 391420.71
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.04172662472071402,
+          5.748234961690342
+        ]
+      },
+      "properties": {
+        "id": "GA 158/96/2(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "GA 158/96/2",
+        "original_easting_ft": 1278384.36,
+        "original_northing_ft": 391626.23
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.048476583851410425,
+          5.751743624870639
+        ]
+      },
+      "properties": {
+        "id": "GA 10/91/43(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "GA 10/91/43",
+        "original_easting_ft": 1280834.776,
+        "original_northing_ft": 392903.477
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.04601166446776823,
+          5.753084140348295
+        ]
+      },
+      "properties": {
+        "id": "GA 10/91/44(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "GA 10/91/44",
+        "original_easting_ft": 1279938.207,
+        "original_northing_ft": 393388.107
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.29347358933013146,
+          5.697578757528512
+        ]
+      },
+      "properties": {
+        "id": "GA 563/94/1(FISE)",
+        "town": "FISE",
+        "label": "GA 563/94/1",
+        "original_easting_ft": 1156610.24,
+        "original_northing_ft": 373066.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.29393097789944606,
+          5.6972807376247845
+        ]
+      },
+      "properties": {
+        "id": "GA 563/94/4(FISE)",
+        "town": "FISE",
+        "label": "GA 563/94/4",
+        "original_easting_ft": 1156444.17,
+        "original_northing_ft": 372957.97
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2933389636161895,
+          5.697329361625535
+        ]
+      },
+      "properties": {
+        "id": "GA 563/94/2(FISE)",
+        "town": "FISE",
+        "label": "GA 563/94/2",
+        "original_easting_ft": 1156659.27,
+        "original_northing_ft": 372975.87
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2983757868932251,
+          5.70403555893001
+        ]
+      },
+      "properties": {
+        "id": "GA 07/215/13(AMASAMAN)",
+        "town": "AMASAMAN",
+        "label": "GA 07/215/13",
+        "original_easting_ft": 1154826.07,
+        "original_northing_ft": 375406.08
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27651497238104544,
+          5.684390731503054
+        ]
+      },
+      "properties": {
+        "id": "GA 639/94/48(POKUASE)",
+        "town": "POKUASE",
+        "label": "GA 639/94/48",
+        "original_easting_ft": 1162778.53,
+        "original_northing_ft": 368290.38
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27678413646842526,
+          5.684224666343681
+        ]
+      },
+      "properties": {
+        "id": "GA 4156/06/134(ACP)",
+        "town": "ACP",
+        "label": "GA 4156/06/134",
+        "original_easting_ft": 1162680.796,
+        "original_northing_ft": 368230.023
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12186171239188208,
+          5.814811967577196
+        ]
+      },
+      "properties": {
+        "id": "GA 203/99/CP2(OYIBI)",
+        "town": "OYIBI",
+        "label": "GA 203/99/CP2",
+        "original_easting_ft": 1218905.07,
+        "original_northing_ft": 415676.08
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12101298897864042,
+          5.817599148443417
+        ]
+      },
+      "properties": {
+        "id": "GA 203/99/CP3(OYIBI)",
+        "town": "OYIBI",
+        "label": "GA 203/99/CP3",
+        "original_easting_ft": 1219211.85,
+        "original_northing_ft": 416687.56
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1207245679322444,
+          5.81934709496888
+        ]
+      },
+      "properties": {
+        "id": "GA 203/99/CP4(OYIBI)",
+        "town": "OYIBI",
+        "label": "GA 203/99/CP4",
+        "original_easting_ft": 1219315.65,
+        "original_northing_ft": 417321.76
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.11955586145178991,
+          5.818502171867708
+        ]
+      },
+      "properties": {
+        "id": "GA 203/99/3(?????????????)",
+        "town": "OYIBI",
+        "label": "GA 203/99/3",
+        "original_easting_ft": 1219740.73,
+        "original_northing_ft": 417015.94
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12463146990644391,
+          5.806066090233943
+        ]
+      },
+      "properties": {
+        "id": "GA 189/96/1(BIBLE COLL.)",
+        "town": "BIBLE COLL.",
+        "label": "GA 189/96/1",
+        "original_easting_ft": 1217903.69,
+        "original_northing_ft": 412502.11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1234972920952613,
+          5.807913190843496
+        ]
+      },
+      "properties": {
+        "id": "GA 189/96/4(BIBLE COLL.)",
+        "town": "BIBLE COLL.",
+        "label": "GA 189/96/4",
+        "original_easting_ft": 1218314.72,
+        "original_northing_ft": 413172.75
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12390491749614685,
+          5.806029539338702
+        ]
+      },
+      "properties": {
+        "id": "GA 189/96/2(BIBLE COLL.)",
+        "town": "BIBLE COLL.",
+        "label": "GA 189/96/2",
+        "original_easting_ft": 1218167.68,
+        "original_northing_ft": 412489.26
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12376153708064694,
+          5.8066935540129325
+        ]
+      },
+      "properties": {
+        "id": "GA 189/96/3(BIBLE COLL.)",
+        "town": "BIBLE COLL.",
+        "label": "GA 189/96/3",
+        "original_easting_ft": 1218219.4,
+        "original_northing_ft": 412730.2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.16254084565481514,
+          5.722605672545643
+        ]
+      },
+      "properties": {
+        "id": "GA 712/99/1(FAFRAHA)",
+        "town": "FAFRAHA",
+        "label": "GA 712/99/1",
+        "original_easting_ft": 1204175.05,
+        "original_northing_ft": 382207.86
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.162017636090633,
+          5.723772451707644
+        ]
+      },
+      "properties": {
+        "id": "GA 712/99/4(FAFRAHA)",
+        "town": "FAFRAHA",
+        "label": "GA 712/99/4",
+        "original_easting_ft": 1204364.55,
+        "original_northing_ft": 382631.36
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15237984334563348,
+          5.731889329748755
+        ]
+      },
+      "properties": {
+        "id": "GA 964/04/1(FAFRAHA)",
+        "town": "FAFRAHA",
+        "label": "GA 964/04/1",
+        "original_easting_ft": 1207862.26,
+        "original_northing_ft": 385580.72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15210106186318617,
+          5.731812358380694
+        ]
+      },
+      "properties": {
+        "id": "GA 964/04/2(FAFRAHA)",
+        "town": "FAFRAHA",
+        "label": "GA 964/04/2",
+        "original_easting_ft": 1207963.6,
+        "original_northing_ft": 385552.95
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1523492947918685,
+          5.731311303911913
+        ]
+      },
+      "properties": {
+        "id": "GA 964/04/3(FAFRAHA)",
+        "town": "FAFRAHA",
+        "label": "GA 964/04/3",
+        "original_easting_ft": 1207873.67,
+        "original_northing_ft": 385371.07
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2852765905647827,
+          5.5698509668877225
+        ]
+      },
+      "properties": {
+        "id": "GA 16/93/1(MALLAM JUNC.)",
+        "town": "MALLAM JUNC.",
+        "label": "GA 16/93/1",
+        "original_easting_ft": 1159645.54,
+        "original_northing_ft": 326741.04
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2863023119505663,
+          5.56911981727399
+        ]
+      },
+      "properties": {
+        "id": "GA 16/93/2(MALLAM JUNC.)",
+        "town": "MALLAM JUNC.",
+        "label": "GA 16/93/2",
+        "original_easting_ft": 1159273.06,
+        "original_northing_ft": 326475.39
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2846693797364915,
+          5.570333501672446
+        ]
+      },
+      "properties": {
+        "id": "GA 28/92/CP12(MALLAM JUNC.)",
+        "town": "MALLAM JUNC.",
+        "label": "GA 28/92/CP12",
+        "original_easting_ft": 1159866.02,
+        "original_northing_ft": 326916.33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.28619973014108496,
+          5.5695498957662615
+        ]
+      },
+      "properties": {
+        "id": "GA 08/221/2A(MALLAM JUNC.)",
+        "town": "MALLAM JUNC.",
+        "label": "GA 08/221/2A",
+        "original_easting_ft": 1159310.155,
+        "original_northing_ft": 326631.431
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2908777641947051,
+          5.566716327017132
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/221/69(MALLAM JUNC.)",
+        "town": "MALLAM JUNC.",
+        "label": "SGGA 08/221/69",
+        "original_easting_ft": 1157611.148,
+        "original_northing_ft": 325601.605
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2915965624138106,
+          5.5649695305456195
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/221/70(MALLAM JUNC.)",
+        "town": "MALLAM JUNC.",
+        "label": "SGGA 08/221/70",
+        "original_easting_ft": 1157350.658,
+        "original_northing_ft": 324967.703
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.29075719510635833,
+          5.566939657912541
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/221/71A(MALLAM JUNC.)",
+        "town": "MALLAM JUNC.",
+        "label": "SGGA 08/221/71A",
+        "original_easting_ft": 1157654.872,
+        "original_northing_ft": 325682.663
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3035044271614909,
+          5.5854518333072445
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/219/201(MALLAM JUNC.)",
+        "town": "MALLAM JUNC.",
+        "label": "SGGA 08/219/201",
+        "original_easting_ft": 1153013.92,
+        "original_northing_ft": 332391.77
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3022828598791115,
+          5.581630982767818
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/219/220(MALLAM JUNC.)",
+        "town": "MALLAM JUNC.",
+        "label": "SGGA 08/219/220",
+        "original_easting_ft": 1153459.53,
+        "original_northing_ft": 331006.42
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14838752226065977,
+          5.687596786682861
+        ]
+      },
+      "properties": {
+        "id": "SGE 13/73/20(ASHALE BOTWE)",
+        "town": "ASHALE BOTWE",
+        "label": "SGE 13/73/20",
+        "original_easting_ft": 1209336.68,
+        "original_northing_ft": 369516.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14853933068861552,
+          5.686088360507714
+        ]
+      },
+      "properties": {
+        "id": "SGE 13/73/21(ASHALE BOTWE)",
+        "town": "ASHALE BOTWE",
+        "label": "SGE 13/73/21",
+        "original_easting_ft": 1209282.32,
+        "original_northing_ft": 368969.47
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1485000165394879,
+          5.686325063800594
+        ]
+      },
+      "properties": {
+        "id": "GA /019/71/53(ASHALE BOTWE)",
+        "town": "ASHALE BOTWE",
+        "label": "GA /019/71/53",
+        "original_easting_ft": 1209296.48,
+        "original_northing_ft": 369055.35
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14643178995989334,
+          5.685851133092695
+        ]
+      },
+      "properties": {
+        "id": "GA /019/71/9(ASHALE BOTWE)",
+        "town": "ASHALE BOTWE",
+        "label": "GA /019/71/9",
+        "original_easting_ft": 1210048.31,
+        "original_northing_ft": 368884.55
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1250646350473928,
+          5.677491229967025
+        ]
+      },
+      "properties": {
+        "id": "GA /019/70/13(ASHALE BOTWE)",
+        "town": "ASHALE BOTWE",
+        "label": "GA /019/70/13",
+        "original_easting_ft": 1217817.57,
+        "original_northing_ft": 365863.764
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1474716044053878,
+          5.683654906311058
+        ]
+      },
+      "properties": {
+        "id": "GA /019/70/43(ASHALE BOTWE)",
+        "town": "ASHALE BOTWE",
+        "label": "GA /019/70/43",
+        "original_easting_ft": 1209671.624,
+        "original_northing_ft": 368087.359
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.10662785595440662,
+          5.721581722288171
+        ]
+      },
+      "properties": {
+        "id": "GA 956/01/11(PRAMPRAM)",
+        "town": "PRAMPRAM",
+        "label": "GA 956/01/11",
+        "original_easting_ft": 1301986.567,
+        "original_northing_ft": 382001.895
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.10589590789909643,
+          5.72163983869017
+        ]
+      },
+      "properties": {
+        "id": "GA 956/01/12(PRAMPRAM)",
+        "town": "PRAMPRAM",
+        "label": "GA 956/01/12",
+        "original_easting_ft": 1301720.539,
+        "original_northing_ft": 382022.465
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.1102840971956723,
+          5.719737456897487
+        ]
+      },
+      "properties": {
+        "id": "GA 956/01/9(PRAMPRAM)",
+        "town": "PRAMPRAM",
+        "label": "GA 956/01/9",
+        "original_easting_ft": 1303316.526,
+        "original_northing_ft": 381335.439
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.10718030116949946,
+          5.72142827282213
+        ]
+      },
+      "properties": {
+        "id": "GA 956/01/10(PRAMPRAM)",
+        "town": "PRAMPRAM",
+        "label": "GA 956/01/10",
+        "original_easting_ft": 1302187.431,
+        "original_northing_ft": 381946.617
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.008999960714921047,
+          5.7884803829627565
+        ]
+      },
+      "properties": {
+        "id": "GA 1428/05/19(HACKMAN AFIE.)",
+        "town": "HACKMAN AFIE.",
+        "label": "GA 1428/05/19",
+        "original_easting_ft": 1259926.495,
+        "original_northing_ft": 406192.233
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.005901416146600073,
+          5.8012729905734535
+        ]
+      },
+      "properties": {
+        "id": "GA 1428/05/17(HACKMAN AFIE.)",
+        "town": "HACKMAN AFIE.",
+        "label": "GA 1428/05/17",
+        "original_easting_ft": 1265332.56,
+        "original_northing_ft": 410842.207
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.014116489166229396,
+          5.683658783977231
+        ]
+      },
+      "properties": {
+        "id": "GA 22/93/018/63/1(TEMA MOTORWAY)",
+        "town": "TEMA MOTORWAY",
+        "label": "GA 22/93/018/63/1",
+        "original_easting_ft": 1258132.85,
+        "original_northing_ft": 368165.77
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.014047768839295302,
+          5.682531997012081
+        ]
+      },
+      "properties": {
+        "id": "GA 018/63/37(TEMA MOTORWAY)",
+        "town": "TEMA MOTORWAY",
+        "label": "GA 018/63/37",
+        "original_easting_ft": 1258158.52,
+        "original_northing_ft": 367757.08
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.013407835499773925,
+          5.681895851752188
+        ]
+      },
+      "properties": {
+        "id": "GA 018/63/2(TEMA MOTORWAY)",
+        "town": "TEMA MOTORWAY",
+        "label": "GA 018/63/2",
+        "original_easting_ft": 1258391.47,
+        "original_northing_ft": 367526.72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.012177158265639046,
+          5.678823327577372
+        ]
+      },
+      "properties": {
+        "id": "GA 018/63/3(TEMA MOTORWAY)",
+        "town": "TEMA MOTORWAY",
+        "label": "GA 018/63/3",
+        "original_easting_ft": 1258840.61,
+        "original_northing_ft": 366412.95
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.011556046857806323,
+          5.677253712085366
+        ]
+      },
+      "properties": {
+        "id": "GA 018/63/4(TEMA MOTORWAY)",
+        "town": "TEMA MOTORWAY",
+        "label": "GA 018/63/4",
+        "original_easting_ft": 1259067.3,
+        "original_northing_ft": 365843.97
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.012357946365691085,
+          5.679291655447087
+        ]
+      },
+      "properties": {
+        "id": "GA 018/63/55(TEMA MOTORWAY)",
+        "town": "TEMA MOTORWAY",
+        "label": "GA 018/63/55",
+        "original_easting_ft": 1258774.62,
+        "original_northing_ft": 366582.72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.013048998138712601,
+          5.681013812705257
+        ]
+      },
+      "properties": {
+        "id": "GA 018/63/49(TEMA MOTORWAY)",
+        "town": "TEMA MOTORWAY",
+        "label": "GA 018/63/49",
+        "original_easting_ft": 1258522.42,
+        "original_northing_ft": 367206.99
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.10149010566579306,
+          5.879052999549995
+        ]
+      },
+      "properties": {
+        "id": "GA 6/90/69(DODOWA)",
+        "town": "DODOWA",
+        "label": "GA 6/90/69",
+        "original_easting_ft": 1226269.12,
+        "original_northing_ft": 438990.16
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.10371022775123577,
+          5.879826688467076
+        ]
+      },
+      "properties": {
+        "id": "GA 6/90/68(DODOWA)",
+        "town": "DODOWA",
+        "label": "GA 6/90/68",
+        "original_easting_ft": 1225462.16,
+        "original_northing_ft": 439269.51
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.10080459251732371,
+          5.878475875533909
+        ]
+      },
+      "properties": {
+        "id": "GA 1240/98/8(DODOWA)",
+        "town": "DODOWA",
+        "label": "GA 1240/98/8",
+        "original_easting_ft": 1226518.485,
+        "original_northing_ft": 438781.217
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.1461885443770452,
+          5.729735068508113
+        ]
+      },
+      "properties": {
+        "id": "GCS EP 14/55/3(OLD NINGO)",
+        "town": "OLD NINGO",
+        "label": "GCS EP 14/55/3",
+        "original_easting_ft": 1316356.98,
+        "original_northing_ft": 384987.79
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.14461420121302282,
+          5.7292646260615765
+        ]
+      },
+      "properties": {
+        "id": "GCS EP 14/55/4(OLD NINGO)",
+        "town": "OLD NINGO",
+        "label": "GCS EP 14/55/4",
+        "original_easting_ft": 1315785.21,
+        "original_northing_ft": 384815.99
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2709872674863709,
+          5.665165754159723
+        ]
+      },
+      "properties": {
+        "id": "SGGA 07/212/22(OLD NINGO)",
+        "town": "OLD NINGO",
+        "label": "SGGA 07/212/22",
+        "original_easting_ft": 1164795.972,
+        "original_northing_ft": 361319.666
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14576435338427746,
+          5.774961322260038
+        ]
+      },
+      "properties": {
+        "id": "SGE 11/70/7(AMRAHIA)",
+        "town": "AMRAHIA",
+        "label": "SGE 11/70/7",
+        "original_easting_ft": 1210242.73,
+        "original_northing_ft": 401207.76
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14610030452898348,
+          5.771903377419708
+        ]
+      },
+      "properties": {
+        "id": "SGE 11/70/6(AMRAHIA)",
+        "town": "AMRAHIA",
+        "label": "SGE 11/70/6",
+        "original_easting_ft": 1210122.33,
+        "original_northing_ft": 400098.37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14439611500821642,
+          5.766552700649305
+        ]
+      },
+      "properties": {
+        "id": "SGE 11/70/5(AMRAHIA)",
+        "town": "AMRAHIA",
+        "label": "SGE 11/70/5",
+        "original_easting_ft": 1210744.44,
+        "original_northing_ft": 398158.45
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14322092163113895,
+          5.769594400124416
+        ]
+      },
+      "properties": {
+        "id": "SGGA 019/90/7(AMRAHIA)",
+        "town": "AMRAHIA",
+        "label": "SGGA 019/90/7",
+        "original_easting_ft": 1211169.778,
+        "original_northing_ft": 399262.406
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14666905598444474,
+          5.787792767914234
+        ]
+      },
+      "properties": {
+        "id": "SGGA 824/02/2(AMRAHIA)",
+        "town": "AMRAHIA",
+        "label": "SGGA 824/02/2",
+        "original_easting_ft": 1209907.036,
+        "original_northing_ft": 405861.612
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.13963916581506133,
+          5.783614299067109
+        ]
+      },
+      "properties": {
+        "id": "SGGA 824/02/8(AMRAHIA)",
+        "town": "AMRAHIA",
+        "label": "SGGA 824/02/8",
+        "original_easting_ft": 1212463.485,
+        "original_northing_ft": 404349.807
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.124058195574335,
+          5.65356307225991
+        ]
+      },
+      "properties": {
+        "id": "SGGA 935/01/1(ADGIRIGANO)",
+        "town": "ADGIRIGANO",
+        "label": "SGGA 935/01/1",
+        "original_easting_ft": 1218196.41,
+        "original_northing_ft": 357184.85
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.12365366910989578,
+          5.653729059348112
+        ]
+      },
+      "properties": {
+        "id": "SGGA 935/01/4(ADGIRIGANO)",
+        "town": "ADGIRIGANO",
+        "label": "SGGA 935/01/4",
+        "original_easting_ft": 1218343.33,
+        "original_northing_ft": 357245.28
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0020988289053913436,
+          5.789126940125723
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX 99/CP2(AFIENYA)",
+        "town": "AFIENYA",
+        "label": "SGGA EX 99/CP2",
+        "original_easting_ft": 1263958.732,
+        "original_northing_ft": 406433.843
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0023770799587981384,
+          5.7905954068134475
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX 99/CP1(AFIENYA)",
+        "town": "AFIENYA",
+        "label": "SGGA EX 99/CP1",
+        "original_easting_ft": 1264058.892,
+        "original_northing_ft": 406966.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.280188168254982,
+          5.68303522603501
+        ]
+      },
+      "properties": {
+        "id": "SGGA 07/213/47(POKUASE RAIL)",
+        "town": "POKUASE RAIL",
+        "label": "SGGA 07/213/47",
+        "original_easting_ft": 1161444.37,
+        "original_northing_ft": 367797.05
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27954494978130445,
+          5.6829560157142245
+        ]
+      },
+      "properties": {
+        "id": "SGGA 07/213/48(POKUASE RAIL)",
+        "town": "POKUASE RAIL",
+        "label": "SGGA 07/213/48",
+        "original_easting_ft": 1161678.14,
+        "original_northing_ft": 367768.61
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27750070062472537,
+          5.682259036384136
+        ]
+      },
+      "properties": {
+        "id": "SGGA 07/213/49(POKUASE RAIL)",
+        "town": "POKUASE RAIL",
+        "label": "SGGA 07/213/49",
+        "original_easting_ft": 1162421.3,
+        "original_northing_ft": 367516.73
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2937759569502447,
+          5.718178156167772
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9215/06/1(AFIAMAN)",
+        "town": "AFIAMAN",
+        "label": "SGGA 9215/06/1",
+        "original_easting_ft": 1156491.208,
+        "original_northing_ft": 380537.87
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2938408310166554,
+          5.717914172832925
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9215/06/2(AFIAMAN)",
+        "town": "AFIAMAN",
+        "label": "SGGA 9215/06/2",
+        "original_easting_ft": 1156467.753,
+        "original_northing_ft": 380442.09
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2942524860236579,
+          5.71731285049729
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9215/06/3(AFIAMAN)",
+        "town": "AFIAMAN",
+        "label": "SGGA 9215/06/3",
+        "original_easting_ft": 1156318.442,
+        "original_northing_ft": 380223.797
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17265600652107368,
+          5.7186505013712745
+        ]
+      },
+      "properties": {
+        "id": "SGE 33/65/6(PANTANG JUNC.)",
+        "town": "PANTANG JUNC.",
+        "label": "SGE 33/65/6",
+        "original_easting_ft": 1200501.6,
+        "original_northing_ft": 380767.89
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.20066707187672334,
+          5.707996964656582
+        ]
+      },
+      "properties": {
+        "id": "SGE 33/65/11(PANTANG JUNC.)",
+        "town": "PANTANG JUNC.",
+        "label": "SGE 33/65/11",
+        "original_easting_ft": 1190328.65,
+        "original_northing_ft": 376889.2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1987995418464178,
+          5.70302069302798
+        ]
+      },
+      "properties": {
+        "id": "SGE 33/65/12(PANTANG JUNC.)",
+        "town": "PANTANG JUNC.",
+        "label": "SGE 33/65/12",
+        "original_easting_ft": 1191009.77,
+        "original_northing_ft": 375085.13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.20696191225280008,
+          5.730133121060973
+        ]
+      },
+      "properties": {
+        "id": "GA 05/134/9(ABOKOBI)",
+        "town": "ABOKOBI",
+        "label": "GA 05/134/9",
+        "original_easting_ft": 1188030.2,
+        "original_northing_ft": 384915.34
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1228450020022374,
+          5.639236844687748
+        ]
+      },
+      "properties": {
+        "id": "SGGA  7/89/106(SPINTEX RD)",
+        "town": "SPINTEX RD",
+        "label": "SGGA  7/89/106",
+        "original_easting_ft": 1218645.13,
+        "original_northing_ft": 351988.96
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.09353775501527133,
+          5.630933593834519
+        ]
+      },
+      "properties": {
+        "id": "SGGA 22/93/018/18/10(COMM. 18)",
+        "town": "COMM. 18",
+        "label": "SGGA 22/93/018/18/10",
+        "original_easting_ft": 1229300.79,
+        "original_northing_ft": 348993.39
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.09145497667409147,
+          5.629546688071063
+        ]
+      },
+      "properties": {
+        "id": "GA 018/18/11(COMM. 18)",
+        "town": "COMM. 18",
+        "label": "GA 018/18/11",
+        "original_easting_ft": 1230058.52,
+        "original_northing_ft": 348491.49
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.10153263807747595,
+          5.642891485316009
+        ]
+      },
+      "properties": {
+        "id": "SGGA 831/95/1(J/W AREA)",
+        "town": "J/W AREA",
+        "label": "SGGA 831/95/1",
+        "original_easting_ft": 1226388.52,
+        "original_northing_ft": 353326.41
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3857141167059676,
+          5.53258509289234
+        ]
+      },
+      "properties": {
+        "id": "SGGA /09/257/12(TUBA JUNC.)",
+        "town": "TUBA JUNC.",
+        "label": "SGGA /09/257/12",
+        "original_easting_ft": 1123155.698,
+        "original_northing_ft": 313183.332
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.38467641345390335,
+          5.534980028094197
+        ]
+      },
+      "properties": {
+        "id": "SGGA /09/257/10(TUBA JUNC.)",
+        "town": "TUBA JUNC.",
+        "label": "SGGA /09/257/10",
+        "original_easting_ft": 1123531.97,
+        "original_northing_ft": 314052.383
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.38505480876615916,
+          5.534066651189581
+        ]
+      },
+      "properties": {
+        "id": "SGGA /09/257/11(TUBA JUNC.)",
+        "town": "TUBA JUNC.",
+        "label": "SGGA /09/257/11",
+        "original_easting_ft": 1123394.779,
+        "original_northing_ft": 313720.952
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3863350595525159,
+          5.531141438936013
+        ]
+      },
+      "properties": {
+        "id": "SGGA /09/257/13(TUBA JUNC.)",
+        "town": "TUBA JUNC.",
+        "label": "SGGA /09/257/13",
+        "original_easting_ft": 1122930.546,
+        "original_northing_ft": 312659.475
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.38198624676299453,
+          5.544104656785555
+        ]
+      },
+      "properties": {
+        "id": "SGGA /09/257/3(TUBA JUNC.)",
+        "town": "TUBA JUNC.",
+        "label": "SGGA /09/257/3",
+        "original_easting_ft": 1124506.309,
+        "original_northing_ft": 317362.971
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.22865614307236357,
+          5.612136105089624
+        ]
+      },
+      "properties": {
+        "id": "SGGA  ACH. 11/01/GPS 1(ACH. OVER HD.)",
+        "town": "ACH. OVER HD.",
+        "label": "SGGA  ACH. 11/01/GPS 1",
+        "original_easting_ft": 1180204.375,
+        "original_northing_ft": 342104.607
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.22862452689293472,
+          5.611979670106151
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1/88/04/51/1(ACH. OVER HD.)",
+        "town": "ACH. OVER HD.",
+        "label": "SGGA 1/88/04/51/1",
+        "original_easting_ft": 1180215.94,
+        "original_northing_ft": 342047.88
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.24436178913158696,
+          5.6242888075181
+        ]
+      },
+      "properties": {
+        "id": "SGGA 437/95/2(HOTEL DE JOKK)",
+        "town": "HOTEL DE JOKK",
+        "label": "SGGA 437/95/2",
+        "original_easting_ft": 1174490.78,
+        "original_northing_ft": 346505.184
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.24442682363789373,
+          5.624329421733933
+        ]
+      },
+      "properties": {
+        "id": "SGGA 437/95/3(HOTEL DE JOKK)",
+        "town": "HOTEL DE JOKK",
+        "label": "SGGA 437/95/3",
+        "original_easting_ft": 1174467.126,
+        "original_northing_ft": 346519.885
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2905608249602824,
+          5.598533376078797
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1/88/08/233/2A(ABLEKUMA RD)",
+        "town": "ABLEKUMA RD",
+        "label": "SGGA 1/88/08/233/2A",
+        "original_easting_ft": 1157712.439,
+        "original_northing_ft": 337142.259
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.297048234340321,
+          5.610357416659107
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1/88/08/233/13(ABLEKUMA RD)",
+        "town": "ABLEKUMA RD",
+        "label": "SGGA 1/88/08/233/13",
+        "original_easting_ft": 1155349.556,
+        "original_northing_ft": 341428.176
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.297971037491407,
+          5.610323180408679
+        ]
+      },
+      "properties": {
+        "id": "08/233/14(ABLEKUMA RD)",
+        "town": "ABLEKUMA RD",
+        "label": "08/233/14",
+        "original_easting_ft": 1155014.2,
+        "original_northing_ft": 341415.356
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.29815738847380796,
+          5.610427160558978
+        ]
+      },
+      "properties": {
+        "id": "SGGA 74/04/1(ABLEKUMA RD)",
+        "town": "ABLEKUMA RD",
+        "label": "SGGA 74/04/1",
+        "original_easting_ft": 1154946.43,
+        "original_northing_ft": 341452.99
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2724235416297304,
+          5.651047589453528
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1/88/07/203A/8(ASOFA)",
+        "town": "ASOFA",
+        "label": "SGGA 1/88/07/203A/8",
+        "original_easting_ft": 1164280.45,
+        "original_northing_ft": 356198.11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2732199177122464,
+          5.6544557602630166
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1/88/07/203A/33(ASOFA)",
+        "town": "ASOFA",
+        "label": "SGGA 1/88/07/203A/33",
+        "original_easting_ft": 1163989.5,
+        "original_northing_ft": 357433.95
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3035044271614909,
+          5.5854518333072445
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/219/201(ASOFA)",
+        "town": "ASOFA",
+        "label": "SGGA 08/219/201",
+        "original_easting_ft": 1153013.92,
+        "original_northing_ft": 332391.77
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2994303211060856,
+          5.578703138357677
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/219/245(ASOFA)",
+        "town": "ASOFA",
+        "label": "SGGA 08/219/245",
+        "original_easting_ft": 1154497.53,
+        "original_northing_ft": 329945.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.10137859096116386,
+          5.635316870015035
+        ]
+      },
+      "properties": {
+        "id": "SGGA 222/04/5(KPOGAS SPINTEX)",
+        "town": "KPOGAS SPINTEX",
+        "label": "SGGA 222/04/5",
+        "original_easting_ft": 1226448.739,
+        "original_northing_ft": 350578.94
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.10154457574372044,
+          5.634682194671121
+        ]
+      },
+      "properties": {
+        "id": "SGGA 222/04/6(KPOGAS SPINTEX)",
+        "town": "KPOGAS SPINTEX",
+        "label": "SGGA 222/04/6",
+        "original_easting_ft": 1226388.77,
+        "original_northing_ft": 350348.63
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2412901917026426,
+          5.676359909182952
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1/88/06/175/8(KWABENYA)",
+        "town": "KWABENYA",
+        "label": "SGGA 1/88/06/175/8",
+        "original_easting_ft": 1175582.44,
+        "original_northing_ft": 365393.84
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.24107306203478476,
+          5.677922427602342
+        ]
+      },
+      "properties": {
+        "id": "SGGA 258/95/3(KWABENYA)",
+        "town": "KWABENYA",
+        "label": "SGGA 258/95/3",
+        "original_easting_ft": 1175660.6,
+        "original_northing_ft": 365960.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2407588688360623,
+          5.673219241206128
+        ]
+      },
+      "properties": {
+        "id": "SGGA 06/171/30(ASHONGMAN)",
+        "town": "ASHONGMAN",
+        "label": "SGGA 06/171/30",
+        "original_easting_ft": 1175777.01,
+        "original_northing_ft": 364254.91
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.156111004838626,
+          5.7365922789510755
+        ]
+      },
+      "properties": {
+        "id": "SGGA 334/96/1(FOSTER HOME JUNC)",
+        "town": "FOSTER HOME JUNC",
+        "label": "SGGA 334/96/1",
+        "original_easting_ft": 1206503.986,
+        "original_northing_ft": 387284.613
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15636090931970115,
+          5.735754824354379
+        ]
+      },
+      "properties": {
+        "id": "SGGA 019/88/1(FOSTER HOME JUNC)",
+        "town": "FOSTER HOME JUNC",
+        "label": "SGGA 019/88/1",
+        "original_easting_ft": 1206413.628,
+        "original_northing_ft": 386980.711
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.162017636090633,
+          5.723772451707644
+        ]
+      },
+      "properties": {
+        "id": "SGGA 712/99/4(ROCKSHELL FRAFRAHA)",
+        "town": "ROCKSHELL FRAFRAHA",
+        "label": "SGGA 712/99/4",
+        "original_easting_ft": 1204364.55,
+        "original_northing_ft": 382631.36
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.16254084565481514,
+          5.722605672545643
+        ]
+      },
+      "properties": {
+        "id": "SGGA 712/99/1(ROCKSHELL FRAFRAHA)",
+        "town": "ROCKSHELL FRAFRAHA",
+        "label": "SGGA 712/99/1",
+        "original_easting_ft": 1204175.05,
+        "original_northing_ft": 382207.86
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.09806461443780695,
+          5.7281276788459135
+        ]
+      },
+      "properties": {
+        "id": "SGGA 429/04/1(KATAMANSO)",
+        "town": "KATAMANSO",
+        "label": "SGGA 429/04/1",
+        "original_easting_ft": 1227600.66,
+        "original_northing_ft": 384246.34
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.10576495875382237,
+          5.728142697626928
+        ]
+      },
+      "properties": {
+        "id": "SGGA 429/04/4(KATAMANSO)",
+        "town": "KATAMANSO",
+        "label": "SGGA 429/04/4",
+        "original_easting_ft": 1224802.58,
+        "original_northing_ft": 384247.41
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.26017584739892474,
+          5.558807426103053
+        ]
+      },
+      "properties": {
+        "id": "GA 04/59/42(DANSOMAN)",
+        "town": "DANSOMAN",
+        "label": "GA 04/59/42",
+        "original_easting_ft": 1168773.5,
+        "original_northing_ft": 322746.6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3007749435580009,
+          5.563298306736327
+        ]
+      },
+      "properties": {
+        "id": "GA 08/221/56(MAC'THY  HILL)",
+        "town": "MAC'THY  HILL",
+        "label": "GA 08/221/56",
+        "original_easting_ft": 1154015.453,
+        "original_northing_ft": 324357.553
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.32090168141668163,
+          5.753451751414641
+        ]
+      },
+      "properties": {
+        "id": "SGGA 841/97/1(MEDIE)",
+        "town": "MEDIE",
+        "label": "SGGA 841/97/1",
+        "original_easting_ft": 1146619.7,
+        "original_northing_ft": 393320.24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.31958425934174856,
+          5.75369558122936
+        ]
+      },
+      "properties": {
+        "id": "SGGA 841/97/2(MEDIE)",
+        "town": "MEDIE",
+        "label": "SGGA 841/97/2",
+        "original_easting_ft": 1147098.26,
+        "original_northing_ft": 393409.25
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3181799675816932,
+          5.753945148863347
+        ]
+      },
+      "properties": {
+        "id": "SGGA 841/97/3(MEDIE)",
+        "town": "MEDIE",
+        "label": "SGGA 841/97/3",
+        "original_easting_ft": 1147608.38,
+        "original_northing_ft": 393500.38
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.08799467118766406,
+          5.890330289924632
+        ]
+      },
+      "properties": {
+        "id": "GCS EP 9/33/12(DODOWA)",
+        "town": "DODOWA",
+        "label": "GCS EP 9/33/12",
+        "original_easting_ft": 1231164.98,
+        "original_northing_ft": 443088.78
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.10320022990500158,
+          5.734447355436806
+        ]
+      },
+      "properties": {
+        "id": "GCG EP12/48/12(DODOWA)",
+        "town": "DODOWA",
+        "label": "GCG EP12/48/12",
+        "original_easting_ft": 1300732.01,
+        "original_northing_ft": 386666.58
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.37048218905312924,
+          5.661096081356906
+        ]
+      },
+      "properties": {
+        "id": "SGGA 498/99/1(ASHALAJA)",
+        "town": "ASHALAJA",
+        "label": "SGGA 498/99/1",
+        "original_easting_ft": 1128642.07,
+        "original_northing_ft": 359801.24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3695773248923861,
+          5.661726097973627
+        ]
+      },
+      "properties": {
+        "id": "SGGA 498/99/2(ASHALAJA)",
+        "town": "ASHALAJA",
+        "label": "SGGA 498/99/2",
+        "original_easting_ft": 1128970.64,
+        "original_northing_ft": 360030.11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3692336840485683,
+          5.661308062715635
+        ]
+      },
+      "properties": {
+        "id": "SGGA 498/99/3(ASHALAJA)",
+        "town": "ASHALAJA",
+        "label": "SGGA 498/99/3",
+        "original_easting_ft": 1129095.68,
+        "original_northing_ft": 359878.62
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3701288409938676,
+          5.660671336482245
+        ]
+      },
+      "properties": {
+        "id": "SGGA 498/99/4(ASHALAJA)",
+        "town": "ASHALAJA",
+        "label": "SGGA 498/99/4",
+        "original_easting_ft": 1128770.64,
+        "original_northing_ft": 359647.32
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0004900725497683449,
+          5.7791006001564815
+        ]
+      },
+      "properties": {
+        "id": "SGGA 41/2000/1(AFIENYA)",
+        "town": "AFIENYA",
+        "label": "SGGA 41/2000/1",
+        "original_easting_ft": 1263380.605,
+        "original_northing_ft": 402795.813
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0007134033266975828,
+          5.777896395032519
+        ]
+      },
+      "properties": {
+        "id": "SGGA 41/2000/3(AFIENYA)",
+        "town": "AFIENYA",
+        "label": "SGGA 41/2000/3",
+        "original_easting_ft": 1263462.52,
+        "original_northing_ft": 402359.137
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0001683172677790644,
+          5.778032392146306
+        ]
+      },
+      "properties": {
+        "id": "SGGA 41/2000/4(B4  BARRIER)",
+        "town": "B4  BARRIER",
+        "label": "SGGA 41/2000/4",
+        "original_easting_ft": 1263264.377,
+        "original_northing_ft": 402408.121
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.31795999159140137,
+          5.749149659271511
+        ]
+      },
+      "properties": {
+        "id": "SGGA 835/01/1(NKUNTUNSE)",
+        "town": "NKUNTUNSE",
+        "label": "SGGA 835/01/1",
+        "original_easting_ft": 1147690.38,
+        "original_northing_ft": 391761.08
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3177715255358622,
+          5.749673895671471
+        ]
+      },
+      "properties": {
+        "id": "SGGA 835/01/2(NKUNTUNSE)",
+        "town": "NKUNTUNSE",
+        "label": "SGGA 835/01/2",
+        "original_easting_ft": 1147758.63,
+        "original_northing_ft": 391951.31
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.31802949338149983,
+          5.749698492935348
+        ]
+      },
+      "properties": {
+        "id": "SGGA 835/01/4(NKUNTUNSE)",
+        "town": "NKUNTUNSE",
+        "label": "SGGA 835/01/4",
+        "original_easting_ft": 1147664.89,
+        "original_northing_ft": 391960.12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.28651034439126627,
+          5.696004271978743
+        ]
+      },
+      "properties": {
+        "id": "SGGA 7/91/96(NKUNTUNSE)",
+        "town": "NKUNTUNSE",
+        "label": "SGGA 7/91/96",
+        "original_easting_ft": 1159141.197,
+        "original_northing_ft": 372498.291
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2872634447818236,
+          5.7074770068262195
+        ]
+      },
+      "properties": {
+        "id": "SGGA 7/91/100(NKUNTUNSE)",
+        "town": "NKUNTUNSE",
+        "label": "SGGA 7/91/100",
+        "original_easting_ft": 1158862.397,
+        "original_northing_ft": 376659.304
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14597213617068452,
+          5.57534388529237
+        ]
+      },
+      "properties": {
+        "id": "SGGA 689/96/61(TRADE FAIR)",
+        "town": "TRADE FAIR",
+        "label": "SGGA 689/96/61",
+        "original_easting_ft": 1210273.97,
+        "original_northing_ft": 328800.75
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14571393867770424,
+          5.57521953304216
+        ]
+      },
+      "properties": {
+        "id": "SGGA 689/96/62(TRADE FAIR)",
+        "town": "TRADE FAIR",
+        "label": "SGGA 689/96/62",
+        "original_easting_ft": 1210367.88,
+        "original_northing_ft": 328755.78
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.36030268136245286,
+          5.54832909190463
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9/92/CP2(KASOA RD GBC)",
+        "town": "KASOA RD GBC",
+        "label": "SGGA 9/92/CP2",
+        "original_easting_ft": 1132385.8,
+        "original_northing_ft": 318903.57
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3608228066234299,
+          5.54645106964422
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9/92/CP3(KASOA RD GBC)",
+        "town": "KASOA RD GBC",
+        "label": "SGGA 9/92/CP3",
+        "original_easting_ft": 1132197.49,
+        "original_northing_ft": 318222.19
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.6106196693776818,
+          5.82692035008125
+        ]
+      },
+      "properties": {
+        "id": "SGGA 29/92/57(ADA)",
+        "town": "ADA",
+        "label": "SGGA 29/92/57",
+        "original_easting_ft": 1485045.061,
+        "original_northing_ft": 420655.132
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.6164879544256189,
+          5.802402057945612
+        ]
+      },
+      "properties": {
+        "id": "SGGA 29/92/62(ADA)",
+        "town": "ADA",
+        "label": "SGGA 29/92/62",
+        "original_easting_ft": 1487203.058,
+        "original_northing_ft": 411765.192
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.6035360388958922,
+          5.851650873339217
+        ]
+      },
+      "properties": {
+        "id": "SGGA 29/92/52(ADA)",
+        "town": "ADA",
+        "label": "SGGA 29/92/52",
+        "original_easting_ft": 1482445.288,
+        "original_northing_ft": 429620.794
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.16537586065010457,
+          5.909479673643805
+        ]
+      },
+      "properties": {
+        "id": "SGGA 20/92/57(ADA)",
+        "town": "ADA",
+        "label": "SGGA 20/92/57",
+        "original_easting_ft": 1323195.108,
+        "original_northing_ft": 450206.777
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.014130500469310758,
+          5.732925174315474
+        ]
+      },
+      "properties": {
+        "id": "SGGA 101/03/28(MICHEL CAMP)",
+        "town": "MICHEL CAMP",
+        "label": "SGGA 101/03/28",
+        "original_easting_ft": 1258097.17,
+        "original_northing_ft": 386036.748
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0139385688039499,
+          5.732576094800523
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1428/05/10(MICHEL CAMP)",
+        "town": "MICHEL CAMP",
+        "label": "SGGA 1428/05/10",
+        "original_easting_ft": 1258167.131,
+        "original_northing_ft": 385910.242
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3397864339225219,
+          5.5513506513184785
+        ]
+      },
+      "properties": {
+        "id": "SGGA 10/262/72(NEW BORTIANO)",
+        "town": "NEW BORTIANO",
+        "label": "SGGA 10/262/72",
+        "original_easting_ft": 1139841.425,
+        "original_northing_ft": 320007.701
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3398538441355968,
+          5.550116558641148
+        ]
+      },
+      "properties": {
+        "id": "SGGA 10/262/69(NEW BORTIANO)",
+        "town": "NEW BORTIANO",
+        "label": "SGGA 10/262/69",
+        "original_easting_ft": 1139817.423,
+        "original_northing_ft": 319560.055
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3307000261731553,
+          5.5510591445141
+        ]
+      },
+      "properties": {
+        "id": "SGGA 10/262/25(NEW BORTIANO)",
+        "town": "NEW BORTIANO",
+        "label": "SGGA 10/262/25",
+        "original_easting_ft": 1143144.088,
+        "original_northing_ft": 319905.675
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.28619973014108496,
+          5.5695498957662615
+        ]
+      },
+      "properties": {
+        "id": "",
+        "town": "NEW BORTIANO",
+        "label": "SGGA 08/221/2A",
+        "original_easting_ft": 1159310.155,
+        "original_northing_ft": 326631.431
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.29479881212028597,
+          5.612706071012645
+        ]
+      },
+      "properties": {
+        "id": "SGGA 07/194/54(NEW BORTIANO)",
+        "town": "NEW BORTIANO",
+        "label": "SGGA 07/194/54",
+        "original_easting_ft": 1156166.03,
+        "original_northing_ft": 342281.05
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.34038057248221126,
+          5.552835111423825
+        ]
+      },
+      "properties": {
+        "id": "SGGA 905/98/1(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 905/98/1",
+        "original_easting_ft": 1139624.88,
+        "original_northing_ft": 320545.89
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.34198973782541436,
+          5.552401737769287
+        ]
+      },
+      "properties": {
+        "id": "SGGA 905/98/2(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 905/98/2",
+        "original_easting_ft": 1139040.19,
+        "original_northing_ft": 320388.05
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.34223778065960986,
+          5.552443176213065
+        ]
+      },
+      "properties": {
+        "id": "SGGA 905/98/3(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 905/98/3",
+        "original_easting_ft": 1138950.02,
+        "original_northing_ft": 320402.98
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3437109856300444,
+          5.553788999160186
+        ]
+      },
+      "properties": {
+        "id": "SGGA 905/98/4(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 905/98/4",
+        "original_easting_ft": 1138414.03,
+        "original_northing_ft": 320890.53
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3459560307146674,
+          5.555863279680344
+        ]
+      },
+      "properties": {
+        "id": "SGGA 905/98/5(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 905/98/5",
+        "original_easting_ft": 1137597.22,
+        "original_northing_ft": 321641.99
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3429794958523128,
+          5.557701581586685
+        ]
+      },
+      "properties": {
+        "id": "SGGA 905/98/6(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 905/98/6",
+        "original_easting_ft": 1138678.32,
+        "original_northing_ft": 322309.96
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.34215982863770206,
+          5.558178625508191
+        ]
+      },
+      "properties": {
+        "id": "SGGA 905/98/7(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 905/98/7",
+        "original_easting_ft": 1138976.04,
+        "original_northing_ft": 322483.32
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3308593092608675,
+          5.547248294829389
+        ]
+      },
+      "properties": {
+        "id": "SGGA 09/260/49(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 09/260/49",
+        "original_easting_ft": 1143087.756,
+        "original_northing_ft": 318523.371
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3317083258252736,
+          5.547050901394889
+        ]
+      },
+      "properties": {
+        "id": "SGGA 09/260/50(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 09/260/50",
+        "original_easting_ft": 1142779.251,
+        "original_northing_ft": 318451.426
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1821286279819465,
+          5.667424577591607
+        ]
+      },
+      "properties": {
+        "id": "SGGA 05/124/20(GHICEL)",
+        "town": "GHICEL",
+        "label": "SGGA 05/124/20",
+        "original_easting_ft": 1197085.86,
+        "original_northing_ft": 362182.03
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.019777866465550926,
+          5.735122958219129
+        ]
+      },
+      "properties": {
+        "id": "GCS EP 10/28/46(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "GCS EP 10/28/46",
+        "original_easting_ft": 1270417.29,
+        "original_northing_ft": 386855.53
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.028369507164407653,
+          5.731059969152898
+        ]
+      },
+      "properties": {
+        "id": "GCS EP 10/28/47(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "GCS EP 10/28/47",
+        "original_easting_ft": 1273541.95,
+        "original_northing_ft": 385387.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.013283320200566743,
+          5.763106064076979
+        ]
+      },
+      "properties": {
+        "id": "GCS EP 10/28/40(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "GCS EP 10/28/40",
+        "original_easting_ft": 1258386.13,
+        "original_northing_ft": 396985.17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.022522200646391072,
+          5.732835036105489
+        ]
+      },
+      "properties": {
+        "id": "GCS EP 7/52/65(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "GCS EP 7/52/65",
+        "original_easting_ft": 1271416.001,
+        "original_northing_ft": 386027.371
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.02741072171498752,
+          5.731714376657385
+        ]
+      },
+      "properties": {
+        "id": "GCS EP 30/50/6(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "GCS EP 30/50/6",
+        "original_easting_ft": 1273193.12,
+        "original_northing_ft": 385624.03
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14340228589158374,
+          5.768239190155807
+        ]
+      },
+      "properties": {
+        "id": "SGGA 551/98/1(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGGA 551/98/1",
+        "original_easting_ft": 1211104.62,
+        "original_northing_ft": 398770.732
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1431592817088831,
+          5.768089161935274
+        ]
+      },
+      "properties": {
+        "id": "SGGA 551/98/2(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGGA 551/98/2",
+        "original_easting_ft": 1211192.995,
+        "original_northing_ft": 398716.445
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17419543531341175,
+          5.732127606358454
+        ]
+      },
+      "properties": {
+        "id": "SGGA 05/132/53(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGGA 05/132/53",
+        "original_easting_ft": 1199935.19,
+        "original_northing_ft": 385655.587
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17477334445270407,
+          5.735426128812743
+        ]
+      },
+      "properties": {
+        "id": "SGGA 05/132/28(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGGA 05/132/28",
+        "original_easting_ft": 1199723.479,
+        "original_northing_ft": 386851.746
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14744324658495725,
+          5.695121765137174
+        ]
+      },
+      "properties": {
+        "id": "SGGA 019/86/25(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGGA 019/86/25",
+        "original_easting_ft": 1209675.793,
+        "original_northing_ft": 372246.729
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14756005227814542,
+          5.70164641091285
+        ]
+      },
+      "properties": {
+        "id": "SGGA 019/86/128(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGGA 019/86/128",
+        "original_easting_ft": 1209629.851,
+        "original_northing_ft": 374613.341
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.023306195625912435,
+          5.691790195546781
+        ]
+      },
+      "properties": {
+        "id": "SGGA 426/01/2(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGGA 426/01/2",
+        "original_easting_ft": 1254788.27,
+        "original_northing_ft": 371109.699
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.023888853329929755,
+          5.691626805828315
+        ]
+      },
+      "properties": {
+        "id": "SGGA 426/01/3(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGGA 426/01/3",
+        "original_easting_ft": 1254576.632,
+        "original_northing_ft": 371050.073
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.42999634796998865,
+          5.532940657309605
+        ]
+      },
+      "properties": {
+        "id": "SGC A195/08/1(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGC A195/08/1",
+        "original_easting_ft": 1107060.478,
+        "original_northing_ft": 313296.259
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4303217044369458,
+          5.533450930602117
+        ]
+      },
+      "properties": {
+        "id": "SGC A195/08/2(DAWHENYA)",
+        "town": "DAWHENYA",
+        "label": "SGC A195/08/2",
+        "original_easting_ft": 1106942.045,
+        "original_northing_ft": 313481.224
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17474980552543345,
+          5.588578702561561
+        ]
+      },
+      "properties": {
+        "id": "SGE 4/79/66A(EX Cantonment)",
+        "town": "EX Cantonment",
+        "label": "SGE 4/79/66A",
+        "original_easting_ft": 1199807.729,
+        "original_northing_ft": 333586.45
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2667941375023645,
+          5.741968841947927
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9891/06/1(ADUSA)",
+        "town": "ADUSA",
+        "label": "SGGA 9891/06/1",
+        "original_easting_ft": 1166284.301,
+        "original_northing_ft": 389179.464
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.26693649139681047,
+          5.74107554970483
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9891/06/10(ADUSA)",
+        "town": "ADUSA",
+        "label": "SGGA 9891/06/10",
+        "original_easting_ft": 1166232.992,
+        "original_northing_ft": 388855.384
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.06485558312966659,
+          5.910595693356608
+        ]
+      },
+      "properties": {
+        "id": "SGGA 267/01/1(AYIKUMA)",
+        "town": "AYIKUMA",
+        "label": "SGGA 267/01/1",
+        "original_easting_ft": 1239558.34,
+        "original_northing_ft": 450453.74
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.06573893823814528,
+          5.91052483281207
+        ]
+      },
+      "properties": {
+        "id": "SGGA 2841/05/18(AYIKUMA)",
+        "town": "AYIKUMA",
+        "label": "SGGA 2841/05/18",
+        "original_easting_ft": 1239237.499,
+        "original_northing_ft": 450427.497
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3046852641495276,
+          5.711946085078264
+        ]
+      },
+      "properties": {
+        "id": "SGGA H784/09/1(KWAANUM)",
+        "town": "KWAANUM",
+        "label": "SGGA H784/09/1",
+        "original_easting_ft": 1152529.948,
+        "original_northing_ft": 378272.571
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.30444854961770135,
+          5.710944597587804
+        ]
+      },
+      "properties": {
+        "id": "SGGA H784/09/2(/AMASAMAN)",
+        "town": "/AMASAMAN",
+        "label": "SGGA H784/09/2",
+        "original_easting_ft": 1152616.4,
+        "original_northing_ft": 377909.42
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3072074044803249,
+          5.71663509160435
+        ]
+      },
+      "properties": {
+        "id": "SGGA H784/09/19(/AMASAMAN)",
+        "town": "/AMASAMAN",
+        "label": "SGGA H784/09/19",
+        "original_easting_ft": 1151611.45,
+        "original_northing_ft": 379972.24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.30699038294036757,
+          5.716302715181098
+        ]
+      },
+      "properties": {
+        "id": "SGGA H784/09/20(/AMASAMAN)",
+        "town": "/AMASAMAN",
+        "label": "SGGA H784/09/20",
+        "original_easting_ft": 1151690.452,
+        "original_northing_ft": 379851.777
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3075923660529787,
+          5.717280260128896
+        ]
+      },
+      "properties": {
+        "id": "GA H784/09/15AA(/AMASAMAN)",
+        "town": "/AMASAMAN",
+        "label": "GA H784/09/15AA",
+        "original_easting_ft": 1151471.289,
+        "original_northing_ft": 380206.084
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.30825794398404255,
+          5.719172177197866
+        ]
+      },
+      "properties": {
+        "id": "SGGA H784/09/18(/AMASAMAN)",
+        "town": "/AMASAMAN",
+        "label": "SGGA H784/09/18",
+        "original_easting_ft": 1151228.62,
+        "original_northing_ft": 380892.02
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.015678053979623508,
+          5.818728841189406
+        ]
+      },
+      "properties": {
+        "id": "SGGA 6/90/41(MOBOLE)",
+        "town": "MOBOLE",
+        "label": "SGGA 6/90/41",
+        "original_easting_ft": 1257481.01,
+        "original_northing_ft": 417160.43
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.017266903490763475,
+          5.820437556961988
+        ]
+      },
+      "properties": {
+        "id": "SGGA 6/90/43(MOBOLE)",
+        "town": "MOBOLE",
+        "label": "SGGA 6/90/43",
+        "original_easting_ft": 1256902.67,
+        "original_northing_ft": 417779.25
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17281794608670142,
+          5.670186203499677
+        ]
+      },
+      "properties": {
+        "id": "SGGA 05/122/33(MADINA)",
+        "town": "MADINA",
+        "label": "SGGA 05/122/33",
+        "original_easting_ft": 1200467.94,
+        "original_northing_ft": 363188.54
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1729166703093146,
+          5.668492144580199
+        ]
+      },
+      "properties": {
+        "id": "SGGA 05/122/34(MADINA)",
+        "town": "MADINA",
+        "label": "SGGA 05/122/34",
+        "original_easting_ft": 1200432.94,
+        "original_northing_ft": 362574.01
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17018623818380602,
+          5.677716579088298
+        ]
+      },
+      "properties": {
+        "id": "SGGA 05/122/23(MADINA)",
+        "town": "MADINA",
+        "label": "SGGA 05/122/23",
+        "original_easting_ft": 1201420.39,
+        "original_northing_ft": 365921.37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17244326674859733,
+          5.68233985931561
+        ]
+      },
+      "properties": {
+        "id": "SGGA 05/125/114(MADINA)",
+        "town": "MADINA",
+        "label": "SGGA 05/125/114",
+        "original_easting_ft": 1200597.8,
+        "original_northing_ft": 367597.18
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2047535378124786,
+          5.666715263677671
+        ]
+      },
+      "properties": {
+        "id": "SGGA 06/166/18(MADINA)",
+        "town": "MADINA",
+        "label": "SGGA 06/166/18",
+        "original_easting_ft": 1188864.336,
+        "original_northing_ft": 361913.315
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.20903482425107855,
+          5.666562777001089
+        ]
+      },
+      "properties": {
+        "id": "SGGA 06/166/24(MADINA)",
+        "town": "MADINA",
+        "label": "SGGA 06/166/24",
+        "original_easting_ft": 1187308.598,
+        "original_northing_ft": 361855.878
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2077444940569983,
+          5.663375913001395
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1000/06/5(MADINA)",
+        "town": "MADINA",
+        "label": "SGGA 1000/06/5",
+        "original_easting_ft": 1187779.08,
+        "original_northing_ft": 360700.57
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2079030907559259,
+          5.6633716029353875
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1000/06/6(MADINA)",
+        "town": "MADINA",
+        "label": "SGGA 1000/06/6",
+        "original_easting_ft": 1187721.448,
+        "original_northing_ft": 360698.928
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.05363175438041656,
+          5.978978914704113
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/CP1(ASUTUARE JNC)",
+        "town": "ASUTUARE JNC",
+        "label": "SGGA 08/CP1",
+        "original_easting_ft": 1282553.093,
+        "original_northing_ft": 475336.855
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.053891127969871215,
+          5.978981443963627
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/CP2(ASUTUARE JNC)",
+        "town": "ASUTUARE JNC",
+        "label": "SGGA 08/CP2",
+        "original_easting_ft": 1282647.302,
+        "original_northing_ft": 475337.953
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.35101503707553267,
+          5.807210834525197
+        ]
+      },
+      "properties": {
+        "id": "GCG EP 22/51/1(NSAWAM)",
+        "town": "NSAWAM",
+        "label": "GCG EP 22/51/1",
+        "original_easting_ft": 1135656.259,
+        "original_northing_ft": 412806.637
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.35075190485494395,
+          5.807397153669806
+        ]
+      },
+      "properties": {
+        "id": "GCG EP 22/51/6(NSAWAM)",
+        "town": "NSAWAM",
+        "label": "GCG EP 22/51/6",
+        "original_easting_ft": 1135751.777,
+        "original_northing_ft": 412874.327
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15979309316819373,
+          5.7554831944427525
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1824/03/2(BEN OKANG)",
+        "town": "BEN OKANG",
+        "label": "SGGA 1824/03/2",
+        "original_easting_ft": 1205156.005,
+        "original_northing_ft": 394134.91
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15912843722035436,
+          5.755255902112715
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1580/03/30(BEN OKANG)",
+        "town": "BEN OKANG",
+        "label": "SGGA 1580/03/30",
+        "original_easting_ft": 1205397.627,
+        "original_northing_ft": 394052.82
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15295818787414306,
+          5.754810688299531
+        ]
+      },
+      "properties": {
+        "id": "SGE 11/70/1(BEN OKANG)",
+        "town": "BEN OKANG",
+        "label": "SGE 11/70/1",
+        "original_easting_ft": 1207639.81,
+        "original_northing_ft": 393894.64
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.015373652097320839,
+          5.6848971013275476
+        ]
+      },
+      "properties": {
+        "id": "SGGA 11/01/GPS3(TEMA)",
+        "town": "TEMA",
+        "label": "SGGA 11/01/GPS3",
+        "original_easting_ft": 1257675.224,
+        "original_northing_ft": 368614.181
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2829825449355692,
+          5.6345755378206475
+        ]
+      },
+      "properties": {
+        "id": "SGGA 7/91/640(TEMA)",
+        "town": "TEMA",
+        "label": "SGGA 7/91/640",
+        "original_easting_ft": 1160450.634,
+        "original_northing_ft": 350218.667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2853785449665825,
+          5.626033007735146
+        ]
+      },
+      "properties": {
+        "id": "SGGA 7/91/724(TEMA)",
+        "town": "TEMA",
+        "label": "SGGA 7/91/724",
+        "original_easting_ft": 1159583.69,
+        "original_northing_ft": 347119.088
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.24652475613555844,
+          5.703601008663273
+        ]
+      },
+      "properties": {
+        "id": "SGGA 7/91/31(TEMA)",
+        "town": "TEMA",
+        "label": "SGGA 7/91/31",
+        "original_easting_ft": 1173667.371,
+        "original_northing_ft": 375272.24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2821018531755742,
+          5.689308451158167
+        ]
+      },
+      "properties": {
+        "id": "SGGA 7/91/94(TEMA)",
+        "town": "TEMA",
+        "label": "SGGA 7/91/94",
+        "original_easting_ft": 1160746.146,
+        "original_northing_ft": 370071.59
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.24593761039762857,
+          5.686911875562778
+        ]
+      },
+      "properties": {
+        "id": "SGGA 7/91/25(TEMA)",
+        "town": "TEMA",
+        "label": "SGGA 7/91/25",
+        "original_easting_ft": 1173888.63,
+        "original_northing_ft": 369219.04
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2700985820187988,
+          5.697965750131736
+        ]
+      },
+      "properties": {
+        "id": "SGGA 7/91/45(TEMA)",
+        "town": "TEMA",
+        "label": "SGGA 7/91/45",
+        "original_easting_ft": 1165103.91,
+        "original_northing_ft": 373217.21
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.28211231075573523,
+          5.682914844853476
+        ]
+      },
+      "properties": {
+        "id": "SGGA 7/91/602(TEMA)",
+        "town": "TEMA",
+        "label": "SGGA 7/91/602",
+        "original_easting_ft": 1160745.225,
+        "original_northing_ft": 367752.517
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1814558825469389,
+          5.8068349110611335
+        ]
+      },
+      "properties": {
+        "id": "SGE 29/01/4(PEDUASE LODG)",
+        "town": "PEDUASE LODG",
+        "label": "SGE 29/01/4",
+        "original_easting_ft": 1197258.114,
+        "original_northing_ft": 412750.107
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15791301952673165,
+          5.873326792766443
+        ]
+      },
+      "properties": {
+        "id": "SGE 29/01/7(PEDUASE LODG)",
+        "town": "PEDUASE LODG",
+        "label": "SGE 29/01/7",
+        "original_easting_ft": 1205775.475,
+        "original_northing_ft": 436881.202
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15698992930514405,
+          5.87450087703324
+        ]
+      },
+      "properties": {
+        "id": "SGE 29/01/8(PEDUASE LODG)",
+        "town": "PEDUASE LODG",
+        "label": "SGE 29/01/8",
+        "original_easting_ft": 1206110.166,
+        "original_northing_ft": 437307.582
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.18189833471377517,
+          5.807819055044685
+        ]
+      },
+      "properties": {
+        "id": "SGE 5/61A/8(PEDUASE LODG)",
+        "town": "PEDUASE LODG",
+        "label": "SGE 5/61A/8",
+        "original_easting_ft": 1197096.85,
+        "original_northing_ft": 413106.85
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.044984456319500155,
+          5.92738465580256
+        ]
+      },
+      "properties": {
+        "id": "SGGA 5522/06/1(AYIKUMA)",
+        "town": "AYIKUMA",
+        "label": "SGGA 5522/06/1",
+        "original_easting_ft": 1246766.201,
+        "original_northing_ft": 456556.053
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.04592742510535107,
+          5.9264503712728045
+        ]
+      },
+      "properties": {
+        "id": "SGGA 5522/06/2(AYIKUMA)",
+        "town": "AYIKUMA",
+        "label": "SGGA 5522/06/2",
+        "original_easting_ft": 1246424.253,
+        "original_northing_ft": 456216.56
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.04650142935962908,
+          5.925828295451701
+        ]
+      },
+      "properties": {
+        "id": "SGGA 5522/06/3(AYIKUMA)",
+        "town": "AYIKUMA",
+        "label": "SGGA 5522/06/3",
+        "original_easting_ft": 1246216.135,
+        "original_northing_ft": 455990.549
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.044233915526604495,
+          5.935153093577437
+        ]
+      },
+      "properties": {
+        "id": "SGGA E157/08/2(AYIKUMA)",
+        "town": "AYIKUMA",
+        "label": "SGGA E157/08/2",
+        "original_easting_ft": 1247033.975,
+        "original_northing_ft": 459374.458
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.043982039090511495,
+          5.9353179192791625
+        ]
+      },
+      "properties": {
+        "id": "SGGA E157/08/3(AYIKUMA)",
+        "town": "AYIKUMA",
+        "label": "SGGA E157/08/3",
+        "original_easting_ft": 1247125.364,
+        "original_northing_ft": 459434.405
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.04075375443768288,
+          5.925177341483774
+        ]
+      },
+      "properties": {
+        "id": "SGGA J628/09/1(AYIKUMA)",
+        "town": "AYIKUMA",
+        "label": "SGGA J628/09/1",
+        "original_easting_ft": 1248304.377,
+        "original_northing_ft": 455758.019
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.040638207037703045,
+          5.924926153092697
+        ]
+      },
+      "properties": {
+        "id": "SGGA J628/09/2(AYIKUMA)",
+        "town": "AYIKUMA",
+        "label": "SGGA J628/09/2",
+        "original_easting_ft": 1248346.507,
+        "original_northing_ft": 455666.975
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4261036523054094,
+          5.536295615244467
+        ]
+      },
+      "properties": {
+        "id": "SGC KCE1/1/2000/1(KASOA)",
+        "town": "KASOA",
+        "label": "SGC KCE1/1/2000/1",
+        "original_easting_ft": 1108474.16,
+        "original_northing_ft": 314514.48
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4286121894817142,
+          5.535665844303679
+        ]
+      },
+      "properties": {
+        "id": "SGC KCE1/1/2000/2(KASOA)",
+        "town": "KASOA",
+        "label": "SGC KCE1/1/2000/2",
+        "original_easting_ft": 1107562.62,
+        "original_northing_ft": 314285.18
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.43319732850572445,
+          5.534400645224555
+        ]
+      },
+      "properties": {
+        "id": "SGC KCE1/1/2000/3(KASOA)",
+        "town": "KASOA",
+        "label": "SGC KCE1/1/2000/3",
+        "original_easting_ft": 1105896.53,
+        "original_northing_ft": 313824.69
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.43972595867994335,
+          5.532770364880305
+        ]
+      },
+      "properties": {
+        "id": "SGC KCE1/1/2000/4(KASOA)",
+        "town": "KASOA",
+        "label": "SGC KCE1/1/2000/4",
+        "original_easting_ft": 1103524.17,
+        "original_northing_ft": 313231.13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.42489216480048103,
+          5.532196425240695
+        ]
+      },
+      "properties": {
+        "id": "SGC B991/08/1(ASABAHAN)",
+        "town": "ASABAHAN",
+        "label": "SGC B991/08/1",
+        "original_easting_ft": 1108915.93,
+        "original_northing_ft": 313028.11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4245823127024486,
+          5.531827698364696
+        ]
+      },
+      "properties": {
+        "id": "SGC B991/08/2(ASABAHAN)",
+        "town": "ASABAHAN",
+        "label": "SGC B991/08/2",
+        "original_easting_ft": 1109028.68,
+        "original_northing_ft": 312894.48
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1544437354774332,
+          5.669705776991303
+        ]
+      },
+      "properties": {
+        "id": "SGGA 948/99/20B(SIR LARTEY)",
+        "town": "SIR LARTEY",
+        "label": "SGGA 948/99/20B",
+        "original_easting_ft": 1207145.387,
+        "original_northing_ft": 363023.907
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15460415979913172,
+          5.669971621212983
+        ]
+      },
+      "properties": {
+        "id": "SGGA 948/99/20C(SIR LARTEY)",
+        "town": "SIR LARTEY",
+        "label": "SGGA 948/99/20C",
+        "original_easting_ft": 1207086.948,
+        "original_northing_ft": 363120.251
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4157670500931652,
+          5.493840166807674
+        ]
+      },
+      "properties": {
+        "id": "SGC 12/96/C19(NYANYANO RD)",
+        "town": "NYANYANO RD",
+        "label": "SGC 12/96/C19",
+        "original_easting_ft": 1112246.225,
+        "original_northing_ft": 299119.333
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4377432332544621,
+          5.532419691446764
+        ]
+      },
+      "properties": {
+        "id": "SGC KCE 2/01/2(KASOA)",
+        "town": "KASOA",
+        "label": "SGC KCE 2/01/2",
+        "original_easting_ft": 1104244.94,
+        "original_northing_ft": 313104.62
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.43854096596769737,
+          5.524688382678862
+        ]
+      },
+      "properties": {
+        "id": "SGC KCE 2/01/5(KASOA)",
+        "town": "KASOA",
+        "label": "SGC KCE 2/01/5",
+        "original_easting_ft": 1103957.64,
+        "original_northing_ft": 310300.17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.43943952534601893,
+          5.5241657189618785
+        ]
+      },
+      "properties": {
+        "id": "SGC KCE 2/01/6(KASOA)",
+        "town": "KASOA",
+        "label": "SGC KCE 2/01/6",
+        "original_easting_ft": 1103631.22,
+        "original_northing_ft": 310110.29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.03787054969879341,
+          5.884914712149061
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1241/02/1(DORYUMU JNC)",
+        "town": "DORYUMU JNC",
+        "label": "SGGA 1241/02/1",
+        "original_easting_ft": 1276892.142,
+        "original_northing_ft": 441204.132
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.03768924522725221,
+          5.8844278100876
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1241/02/2(DORYUMU JNC)",
+        "town": "DORYUMU JNC",
+        "label": "SGGA 1241/02/2",
+        "original_easting_ft": 1276826.605,
+        "original_northing_ft": 441027.386
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.02084337065619585,
+          5.8962287611133775
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9979/06/1(DORYUMU JNC)",
+        "town": "DORYUMU JNC",
+        "label": "SGGA 9979/06/1",
+        "original_easting_ft": 1270698.952,
+        "original_northing_ft": 445296.886
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.020604999827892975,
+          5.896347635585535
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9979/06/2(DORYUMU JNC)",
+        "town": "DORYUMU JNC",
+        "label": "SGGA 9979/06/2",
+        "original_easting_ft": 1270612.279,
+        "original_northing_ft": 445339.849
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.02071304178489294,
+          5.89657340150604
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9979/06/3(DORYUMU JNC)",
+        "town": "DORYUMU JNC",
+        "label": "SGGA 9979/06/3",
+        "original_easting_ft": 1270651.378,
+        "original_northing_ft": 445421.817
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.020952008241531386,
+          5.896456568623468
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9979/06/4(DORYUMU JNC)",
+        "town": "DORYUMU JNC",
+        "label": "SGGA 9979/06/4",
+        "original_easting_ft": 1270738.266,
+        "original_northing_ft": 445379.595
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.31016946164946285,
+          5.627884466165991
+        ]
+      },
+      "properties": {
+        "id": "SGGA 07/195/52(ABLEKUMA)",
+        "town": "ABLEKUMA",
+        "label": "SGGA 07/195/52",
+        "original_easting_ft": 1150573.469,
+        "original_northing_ft": 347779.812
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3104633399870677,
+          5.628083907333489
+        ]
+      },
+      "properties": {
+        "id": "SGGA 07/195/53(ABLEKUMA)",
+        "town": "ABLEKUMA",
+        "label": "SGGA 07/195/53",
+        "original_easting_ft": 1150466.584,
+        "original_northing_ft": 347852.026
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3100697967129373,
+          5.628931832198934
+        ]
+      },
+      "properties": {
+        "id": "SGGA 07/195/54(ABLEKUMA)",
+        "town": "ABLEKUMA",
+        "label": "SGGA 07/195/54",
+        "original_easting_ft": 1150609.24,
+        "original_northing_ft": 348159.749
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.008999960714921047,
+          5.7884803829627565
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1428/05/19(ABLEKUMA)",
+        "town": "ABLEKUMA",
+        "label": "SGGA 1428/05/19",
+        "original_easting_ft": 1259926.495,
+        "original_northing_ft": 406192.233
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.00849633623966197,
+          5.788675238735203
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1428/05/20(ABLEKUMA)",
+        "town": "ABLEKUMA",
+        "label": "SGGA 1428/05/20",
+        "original_easting_ft": 1260109.359,
+        "original_northing_ft": 406263.235
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2047535378124786,
+          5.666715263677671
+        ]
+      },
+      "properties": {
+        "id": "SGGA 06/166/18(ABLEKUMA)",
+        "town": "ABLEKUMA",
+        "label": "SGGA 06/166/18",
+        "original_easting_ft": 1188864.336,
+        "original_northing_ft": 361913.315
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.20903482425107855,
+          5.666562777001089
+        ]
+      },
+      "properties": {
+        "id": "SGGA 06/166/24(ABLEKUMA)",
+        "town": "ABLEKUMA",
+        "label": "SGGA 06/166/24",
+        "original_easting_ft": 1187308.598,
+        "original_northing_ft": 361855.878
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0581063100903939,
+          5.631451595818957
+        ]
+      },
+      "properties": {
+        "id": "SGGA 018/34/17A(SAKUMONO)",
+        "town": "SAKUMONO",
+        "label": "SGGA 018/34/17A",
+        "original_easting_ft": 1242177.45,
+        "original_northing_ft": 349201.67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.05925502640418822,
+          5.62776639225984
+        ]
+      },
+      "properties": {
+        "id": "SGGA 018/34/18(SAKUMONO)",
+        "town": "SAKUMONO",
+        "label": "SGGA 018/34/18",
+        "original_easting_ft": 1241762.12,
+        "original_northing_ft": 347864.24
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.20149599048017278,
+          5.7189116548085766
+        ]
+      },
+      "properties": {
+        "id": "SGGA 88/93/2(ABOKOBI)",
+        "town": "ABOKOBI",
+        "label": "SGGA 88/93/2",
+        "original_easting_ft": 1190021.95,
+        "original_northing_ft": 380847.8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.20179474016513704,
+          5.718761625344101
+        ]
+      },
+      "properties": {
+        "id": "SGGA 88/93/3(destroyed)",
+        "town": "destroyed",
+        "label": "SGGA 88/93/3",
+        "original_easting_ft": 1189913.47,
+        "original_northing_ft": 380793.23
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.015375421863683146,
+          5.684906584925782
+        ]
+      },
+      "properties": {
+        "id": "SGGA 11/01/GPS3(TEMA R D. ABT.)",
+        "town": "TEMA R D. ABT.",
+        "label": "SGGA 11/01/GPS3",
+        "original_easting_ft": 1257674.575,
+        "original_northing_ft": 368617.62
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.00899995245823787,
+          5.788480382948329
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1428/05/19(AFIENYA)",
+        "town": "AFIENYA",
+        "label": "SGGA 1428/05/19",
+        "original_easting_ft": 1259926.498,
+        "original_northing_ft": 406192.233
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.00849633623966197,
+          5.788675238735203
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1428/05/20(HACKMAN)",
+        "town": "HACKMAN",
+        "label": "SGGA 1428/05/20",
+        "original_easting_ft": 1260109.359,
+        "original_northing_ft": 406263.235
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.29798813895773185,
+          5.622886833534637
+        ]
+      },
+      "properties": {
+        "id": "SGE 1/68/24(FAN MILK Ablekumah)",
+        "town": "FAN MILK Ablekumah",
+        "label": "SGE 1/68/24",
+        "original_easting_ft": 1155002.52,
+        "original_northing_ft": 345972.37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2979733459679178,
+          5.626908747178447
+        ]
+      },
+      "properties": {
+        "id": "SGE 1/68/25(FAN MILK Ablekumah)",
+        "town": "FAN MILK Ablekumah",
+        "label": "SGE 1/68/25",
+        "original_easting_ft": 1155006.144,
+        "original_northing_ft": 347431.184
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.29797103473982084,
+          5.610323180405377
+        ]
+      },
+      "properties": {
+        "id": "SGGA 08/233/14(FAN MILK Ablekumah)",
+        "town": "FAN MILK Ablekumah",
+        "label": "SGGA 08/233/14",
+        "original_easting_ft": 1155014.201,
+        "original_northing_ft": 341415.356
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.18233766353633007,
+          5.590135591136168
+        ]
+      },
+      "properties": {
+        "id": "SS 65(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SS 65",
+        "original_easting_ft": 1197049.14,
+        "original_northing_ft": 334147.32
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1823183596886649,
+          5.59014739142125
+        ]
+      },
+      "properties": {
+        "id": "SS 66(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SS 66",
+        "original_easting_ft": 1197056.15,
+        "original_northing_ft": 334151.61
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.18173794802044302,
+          5.591585141901359
+        ]
+      },
+      "properties": {
+        "id": "SS 70(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SS 70",
+        "original_easting_ft": 1197266.374,
+        "original_northing_ft": 334673.41
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.18250245944517815,
+          5.59056242610901
+        ]
+      },
+      "properties": {
+        "id": "SG SS 11/96/1(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SG SS 11/96/1",
+        "original_easting_ft": 1196989.03,
+        "original_northing_ft": 334302.06
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1825258926480015,
+          5.5919768677237505
+        ]
+      },
+      "properties": {
+        "id": "SG SS 11/96/2(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SG SS 11/96/2",
+        "original_easting_ft": 1196979.8,
+        "original_northing_ft": 334815.1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1819174915724934,
+          5.590751562640806
+        ]
+      },
+      "properties": {
+        "id": "SG SS 11/96/3(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SG SS 11/96/3",
+        "original_easting_ft": 1197201.54,
+        "original_northing_ft": 334370.96
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1824246214501289,
+          5.5907648298215635
+        ]
+      },
+      "properties": {
+        "id": "ACRA COR GRN(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "ACRA COR GRN",
+        "original_easting_ft": 1197017.218,
+        "original_northing_ft": 334375.516
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.18288614011099097,
+          5.591449353579438
+        ]
+      },
+      "properties": {
+        "id": "SGGA F400/13/1(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SGGA F400/13/1",
+        "original_easting_ft": 1196849.135,
+        "original_northing_ft": 334623.576
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.18279588601300178,
+          5.591347434228887
+        ]
+      },
+      "properties": {
+        "id": "SGGA F400/13/2(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SGGA F400/13/2",
+        "original_easting_ft": 1196881.989,
+        "original_northing_ft": 334586.653
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.18265583428055995,
+          5.5907314705990805
+        ]
+      },
+      "properties": {
+        "id": "SGGA F400/13/3(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SGGA F400/13/3",
+        "original_easting_ft": 1196933.201,
+        "original_northing_ft": 334363.299
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.18265137838573692,
+          5.590851448207704
+        ]
+      },
+      "properties": {
+        "id": "SGGA 1/88/TP 1(Survey School 37)",
+        "town": "Survey School 37",
+        "label": "SGGA 1/88/TP 1",
+        "original_easting_ft": 1196934.76,
+        "original_northing_ft": 334406.82
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.36030268136245286,
+          5.54832909190463
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9/92/CP2(KASOA G.B.C)",
+        "town": "KASOA G.B.C",
+        "label": "SGGA 9/92/CP2",
+        "original_easting_ft": 1132385.8,
+        "original_northing_ft": 318903.57
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3608228066234299,
+          5.54645106964422
+        ]
+      },
+      "properties": {
+        "id": "SGGA 9/92/CP3(KASOA G.B.C)",
+        "town": "KASOA G.B.C",
+        "label": "SGGA 9/92/CP3",
+        "original_easting_ft": 1132197.49,
+        "original_northing_ft": 318222.19
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3308593092608675,
+          5.547248294829389
+        ]
+      },
+      "properties": {
+        "id": "GA 09/260/49(KASOA G.B.C)",
+        "town": "KASOA G.B.C",
+        "label": "GA 09/260/49",
+        "original_easting_ft": 1143087.756,
+        "original_northing_ft": 318523.371
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3317083258252736,
+          5.547050901394889
+        ]
+      },
+      "properties": {
+        "id": "GA 09/260/50(KASOA G.B.C)",
+        "town": "KASOA G.B.C",
+        "label": "GA 09/260/50",
+        "original_easting_ft": 1142779.251,
+        "original_northing_ft": 318451.426
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1821286279819465,
+          5.667424577591607
+        ]
+      },
+      "properties": {
+        "id": "GA 05/124/20(KASOA G.B.C)",
+        "town": "KASOA G.B.C",
+        "label": "GA 05/124/20",
+        "original_easting_ft": 1197085.86,
+        "original_northing_ft": 362182.03
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.07646428825726198,
+          5.64017877329861
+        ]
+      },
+      "properties": {
+        "id": "GCG EP 7/52/16(KASOA G.B.C)",
+        "town": "KASOA G.B.C",
+        "label": "GCG EP 7/52/16",
+        "original_easting_ft": 1235500.53,
+        "original_northing_ft": 352356.66
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1112291486767594,
+          5.643738759173567
+        ]
+      },
+      "properties": {
+        "id": "GA 22/93/018/38/7(COCA COLA RD. ABT.)",
+        "town": "COCA COLA RD. ABT.",
+        "label": "GA 22/93/018/38/7",
+        "original_easting_ft": 1222864.119,
+        "original_northing_ft": 353628.338
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.6104281115997087,
+          5.8331924309976015
+        ]
+      },
+      "properties": {
+        "id": "GA 162/99/2132W(ADA CONTR.)",
+        "town": "ADA CONTR.",
+        "label": "GA 162/99/2132W",
+        "original_easting_ft": 1484968.949,
+        "original_northing_ft": 422930.644
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1321619266742764,
+          5.659547465502155
+        ]
+      },
+      "properties": {
+        "id": "GA /019/75/17(ADJIRIGANO)",
+        "town": "ADJIRIGANO",
+        "label": "GA /019/75/17",
+        "original_easting_ft": 1215248.16,
+        "original_northing_ft": 359351.15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1317287467307062,
+          5.660749752115699
+        ]
+      },
+      "properties": {
+        "id": "GA /019/75/18(ADJIRIGANO)",
+        "town": "ADJIRIGANO",
+        "label": "GA /019/75/18",
+        "original_easting_ft": 1215404.93,
+        "original_northing_ft": 359787.49
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.13130217955489837,
+          5.661963268476594
+        ]
+      },
+      "properties": {
+        "id": "GA /019/75/19(ADJIRIGANO)",
+        "town": "ADJIRIGANO",
+        "label": "GA /019/75/19",
+        "original_easting_ft": 1215559.29,
+        "original_northing_ft": 360227.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.19384789320032317,
+          5.684642509304119
+        ]
+      },
+      "properties": {
+        "id": "GA /06/167/21A(AGBOGBA GRACE FILL. ST.)",
+        "town": "AGBOGBA GRACE FILL. ST.",
+        "label": "GA /06/167/21A",
+        "original_easting_ft": 1192818.39,
+        "original_northing_ft": 368421.426
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.19527379456360613,
+          5.685930258611162
+        ]
+      },
+      "properties": {
+        "id": "GA /06/167/139(AGBOGBA GRACE FILL. ST.)",
+        "town": "AGBOGBA GRACE FILL. ST.",
+        "label": "GA /06/167/139",
+        "original_easting_ft": 1192299.584,
+        "original_northing_ft": 368887.802
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.19014623425501304,
+          5.67228330268872
+        ]
+      },
+      "properties": {
+        "id": "GA /06/167/12(AGBOGBA GRACE FILL. ST.)",
+        "town": "AGBOGBA GRACE FILL. ST.",
+        "label": "GA /06/167/12",
+        "original_easting_ft": 1194169.801,
+        "original_northing_ft": 363940.32
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.03167325900616102,
+          5.855770119537376
+        ]
+      },
+      "properties": {
+        "id": "GA 9384/07/2(KPONG RD DOR.)",
+        "town": "KPONG RD DOR.",
+        "label": "GA 9384/07/2",
+        "original_easting_ft": 1274660.24,
+        "original_northing_ft": 430627.79
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.03172870733587073,
+          5.855221704250207
+        ]
+      },
+      "properties": {
+        "id": "GA 9384/07/1(DISTURBED)",
+        "town": "DISTURBED",
+        "label": "GA 9384/07/1",
+        "original_easting_ft": 1274680.75,
+        "original_northing_ft": 430428.89
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.03496433663227938,
+          5.873504718361004
+        ]
+      },
+      "properties": {
+        "id": "GA R872/09/1(KPONG RD,)",
+        "town": "KPONG RD,",
+        "label": "GA R872/09/1",
+        "original_easting_ft": 1275844.021,
+        "original_northing_ft": 437063.204
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.03543591842427567,
+          5.8744443205103405
+        ]
+      },
+      "properties": {
+        "id": "GA R872/09/2(KPONG RD,)",
+        "town": "KPONG RD,",
+        "label": "GA R872/09/2",
+        "original_easting_ft": 1276014.712,
+        "original_northing_ft": 437404.361
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.03672520719186114,
+          5.873419343689615
+        ]
+      },
+      "properties": {
+        "id": "GA R872/09/3(QUARRIES JUNC)",
+        "town": "QUARRIES JUNC",
+        "label": "GA R872/09/3",
+        "original_easting_ft": 1276483.787,
+        "original_northing_ft": 437033.418
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.03612935859994137,
+          5.872503846348654
+        ]
+      },
+      "properties": {
+        "id": "GA R872/09/4(Akushika)",
+        "town": "Akushika",
+        "label": "GA R872/09/4",
+        "original_easting_ft": 1276267.935,
+        "original_northing_ft": 436700.921
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0025042760433752085,
+          5.7576686605215
+        ]
+      },
+      "properties": {
+        "id": "GA 107/07/1(AFIENYA)",
+        "town": "AFIEN",
+        "label": "GA 107/07/1",
+        "original_easting_ft": 1262306.22,
+        "original_northing_ft": 395019.596
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.763998946311294,
+          10.845183061843501
+        ]
+      },
+      "properties": {
+        "id": "SG N 16/60/2",
+        "town": "NANDOM",
+        "label": "SG N 16/60/2",
+        "original_easting_ft": 267125.04,
+        "original_northing_ft": 2241939.72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.764267539713359,
+          10.845499643374541
+        ]
+      },
+      "properties": {
+        "id": "SG N 16/60/3",
+        "town": "NANDOM",
+        "label": "SG N 16/60/3",
+        "original_easting_ft": 267029.33,
+        "original_northing_ft": 2242055.18
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.137597220031301,
+          5.435755402189358
+        ]
+      },
+      "properties": {
+        "id": "SGW 3/03/306B1",
+        "town": "PRESTIA",
+        "label": "SGW 3/03/306B1",
+        "original_easting_ft": 486341.21,
+        "original_northing_ft": 278338.1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.1383099168972937,
+          5.435799129665759
+        ]
+      },
+      "properties": {
+        "id": "GCS WP 13/39/1A",
+        "town": "PRESTIA ",
+        "label": "GCS WP 13/39/1A",
+        "original_easting_ft": 486082.12,
+        "original_northing_ft": 278354.45
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.007246162457472963,
+          5.656404758091486
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX TD 19 1",
+        "town": "Tema SMD",
+        "label": "SGGA EX TD 19 1",
+        "original_easting_ft": 1260646.501,
+        "original_northing_ft": 358283.854
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.007148608503244785,
+          5.65650562437522
+        ]
+      },
+      "properties": {
+        "id": "SGGA EX TD 19 2",
+        "town": "Tema SMD",
+        "label": "SGGA EX TD 19 2",
+        "original_easting_ft": 1260681.892,
+        "original_northing_ft": 358320.503
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.08763228195804033,
+          5.633673135251642
+        ]
+      },
+      "properties": {
+        "id": "SGGA A0400 19 1",
+        "town": "Spintex Road",
+        "label": "SGGA A0400 19 1",
+        "original_easting_ft": 1231445.473,
+        "original_northing_ft": 349990.456
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17479705504872325,
+          5.6717612141859926
+        ]
+      },
+      "properties": {
+        "id": "SGGA C2600 17 4",
+        "town": "Firestone Madina",
+        "label": "SGGA C2600 17 4",
+        "original_easting_ft": 1199747.92,
+        "original_northing_ft": 363758.812
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.17475424660237127,
+          5.673793363998506
+        ]
+      },
+      "properties": {
+        "id": "SGGA C2600 17 6",
+        "town": "Firestone Madina",
+        "label": "SGGA C2600 17 6",
+        "original_easting_ft": 1199762.427,
+        "original_northing_ft": 364495.947
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.29767013711149554,
+          5.701616884892007
+        ]
+      },
+      "properties": {
+        "id": "SGGA J799 14 3",
+        "town": "Amasaman",
+        "label": "SGGA J799 14 3",
+        "original_easting_ft": 1155083.549,
+        "original_northing_ft": 374529.101
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2978161665173419,
+          5.701735535971939
+        ]
+      },
+      "properties": {
+        "id": "SGGA J799 14 4",
+        "town": "Amasaman",
+        "label": "SGGA J799 14 4",
+        "original_easting_ft": 1155030.434,
+        "original_northing_ft": 374572.073
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.02268117526785564,
+          5.694073875061921
+        ]
+      },
+      "properties": {
+        "id": "SGGA N884/11/1",
+        "town": "Ashaiman ",
+        "label": "SGGA N884/11/1",
+        "original_easting_ft": 1255014.001,
+        "original_northing_ft": 371938.467
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.023239829913966552,
+          5.694079318382824
+        ]
+      },
+      "properties": {
+        "id": "SGGA N884/11/2",
+        "town": "Ashaiman ",
+        "label": "SGGA N884/11/2",
+        "original_easting_ft": 1254810.983,
+        "original_northing_ft": 371940.098
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.02476781638883494,
+          5.694729067878377
+        ]
+      },
+      "properties": {
+        "id": "SGGA N884/11/3",
+        "town": "Ashaiman ",
+        "label": "SGGA N884/11/3",
+        "original_easting_ft": 1254255.316,
+        "original_northing_ft": 372174.85
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.024897547492117318,
+          5.693909431616866
+        ]
+      },
+      "properties": {
+        "id": "SGGA N884/11/4",
+        "town": "Ashaiman ",
+        "label": "SGGA N884/11/4",
+        "original_easting_ft": 1254208.674,
+        "original_northing_ft": 371877.455
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.014116489166229396,
+          5.683658783977231
+        ]
+      },
+      "properties": {
+        "id": "SGGA 018/63/1",
+        "town": "Tema ",
+        "label": "SGGA 018/63/1",
+        "original_easting_ft": 1258132.85,
+        "original_northing_ft": 368165.77
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.013407835499773925,
+          5.681895851752188
+        ]
+      },
+      "properties": {
+        "id": "SGGA 018 /63/2",
+        "town": "Tema ",
+        "label": "SGGA 018 /63/2",
+        "original_easting_ft": 1258391.47,
+        "original_northing_ft": 367526.72
+      }
+    }
+  ]
+}

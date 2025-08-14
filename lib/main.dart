@@ -1,0 +1,391 @@
+import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:ita_gh_surveyor_gps/geojson_viewer_page.dart';
+import 'package:ita_gh_surveyor_gps/manual_entry_screen.dart';
+import 'package:ita_gh_surveyor_gps/control_points_screen.dart'; // New import
+import 'package:ita_gh_surveyor_gps/utils/colors.dart';
+import 'package:ita_gh_surveyor_gps/utils/geojson_converter.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'dart:io';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'ITA-Gh-Surveyor GPS', // Updated app name
+      debugShowCheckedModeBanner: false,
+      theme: _buildAppTheme(),
+      home: const MainNavigationScreen(), // Changed to navigation wrapper
+    );
+  }
+
+  ThemeData _buildAppTheme() {
+    return ThemeData(
+      primaryColor: AppColors.darkRed,
+      colorScheme: ColorScheme.light(
+        primary: AppColors.darkRed,
+        secondary: AppColors.lightGold,
+      ),
+      scaffoldBackgroundColor: AppColors.scaffoldBackground,
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.darkRed,
+        foregroundColor: AppColors.lightGold,
+        elevation: 4,
+        centerTitle: true,
+        titleTextStyle: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      textTheme: const TextTheme(
+        titleLarge: TextStyle(color: AppColors.textDark),
+        bodyMedium: TextStyle(color: AppColors.textDark),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.darkRed),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.darkRed,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+      ),
+    );
+  }
+}
+
+class MainNavigationScreen extends StatefulWidget {
+  const MainNavigationScreen({super.key});
+
+  @override
+  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
+}
+
+class _MainNavigationScreenState extends State<MainNavigationScreen> {
+  int _currentIndex = 0;
+
+  final List<Widget> _screens = [
+    const HomeScreen(), // Your existing home screen
+    const ControlPointsScreen(), // New control points screen
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _screens[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        selectedItemColor: AppColors.darkRed,
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.gps_fixed),
+            label: 'Converter',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.map),
+            label: 'Control Points',
+          ),
+        ],
+        onTap: (index) => setState(() => _currentIndex = index),
+      ),
+    );
+  }
+}
+
+// Your existing HomeScreen class remains exactly the same
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  String _status = '';
+  bool _isLoading = false;
+  bool _isGridToGeo = true;
+
+  Future<void> _handleFileImport() async {
+    setState(() {
+      _isLoading = true;
+      _status = '';
+    });
+
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['csv'],
+      );
+
+      if (result == null || result.files.single.path == null) {
+        setState(() => _isLoading = false);
+        return;
+      }
+
+      final dir = await getApplicationDocumentsDirectory();
+      final outputPath =
+          '${dir.path}/converted_${DateTime.now().millisecondsSinceEpoch}.geojson';
+
+      final csvFile = File(result.files.single.path!);
+      final outputFile = await GhanaGridConverter.convertCoordinates(
+        inputPath: csvFile.path,
+        outputPath: outputPath,
+        isGridToGeo: _isGridToGeo,
+      );
+
+      if (mounted) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => GeoJsonViewerPage(geoJsonPath: outputFile),
+          ),
+        );
+      }
+    } catch (e) {
+      setState(() => _status = '❌ Error: ${e.toString()}');
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _handleManualEntry() async {
+    final dir = await getApplicationDocumentsDirectory();
+    final outputPath =
+        '${dir.path}/manual_${DateTime.now().millisecondsSinceEpoch}.geojson';
+
+    if (mounted) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ManualEntryScreen(
+            outputPath: outputPath,
+            isGridToGeo: _isGridToGeo,
+          ),
+        ),
+      );
+    }
+  }
+
+  Widget _buildLogo() {
+    return Column(
+      children: [
+        Image.asset(
+          'assets/images/app_logo.png',
+          height: 100,
+          width: 100,
+          errorBuilder: (context, error, stackTrace) =>
+              Icon(Icons.map, size: 60, color: AppColors.darkRed),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          'Ghana Grid Converter',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: AppColors.darkRed,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Transform coordinates with precision',
+          style: TextStyle(
+            fontSize: 14,
+            color: AppColors.textDark.withOpacity(0.7),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildActionButton({
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback onPressed,
+  }) {
+    return SizedBox(
+      width: 180,
+      child: ElevatedButton.icon(
+        onPressed: _isLoading ? null : onPressed,
+        icon: Icon(icon, size: 20),
+        label: Text(label, style: const TextStyle(fontSize: 14)),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          elevation: 2,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildConversionToggle() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            'Grid to Geo',
+            style: TextStyle(
+              color: _isGridToGeo ? AppColors.darkRed : Colors.grey,
+              fontWeight: _isGridToGeo ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
+          Switch(
+            value: _isGridToGeo,
+            onChanged: (value) => setState(() => _isGridToGeo = value),
+            activeColor: AppColors.darkRed,
+            inactiveThumbColor: AppColors.lightGold,
+          ),
+          Text(
+            'Geo to Grid',
+            style: TextStyle(
+              color: !_isGridToGeo ? AppColors.darkRed : Colors.grey,
+              fontWeight: !_isGridToGeo ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('ITA-Gh-Surveyor GPS')),
+      body: Center(
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 600,
+              minWidth: MediaQuery.of(context).size.width * 0.9,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(height: 20),
+                  _buildLogo(),
+                  const SizedBox(height: 20),
+                  _buildConversionToggle(),
+                  const SizedBox(height: 20),
+                  _buildActionButton(
+                    icon: Icons.upload_file,
+                    label: 'Import CSV File',
+                    color: AppColors.darkRed,
+                    onPressed: _handleFileImport,
+                  ),
+                  const SizedBox(height: 12),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minWidth: MediaQuery.of(context).size.width * 0.6,
+                    ),
+                    child: _buildActionButton(
+                      icon: Icons.add_location_alt,
+                      label: 'Enter Coordinates Manually',
+                      color: Color(0xFFB87333), // Copper gold color
+                      onPressed: _handleManualEntry,
+                    ),
+                  ),
+                  if (_isLoading) ...[
+                    const SizedBox(height: 20),
+                    CircularProgressIndicator(color: AppColors.darkRed),
+                  ],
+                  if (_status.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppColors.errorRed.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        _status,
+                        style: TextStyle(color: AppColors.errorRed),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 24),
+                  Text(
+                    'Connect with us',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.darkRed,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    height: 40,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      shrinkWrap: true,
+                      children: [
+                        _buildCompactSocialIcon(
+                          FontAwesomeIcons.facebook,
+                          'https://web.facebook.com/itettehapotey/',
+                        ),
+                        const SizedBox(width: 8),
+                        _buildCompactSocialIcon(
+                          FontAwesomeIcons.x,
+                          'https://x.com/life2allsofts?t=Lec2wMbHUklxk0rltqjybg&s=09',
+                        ),
+                        const SizedBox(width: 8),
+                        _buildCompactSocialIcon(
+                          FontAwesomeIcons.instagram,
+                          'https://www.instagram.com/life2allsofts/',
+                        ),
+                        const SizedBox(width: 8),
+                        _buildCompactSocialIcon(
+                          FontAwesomeIcons.github,
+                          'https://life2allsofts.github.io/',
+                        ),
+                        const SizedBox(width: 8),
+                        _buildCompactSocialIcon(
+                          FontAwesomeIcons.linkedin,
+                          'https://www.linkedin.com/in/isaac-tetteh-apotey-67408b89',
+                        ),
+                        const SizedBox(width: 8),
+                        _buildCompactSocialIcon(
+                          FontAwesomeIcons.youtube,
+                          'https://www.youtube.com/@life2allsofts',
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+
+  Widget _buildCompactSocialIcon(IconData icon, String url) {
+    return IconButton(
+      icon: FaIcon(icon, size: 20),
+      color: AppColors.darkRed,
+      onPressed: () => launchUrl(Uri.parse(url)),
+      padding: EdgeInsets.zero,
+      constraints: BoxConstraints(),
+    );
+  }
+}

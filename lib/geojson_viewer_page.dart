@@ -1,12 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
-
-
 
 class GeoJsonViewerPage extends StatefulWidget {
   final String geoJsonPath;
@@ -52,8 +50,13 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
   }
 
   void _loadBannerAd() {
+  // Platform-specific ad unit IDs
+  final adUnitId = Platform.isAndroid 
+      ? 'ca-app-pub-4334052584109954/3711544443' // Android banner
+      : 'ca-app-pub-4334052584109954/7691970296'; // iOS banner
+  
   _bannerAd = BannerAd(
-    adUnitId: 'your-ad-unit-id-here', // Replace with your actual ad unit ID
+    adUnitId: adUnitId,
     size: AdSize.banner,
     request: const AdRequest(),
     listener: BannerAdListener(
@@ -61,10 +64,16 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
         setState(() {
           _isAdLoaded = true;
         });
+        print('Ad loaded successfully on ${Platform.operatingSystem}');
       },
       onAdFailedToLoad: (Ad ad, LoadAdError error) {
         ad.dispose();
-        print('Ad failed to load: $error');
+        print('Ad failed to load on ${Platform.operatingSystem}: $error');
+        
+        // Optional: Retry after a delay
+        Future.delayed(const Duration(seconds: 30), () {
+          if (mounted) _loadBannerAd();
+        });
       },
     ),
   )..load();

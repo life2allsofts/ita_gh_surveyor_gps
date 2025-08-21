@@ -3,37 +3,10 @@
 
     <!-- Required permissions -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
-
-    <!-- Package visibility declarations (Android 11+) -->
-    <queries>
-        <!-- General web URLs -->
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="https" />
-        </intent>
-
-        <!-- Specific social media apps -->
-        <package android:name="com.facebook.katana" /> <!-- Facebook -->
-        <package android:name="com.facebook.orca" /> <!-- Facebook Messenger -->
-        <package android:name="com.twitter.android" /> <!-- X (Twitter) -->
-        <package android:name="com.instagram.android" /> <!-- Instagram -->
-        <package android:name="com.linkedin.android" /> <!-- LinkedIn -->
-        <package android:name="com.google.android.youtube" /> <!-- YouTube -->
-        <package android:name="com.github.android" /> <!-- GitHub -->
-        
-        <!-- Alternative package names -->
-        <package android:name="com.facebook.lite" /> <!-- Facebook Lite -->
-        <package android:name="com.twitter.lite" /> <!-- Twitter Lite -->
-        
-        <!-- For geo coordinates -->
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="geo" />
-        </intent>
-    </queries>
 
     <application
         android:label="ITA-Gh-Surveyor GPS"
@@ -42,6 +15,18 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
 
+        <!-- Add meta-data for AdMob -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-4334052584109954~5024626117"/>
+        
+        <!-- Add this activity for AdMob -->
+        <activity
+            android:name="com.google.android.gms.ads.AdActivity"
+            android:exported="false"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+            tools:replace="android:configChanges"/>
+        
         <activity
             android:name=".MainActivity"
             android:exported="true"

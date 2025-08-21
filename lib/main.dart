@@ -9,11 +9,21 @@ import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:ita_gh_surveyor_gps/utils/geojson_converter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'dart:io';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  // Initialize Google Mobile Ads
   await MobileAds.instance.initialize();
+
   runApp(const MyApp());
 }
 
@@ -29,6 +39,8 @@ class MyApp extends StatelessWidget {
       home: const MainNavigationScreen(),
     );
   }
+}
+
 
   ThemeData _buildAppTheme() {
     return ThemeData(
@@ -68,7 +80,7 @@ class MyApp extends StatelessWidget {
       ),
     );
   }
-}
+
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});

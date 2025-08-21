@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
+
 
 class GeoJsonViewerPage extends StatefulWidget {
   final String geoJsonPath;
@@ -28,19 +31,44 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
   String? _searchResultMessage;
   final List<GlobalKey> _cardKeys = [];
   bool _isLoading = false;
+  
+  // Ad-related variables
+  BannerAd? _bannerAd;
+  bool _isAdLoaded = false;
 
   @override
   void initState() {
     super.initState();
     _loadGeoJson();
     _searchController.addListener(_filterFeatures);
+    _loadBannerAd(); // Initialize the ad
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+    _bannerAd?.dispose();
     super.dispose();
   }
+
+  void _loadBannerAd() {
+  _bannerAd = BannerAd(
+    adUnitId: 'your-ad-unit-id-here', // Replace with your actual ad unit ID
+    size: AdSize.banner,
+    request: const AdRequest(),
+    listener: BannerAdListener(
+      onAdLoaded: (Ad ad) {
+        setState(() {
+          _isAdLoaded = true;
+        });
+      },
+      onAdFailedToLoad: (Ad ad, LoadAdError error) {
+        ad.dispose();
+        print('Ad failed to load: $error');
+      },
+    ),
+  )..load();
+}
 
   Future<void> _loadGeoJson() async {
     setState(() => _isLoading = true);
@@ -244,6 +272,16 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
+            // Ad banner at the top
+            if (_isAdLoaded && _bannerAd != null)
+              Container(
+                alignment: Alignment.center,
+                width: _bannerAd!.size.width.toDouble(),
+                height: _bannerAd!.size.height.toDouble(),
+                child: AdWidget(ad: _bannerAd!),
+              ),
+            if (_isAdLoaded && _bannerAd != null) const SizedBox(height: 16),
+            
             Autocomplete<String>(
               optionsBuilder: (TextEditingValue textEditingValue) {
                 return _getSuggestions(textEditingValue.text);

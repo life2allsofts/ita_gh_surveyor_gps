@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:ita_gh_surveyor_gps/geojson_viewer_page.dart';
 import 'package:ita_gh_surveyor_gps/manual_entry_screen.dart';
-import 'package:ita_gh_surveyor_gps/control_points_screen.dart'; // New import
+import 'package:ita_gh_surveyor_gps/control_points_screen.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:ita_gh_surveyor_gps/utils/geojson_converter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
 
-void main() => runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await MobileAds.instance.initialize();
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -18,10 +23,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ITA-Gh-Surveyor GPS', // Updated app name
+      title: 'ITA-Gh-Surveyor GPS',
       debugShowCheckedModeBanner: false,
       theme: _buildAppTheme(),
-      home: const MainNavigationScreen(), // Changed to navigation wrapper
+      home: const MainNavigationScreen(),
     );
   }
 
@@ -76,8 +81,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _currentIndex = 0;
 
   final List<Widget> _screens = [
-    const HomeScreen(), // Your existing home screen
-    const ControlPointsScreen(), // New control points screen
+    const HomeScreen(),
+    const ControlPointsScreen(),
   ];
 
   @override
@@ -104,7 +109,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   }
 }
 
-// Your existing HomeScreen class remains exactly the same
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -149,7 +153,10 @@ class _HomeScreenState extends State<HomeScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => GeoJsonViewerPage(geoJsonPath: outputFile),
+            builder: (_) => GeoJsonViewerPage(
+              geoJsonPath: outputFile,
+              reverseConversion: !_isGridToGeo,
+            ),
           ),
         );
       }
@@ -299,7 +306,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: _buildActionButton(
                       icon: Icons.add_location_alt,
                       label: 'Enter Coordinates Manually',
-                      color: Color(0xFFB87333), // Copper gold color
+                      color: Color(0xFFB87333),
                       onPressed: _handleManualEntry,
                     ),
                   ),
@@ -378,14 +385,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-
   Widget _buildCompactSocialIcon(IconData icon, String url) {
     return IconButton(
       icon: FaIcon(icon, size: 20),
       color: AppColors.darkRed,
       onPressed: () => launchUrl(Uri.parse(url)),
       padding: EdgeInsets.zero,
-      constraints: BoxConstraints(),
+      constraints: const BoxConstraints(),
     );
   }
 }

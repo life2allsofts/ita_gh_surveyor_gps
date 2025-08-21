@@ -105,3 +105,10 @@ coverage/
 **/android/app/google-services.json
 **/ios/Runner/GoogleService-Info.plist
 EOF
+
+# Keystore files
+*.jks
+*.keystore
+
+# Key properties
+key.properties

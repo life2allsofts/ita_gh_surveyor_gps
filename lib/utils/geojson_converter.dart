@@ -4,7 +4,7 @@ import 'package:proj4dart/proj4dart.dart';
 
 class GhanaGridConverter {
   static final _ghanaGrid = Projection.add('EPSG:4326', 
-    '+proj=tmerc +lat_0=4.669448 +lon_0=-1 +k=0.99975 +x_0=274291.3 +y_0=0 +ellps=clrk80 +units=m +no_defs');
+   '+proj=tmerc +lat_0=4.669382 +lon_0=-1 +k=0.99975 +x_0=274286.8 +y_0=0 +ellps=clrk80 +units=m +no_defs');
   static final _wgs84 = Projection.WGS84;
 
   // Updated conversion method to match Chaquopy structure

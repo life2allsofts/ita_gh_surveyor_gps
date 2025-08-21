@@ -1,149 +1,105 @@
-# ================================================
-# FLUTTER/DART SPECIFIC IGNORES
-# ================================================
-
-# Flutter/Dart/Pub related
-**/doc/api/                    # Auto-generated API documentation
-**/ios/Flutter/.last_build_id  # Flutter build identifier
-.dart_tool/                   # Dart tooling directory
-.flutter-plugins              # Flutter plugins configuration
-.flutter-plugins-dependencies # Flutter plugins dependencies
-.pub-cache/                   # Pub package cache
-.pub/                         # Pub working directory
-/build/                       # Build output directory
-
-# Symbolication related (for crash reporting)
-app.*.symbols
-
-# Obfuscation related (for release builds)
-app.*.map.json
-
-# ================================================
-# ANDROID SPECIFIC IGNORES
-# ================================================
-
-# Android Studio build artifacts
-/android/app/debug            # Debug builds
-/android/app/profile          # Profile builds
-/android/app/release          # Release builds
-
-# Gradle build files
-/android/.gradle/             # Gradle cache
-/android/build/               # Android build outputs
-/android/local.properties     # Local Android properties
-
-# Generated files
-/android/generated/           # Auto-generated files
-/android/.idea/               # Android Studio project files
-
-# ================================================
-# IOS SPECIFIC IGNORES
-# ================================================
-
-# Xcode related
-/ios/.generated/              # Generated files
-/ios/Flutter/App.framework/   # Flutter framework
-/ios/Flutter/Flutter.framework/
-/ios/Flutter/Generated.xcconfig # Generated configuration
-/ios/Flutter/flutter_export_environment.sh
-/ios/Runner/GeneratedPluginRegistrant.* # Generated plugin registrant
-
-# Build products
-/ios/DerivedData/             # Xcode derived data
-/ios/Pods/                    # CocoaPods dependencies
-
-# ================================================
-# EDITOR/IDE SPECIFIC IGNORES
-# ================================================
-
-# IntelliJ/Android Studio
-*.iml                         # IntelliJ module files
-*.ipr                         # IntelliJ project files
-*.iws                         # IntelliJ workspace settings
-.idea/                        # IntelliJ configuration directory
-
-# VS Code (commented out by default - uncomment if needed)
-#.vscode/                     # VS Code configuration
-
-# ================================================
-# OPERATING SYSTEM SPECIFIC IGNORES
-# ================================================
-
-# macOS
-.DS_Store                     # macOS directory metadata
-.AppleDouble                  # macOS resource fork files
-._*                           # macOS temporary files
-.Spotlight-V100               # Spotlight indexing files
-.Trashes                      # Trash files
-
-# Windows
-Thumbs.db                     # Windows thumbnail cache
-ehthumbs.db                   # Windows thumbnail cache
-Desktop.ini                   # Windows folder customization
-
-# Linux
-.directory                    # KDE directory settings
-
-# ================================================
-# LANGUAGE/FRAMEWORK SPECIFIC IGNORES
-# ================================================
+# Create a new .gitignore file with all necessary patterns
+cat > .gitignore << 'EOF'
+# See https://www.toptal.com/developers/gitignore/api/flutter
+# Flutter/Dart.gitignore
 
 # Miscellaneous
-*.class                       # Java class files
-*.log                         # Log files
-*.pyc                         # Python compiled files
-*.swp                         # Vim swap files
-*.swo                         # Vim swap files
-.atom/                        # Atom editor files
-.build/                       # Build directories
-.buildlog/                    # Build logs
-.history                      # Command history files
-.svn/                         # Subversion directories
-.swiftpm/                     # Swift Package Manager files
-migrate_working_dir/          # Migration working directories
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
 
-# ================================================
-# ENVIRONMENT/CONFIGURATION FILES
-# ================================================
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+/ios/Runner/GeneratedPluginRegistrant.h
+/ios/Runner/GeneratedPluginRegistrant.m
+
+# Visual Studio Code related
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Flutter/Dart/Pub related
+**/doc/api/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/symbols/
+
+# Android related
+**/android/**/gradle-wrapper.jar
+**/android/.gradle
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/android/**/GeneratedPluginRegistrant.java
+**/android/**/GeneratedPluginRegistrant.java
+
+# iOS related
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/*sync/
+**/ios/.sconsign.dblite
+**/ios/.tags*
+**/ios/.vagrant/
+**/ios/DerivedData/
+**/ios/Icon?
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/profile
+**/ios/symbols/
+
+# Exceptions
+!**/ios/**/default.mode1v3
+!**/ios/**/default.mode2v3
+!**/ios/**/default.pbxuser
+!**/ios/**/default.perspectivev3
+!**/ios/**/default.png
+
+# Fastlane
+**/ios/fastlane/report.xml
+**/ios/fastlane/Preview.html
+**/ios/fastlane/screenshots
+**/ios/fastlane/test_output
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+._*
+
+# Coverage
+coverage/
 
 # Environment variables
-.env                          # Environment configuration
-.env.local                    # Local environment overrides
-.env.production               # Production environment
-.env.development              # Development environment
+.env
+.env.local
+.env.production
 
-# Configuration files (uncomment if you don't want to track these)
-#config.json                  # App configuration
-#secrets.json                 # API keys and secrets
-
-# ================================================
-# USER-SPECIFIC FILES
-# ================================================
-
-# User-specific runtime files
-*.orig                        # Merge conflict files
-*.tmproj                      # Temporary project files
-*~                            # Backup files
-
-# ================================================
-# EXCEPTIONS (Files that should NOT be ignored)
-# ================================================
-
-# Important: Don't ignore these critical files!
-!.gitignore
-!README.md
-!LICENSE
-!pubspec.yaml
-!pubspec.lock
-
-# ================================================
-# VS CODE SPECIFIC IGNORES
-# ================================================
-
-# VS Code
-.vscode/                     # VS Code configuration
-!.vscode/settings.json       # BUT keep team settings
-!.vscode/tasks.json          # Keep task configurations
-!.vscode/launch.json         # Keep launch configurations
-*.code-workspace             # Ignore workspace files
-
+# Firebase
+**/android/app/google-services.json
+**/ios/Runner/GoogleService-Info.plist
+EOF

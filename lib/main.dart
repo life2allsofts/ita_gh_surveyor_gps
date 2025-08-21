@@ -41,46 +41,44 @@ class MyApp extends StatelessWidget {
   }
 }
 
-
-  ThemeData _buildAppTheme() {
-    return ThemeData(
-      primaryColor: AppColors.darkRed,
-      colorScheme: ColorScheme.light(
-        primary: AppColors.darkRed,
-        secondary: AppColors.lightGold,
+ThemeData _buildAppTheme() {
+  return ThemeData(
+    primaryColor: AppColors.darkRed,
+    colorScheme: ColorScheme.light(
+      primary: AppColors.darkRed,
+      secondary: AppColors.lightGold,
+    ),
+    scaffoldBackgroundColor: AppColors.scaffoldBackground,
+    appBarTheme: AppBarTheme(
+      backgroundColor: AppColors.darkRed,
+      foregroundColor: AppColors.lightGold,
+      elevation: 4,
+      centerTitle: true,
+      titleTextStyle: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
       ),
-      scaffoldBackgroundColor: AppColors.scaffoldBackground,
-      appBarTheme: AppBarTheme(
+    ),
+    textTheme: const TextTheme(
+      titleLarge: TextStyle(color: AppColors.textDark),
+      bodyMedium: TextStyle(color: AppColors.textDark),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.darkRed),
+      ),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.darkRed,
-        foregroundColor: AppColors.lightGold,
-        elevation: 4,
-        centerTitle: true,
-        titleTextStyle: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-        ),
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
-      textTheme: const TextTheme(
-        titleLarge: TextStyle(color: AppColors.textDark),
-        bodyMedium: TextStyle(color: AppColors.textDark),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.darkRed),
-        ),
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.darkRed,
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-      ),
-    );
-  }
-
+    ),
+  );
+}
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
@@ -132,6 +130,49 @@ class _HomeScreenState extends State<HomeScreen> {
   String _status = '';
   bool _isLoading = false;
   bool _isGridToGeo = true;
+  
+  // Ad-related variables
+  BannerAd? _bannerAd;
+  bool _isAdLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBannerAd(); // Load ad when screen initializes
+  }
+
+  @override
+  void dispose() {
+    _bannerAd?.dispose();
+    super.dispose();
+  }
+
+  void _loadBannerAd() {
+    // Platform-specific ad unit IDs
+    final adUnitId = Platform.isAndroid 
+        ? 'ca-app-pub-4334052584109954/3711544443' // Android banner
+        : 'ca-app-pub-4334052584109954/7691970296'; // iOS banner
+    
+    _bannerAd = BannerAd(
+      adUnitId: adUnitId,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (Ad ad) {
+          setState(() {
+            _isAdLoaded = true;
+          });
+        },
+        onAdFailedToLoad: (Ad ad, LoadAdError error) {
+          ad.dispose();
+          // Retry after a delay
+          Future.delayed(const Duration(seconds: 30), () {
+            if (mounted) _loadBannerAd();
+          });
+        },
+      ),
+    )..load();
+  }
 
   Future<void> _handleFileImport() async {
     setState(() {
@@ -282,6 +323,16 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildCompactSocialIcon(IconData icon, String url) {
+    return IconButton(
+      icon: FaIcon(icon, size: 20),
+      color: AppColors.darkRed,
+      onPressed: () => launchUrl(Uri.parse(url)),
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -299,7 +350,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 20),
+                  // Ad banner at the top
+                  if (_isAdLoaded && _bannerAd != null)
+                    Container(
+                      alignment: Alignment.center,
+                      width: _bannerAd!.size.width.toDouble(),
+                      height: _bannerAd!.size.height.toDouble(),
+                      child: AdWidget(ad: _bannerAd!),
+                    ),
+                  
+                  if (_isAdLoaded && _bannerAd != null) 
+                    const SizedBox(height: 20),
+                  
                   _buildLogo(),
                   const SizedBox(height: 20),
                   _buildConversionToggle(),
@@ -394,16 +456,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildCompactSocialIcon(IconData icon, String url) {
-    return IconButton(
-      icon: FaIcon(icon, size: 20),
-      color: AppColors.darkRed,
-      onPressed: () => launchUrl(Uri.parse(url)),
-      padding: EdgeInsets.zero,
-      constraints: const BoxConstraints(),
     );
   }
 }

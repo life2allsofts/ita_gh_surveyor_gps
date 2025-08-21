@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -18,12 +20,55 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
   final TextEditingController _searchController = TextEditingController();
   bool _isLoading = false;
   String _searchMessage = '';
+  
+  // Ad-related variables
+  BannerAd? _bannerAd;
+  bool _isAdLoaded = false;
+  late List<GlobalKey> _cardKeys;
 
   @override
   void initState() {
     super.initState();
     _loadControlPoints();
     _searchController.addListener(_filterPoints);
+    _loadBannerAd(); // Initialize the ad
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _bannerAd?.dispose();
+    super.dispose();
+  }
+
+  void _loadBannerAd() {
+    // Platform-specific ad unit IDs
+    final adUnitId = Platform.isAndroid 
+        ? 'ca-app-pub-4334052584109954/3711544443' // Android banner
+        : 'ca-app-pub-4334052584109954/7691970296'; // iOS banner
+    
+    _bannerAd = BannerAd(
+      adUnitId: adUnitId,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (Ad ad) {
+          setState(() {
+            _isAdLoaded = true;
+          });
+          print('Ad loaded successfully on ${Platform.operatingSystem}');
+        },
+        onAdFailedToLoad: (Ad ad, LoadAdError error) {
+          ad.dispose();
+          print('Ad failed to load on ${Platform.operatingSystem}: $error');
+          
+          // Retry after a delay
+          Future.delayed(const Duration(seconds: 30), () {
+            if (mounted) _loadBannerAd();
+          });
+        },
+      ),
+    )..load();
   }
 
   Future<void> _loadControlPoints() async {
@@ -107,8 +152,6 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
     }
   }
 
-  late List<GlobalKey> _cardKeys;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -117,6 +160,15 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
       ),
       body: Column(
         children: [
+          // Ad banner at the top
+          if (_isAdLoaded && _bannerAd != null)
+            Container(
+              alignment: Alignment.center,
+              width: _bannerAd!.size.width.toDouble(),
+              height: _bannerAd!.size.height.toDouble(),
+              child: AdWidget(ad: _bannerAd!),
+            ),
+          
           Padding(
             padding: const EdgeInsets.all(16),
             child: Autocomplete<String>(

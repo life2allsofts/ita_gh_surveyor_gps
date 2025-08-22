@@ -130,7 +130,7 @@ class _HomeScreenState extends State<HomeScreen> {
   String _status = '';
   bool _isLoading = false;
   bool _isGridToGeo = true;
-  
+
   // Ad-related variables
   BannerAd? _bannerAd;
   bool _isAdLoaded = false;
@@ -148,11 +148,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _loadBannerAd() {
-    // Platform-specific ad unit IDs
-    final adUnitId = Platform.isAndroid 
-        ? 'ca-app-pub-4334052584109954/3711544443' // Android banner
-        : 'ca-app-pub-4334052584109954/7691970296'; // iOS banner
-    
+    final adUnitId = Platform.isAndroid
+        ? 'ca-app-pub-4334052584109954/3711544443'
+        : 'ca-app-pub-4334052584109954/7691970296';
+
     _bannerAd = BannerAd(
       adUnitId: adUnitId,
       size: AdSize.banner,
@@ -165,7 +164,6 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         onAdFailedToLoad: (Ad ad, LoadAdError error) {
           ad.dispose();
-          // Retry after a delay
           Future.delayed(const Duration(seconds: 30), () {
             if (mounted) _loadBannerAd();
           });
@@ -238,21 +236,21 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Widget _buildLogo() {
+  Widget _buildLogo(double logoSize) {
     return Column(
       children: [
         Image.asset(
           'assets/images/app_logo.png',
-          height: 100,
-          width: 100,
+          height: logoSize,
+          width: logoSize,
           errorBuilder: (context, error, stackTrace) =>
-              Icon(Icons.map, size: 60, color: AppColors.darkRed),
+              Icon(Icons.map, size: logoSize * 0.6, color: AppColors.darkRed),
         ),
         const SizedBox(height: 16),
         Text(
           'Ghana Grid Converter',
           style: TextStyle(
-            fontSize: 24,
+            fontSize: logoSize * 0.24,
             fontWeight: FontWeight.bold,
             color: AppColors.darkRed,
           ),
@@ -261,7 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
         Text(
           'Transform coordinates with precision',
           style: TextStyle(
-            fontSize: 14,
+            fontSize: logoSize * 0.14,
             color: AppColors.textDark.withOpacity(0.7),
           ),
         ),
@@ -274,9 +272,10 @@ class _HomeScreenState extends State<HomeScreen> {
     required String label,
     required Color color,
     required VoidCallback onPressed,
+    required double width,
   }) {
     return SizedBox(
-      width: 180,
+      width: width,
       child: ElevatedButton.icon(
         onPressed: _isLoading ? null : onPressed,
         icon: Icon(icon, size: 20),
@@ -333,16 +332,43 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildAdBanner() {
+    if (!_isAdLoaded || _bannerAd == null) {
+      return const SizedBox.shrink();
+    }
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final maxWidth = constraints.maxWidth;
+        final adWidth = _bannerAd!.size.width.toDouble();
+        final adHeight = _bannerAd!.size.height.toDouble();
+        final containerWidth = adWidth > maxWidth ? maxWidth : adWidth;
+
+        return Container(
+          width: containerWidth,
+          height: adHeight,
+          alignment: Alignment.center,
+          child: AdWidget(ad: _bannerAd!),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double containerMaxWidth = screenWidth > 600 ? 600 : screenWidth * 0.9;
+    double logoSize = screenWidth > 600 ? 140 : 100;
+    double buttonWidth = screenWidth > 600 ? 250 : 180;
+
     return Scaffold(
       appBar: AppBar(title: const Text('ITA-Gh-Surveyor GPS')),
       body: Center(
         child: SingleChildScrollView(
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              maxWidth: 600,
-              minWidth: MediaQuery.of(context).size.width * 0.9,
+              maxWidth: containerMaxWidth,
+              minWidth: 0,
             ),
             child: Padding(
               padding: const EdgeInsets.all(24.0),
@@ -350,19 +376,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Ad banner at the top
-                  if (_isAdLoaded && _bannerAd != null)
-                    Container(
-                      alignment: Alignment.center,
-                      width: _bannerAd!.size.width.toDouble(),
-                      height: _bannerAd!.size.height.toDouble(),
-                      child: AdWidget(ad: _bannerAd!),
-                    ),
-                  
-                  if (_isAdLoaded && _bannerAd != null) 
-                    const SizedBox(height: 20),
-                  
-                  _buildLogo(),
+                  _buildAdBanner(),
+                  if (_isAdLoaded && _bannerAd != null) const SizedBox(height: 20),
+                  _buildLogo(logoSize),
                   const SizedBox(height: 20),
                   _buildConversionToggle(),
                   const SizedBox(height: 20),
@@ -371,18 +387,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     label: 'Import CSV File',
                     color: AppColors.darkRed,
                     onPressed: _handleFileImport,
+                    width: buttonWidth,
                   ),
                   const SizedBox(height: 12),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minWidth: MediaQuery.of(context).size.width * 0.6,
-                    ),
-                    child: _buildActionButton(
-                      icon: Icons.add_location_alt,
-                      label: 'Enter Coordinates Manually',
-                      color: Color(0xFFB87333),
-                      onPressed: _handleManualEntry,
-                    ),
+                  _buildActionButton(
+                    icon: Icons.add_location_alt,
+                    label: 'Enter Coordinates Manually',
+                    color: const Color(0xFFB87333),
+                    onPressed: _handleManualEntry,
+                    width: buttonWidth,
                   ),
                   if (_isLoading) ...[
                     const SizedBox(height: 20),

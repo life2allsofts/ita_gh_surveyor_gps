@@ -50,34 +50,34 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
   }
 
   void _loadBannerAd() {
-  // Platform-specific ad unit IDs
-  final adUnitId = Platform.isAndroid 
-      ? 'ca-app-pub-4334052584109954/3711544443' // Android banner
-      : 'ca-app-pub-4334052584109954/7691970296'; // iOS banner
-  
-  _bannerAd = BannerAd(
-    adUnitId: adUnitId,
-    size: AdSize.banner,
-    request: const AdRequest(),
-    listener: BannerAdListener(
-      onAdLoaded: (Ad ad) {
-        setState(() {
-          _isAdLoaded = true;
-        });
-        print('Ad loaded successfully on ${Platform.operatingSystem}');
-      },
-      onAdFailedToLoad: (Ad ad, LoadAdError error) {
-        ad.dispose();
-        print('Ad failed to load on ${Platform.operatingSystem}: $error');
-        
-        // Optional: Retry after a delay
-        Future.delayed(const Duration(seconds: 30), () {
-          if (mounted) _loadBannerAd();
-        });
-      },
-    ),
-  )..load();
-}
+    // Platform-specific ad unit IDs
+    final adUnitId = Platform.isAndroid 
+        ? 'ca-app-pub-4334052584109954/3711544443' // Android banner
+        : 'ca-app-pub-4334052584109954/7691970296'; // iOS banner
+    
+    _bannerAd = BannerAd(
+      adUnitId: adUnitId,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (Ad ad) {
+          setState(() {
+            _isAdLoaded = true;
+          });
+          print('Ad loaded successfully on ${Platform.operatingSystem}');
+        },
+        onAdFailedToLoad: (Ad ad, LoadAdError error) {
+          ad.dispose();
+          print('Ad failed to load on ${Platform.operatingSystem}: $error');
+          
+          // Optional: Retry after a delay
+          Future.delayed(const Duration(seconds: 30), () {
+            if (mounted) _loadBannerAd();
+          });
+        },
+      ),
+    )..load();
+  }
 
   Future<void> _loadGeoJson() async {
     setState(() => _isLoading = true);
@@ -208,18 +208,26 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
     return "$degrees° $minutes′ $seconds″ $direction";
   }
 
+  // Helper method to safely convert values to double and format them
+  String _safeFormatNumber(dynamic value, [int decimalPlaces = 2]) {
+    if (value == null) return 'N/A';
+    
+    try {
+      final numValue = value is num ? value : double.tryParse(value.toString());
+      return numValue?.toStringAsFixed(decimalPlaces) ?? 'N/A';
+    } catch (e) {
+      return 'N/A';
+    }
+  }
+
   Map<String, String> _getDisplayValues(Feature feature) {
     if (widget.reverseConversion) {
       // Grid coordinates display (when in reverseConversion mode)
       return {
-        'Easting (ft)':
-            feature.properties['easting_ft']?.toStringAsFixed(2) ?? 'N/A',
-        'Northing (ft)':
-            feature.properties['northing_ft']?.toStringAsFixed(2) ?? 'N/A',
-        'Easting (m)':
-            feature.properties['easting_m']?.toStringAsFixed(2) ?? 'N/A',
-        'Northing (m)':
-            feature.properties['northing_m']?.toStringAsFixed(2) ?? 'N/A',
+        'Easting (ft)': _safeFormatNumber(feature.properties['easting_ft']),
+        'Northing (ft)': _safeFormatNumber(feature.properties['northing_ft']),
+        'Easting (m)': _safeFormatNumber(feature.properties['easting_m']),
+        'Northing (m)': _safeFormatNumber(feature.properties['northing_m']),
       };
     } else {
       // Geo coordinates display (normal mode)
@@ -245,16 +253,14 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
     } else {
       // In geo-to-grid mode, show original grid values (like in screenshot)
       originalValues.addAll({
-        'Original Easting (ft)':
-            props['easting']?.toString() ??
-            props['Original Easting']?.toString() ??
-            props['easting_ft']?.toString() ??
-            'N/A',
-        'Original Northing (ft)':
-            props['northing']?.toString() ??
-            props['Original Northing']?.toString() ??
-            props['northing_ft']?.toString() ??
-            'N/A',
+        'Original Easting (ft)': _safeFormatNumber(
+          props['easting'] ?? props['Original Easting'] ?? props['easting_ft'],
+          2
+        ),
+        'Original Northing (ft)': _safeFormatNumber(
+          props['northing'] ?? props['Original Northing'] ?? props['northing_ft'],
+          2
+        ),
       });
     }
 
@@ -281,12 +287,18 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            // Ad banner at the top
+            // Ad banner at the top - Fixed container constraints
             if (_isAdLoaded && _bannerAd != null)
               Container(
                 alignment: Alignment.center,
-                width: _bannerAd!.size.width.toDouble(),
+                width: double.infinity, // Use full width
                 height: _bannerAd!.size.height.toDouble(),
+                constraints: BoxConstraints(
+                  minWidth: _bannerAd!.size.width.toDouble(),
+                  maxWidth: MediaQuery.of(context).size.width,
+                  minHeight: _bannerAd!.size.height.toDouble(),
+                  maxHeight: _bannerAd!.size.height.toDouble(),
+                ),
                 child: AdWidget(ad: _bannerAd!),
               ),
             if (_isAdLoaded && _bannerAd != null) const SizedBox(height: 16),

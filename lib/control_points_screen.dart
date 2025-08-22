@@ -280,7 +280,7 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
             subtitle: Text(point.town ?? 'Unknown location'),
             trailing: IconButton(
               icon: const Icon(Icons.navigation),
-              onPressed: () => _launchMaps(point.lat, point.lon),
+              onPressed: () => _launchGoogleMaps(point.lat, point.lon),
             ),
             onTap: () => _showPointDetails(point),
           ),
@@ -289,13 +289,30 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
     );
   }
 
-  Future<void> _launchMaps(double lat, double lon) async {
-    final uri = Uri.parse('https://www.google.com/maps?q=$lat,$lon');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    } else {
+Future<void> _launchGoogleMaps(double lat, double lon) async {
+    final urls = [
+      Uri.parse('https://www.google.com/maps/search/?api=1&query=$lat,$lon'),
+      Uri.parse('https://maps.google.com/maps?q=$lat,$lon'),
+      Uri.parse('geo:$lat,$lon?q=$lat,$lon'),
+    ];
+
+    for (final uri in urls) {
+      try {
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+          return;
+        }
+      } catch (e) {
+        debugPrint('Failed to launch $uri: $e');
+      }
+    }
+
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not launch maps')),
+        const SnackBar(
+          content: Text('Could not launch maps. Please install Google Maps.'),
+          backgroundColor: AppColors.errorRed,
+        ),
       );
     }
   }
@@ -331,7 +348,7 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
             child: const Text('Navigate'),
             onPressed: () {
               Navigator.pop(ctx);
-              _launchMaps(point.lat, point.lon);
+              _launchGoogleMaps(point.lat, point.lon);
             },
           ),
         ],

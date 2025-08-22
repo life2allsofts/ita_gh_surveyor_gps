@@ -248,7 +248,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         const SizedBox(height: 16),
         Text(
-          'Ghana Grid Converter',
+          'ITA-GH-Surveyor GPS',
+          textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: logoSize * 0.24,
             fontWeight: FontWeight.bold,
@@ -256,12 +257,25 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
-          'Transform coordinates with precision',
-          style: TextStyle(
-            fontSize: logoSize * 0.14,
-            color: AppColors.textDark.withOpacity(0.7),
-          ),
+        Column(
+          children: [
+            Text(
+              'Ghana Grid Converter &',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: logoSize * 0.14,
+                color: AppColors.textDark.withOpacity(0.7),
+              ),
+            ),
+            Text(
+              'Control Points Locator',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: logoSize * 0.14,
+                color: AppColors.textDark.withOpacity(0.7),
+              ),
+            ),
+          ],
         ),
       ],
     );

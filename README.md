@@ -274,7 +274,7 @@ Isaac Tetteh-Apotey
 
 🌐 Portfolio: life2allsofts.github.io
 
-💼 LinkedIn: Isaac Tetteh-Apotey
+💼 LinkedIn: [Isaac Tetteh-Apotey](https://www.linkedin.com/in/isaac-tetteh-apotey-67408b89/)
 
 Professional Background:
 Geomatics Engineer with 15+ years experience

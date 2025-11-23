@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![App Logo](assets/images/app_logo.png)
+<img src="assets/images/app_logo.png" width="200" height="200" alt="ITA-Gh-Surveyor GPS Logo">
 
 **A Revolutionary 2-in-1 Geospatial Suite for Ghana's Land Sector**
 
@@ -308,4 +308,4 @@ Built with ❤️ for Ghana's Land Sector
 
 Transforming Land Administration Through Technology
 
-</div> ```
+</div> 

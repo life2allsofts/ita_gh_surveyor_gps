@@ -18,7 +18,7 @@ Thank you for your interest in contributing to this project! Since this is curre
 
 ## Getting Help
 - Create an issue for bugs or feature requests
-- Email: isaact19@gmail.com for direct inquiries
+- Email: tettehapotey@gmail.com for direct inquiries
 
 ## Note
 This is a private repository. Access is currently restricted to authorized contributors only.

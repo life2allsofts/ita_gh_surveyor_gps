@@ -286,7 +286,7 @@ Ghana Institution of Surveyors (GhIS) Member
 Full-Stack Developer specializing in geospatial solutions
 
 🆘 Support
-For support, email isaact19@gmail.com or create an issue in this repository.
+For support, email tettehapotey@gmail.com or create an issue in this repository.
 
 🔮 Future Enhancements
 Real-time GPS integration

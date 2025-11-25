@@ -321,7 +321,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Switch(
             value: _isGridToGeo,
             onChanged: (value) => setState(() => _isGridToGeo = value),
-            activeColor: AppColors.darkRed,
+            activeThumbColor: AppColors.darkRed,
             inactiveThumbColor: AppColors.lightGold,
           ),
           Text(

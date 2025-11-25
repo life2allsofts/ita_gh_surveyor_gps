@@ -2,6 +2,8 @@ import UIKit
 import Flutter
 import GoogleMobileAds
 import AppTrackingTransparency
+import FirebaseCore
+
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {

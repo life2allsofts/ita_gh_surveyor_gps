@@ -5,7 +5,6 @@ import 'package:ita_gh_surveyor_gps/geojson_viewer_page.dart';
 import 'package:ita_gh_surveyor_gps/utils/coordinate_converter.dart';
 import 'package:ita_gh_surveyor_gps/widgets/coordinate_input_field.dart';
 
-
 class ManualEntryScreen extends StatefulWidget {
   final String outputPath;
   final bool isGridToGeo;
@@ -235,87 +234,89 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
           );
   }
 
-  Widget _buildCoordinateList() {
-    if (_coordinates.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.all(16.0),
-        child: Text('No coordinates added yet'),
-      );
-    }
-
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: _coordinates.length,
-      itemBuilder: (context, index) {
-        final coord = _coordinates[index];
-        return Card(
-          margin: const EdgeInsets.symmetric(vertical: 4),
-          child: ListTile(
-            title: Text(widget.isGridToGeo
-                ? 'Easting: ${coord['easting']?.toStringAsFixed(2)} ft, Northing: ${coord['northing']?.toStringAsFixed(2)} ft'
-                : 'Lat: ${coord['latitude']?.toStringAsFixed(6)}, Lon: ${coord['longitude']?.toStringAsFixed(6)}'),
-            subtitle: !widget.isGridToGeo 
-                ? Text('DMS: ${CoordinateConverter.decimalToDMS(coord['latitude']!, isLatitude: true)}\n'
-                        'DMS: ${CoordinateConverter.decimalToDMS(coord['longitude']!, isLatitude: false)}')
-                : null,
-            trailing: IconButton(
-              icon: const Icon(Icons.delete, color: Colors.red),
-              onPressed: () => setState(() => _coordinates.removeAt(index)),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.isGridToGeo ? 'Manual Grid Entry' : 'Manual Geo Entry'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              TextFormField(
-                controller: _idController,
-                decoration: const InputDecoration(labelText: 'ID/Name'),
-                validator: (value) => value?.isEmpty ?? true ? 'Required' : null,
-              ),
-              const SizedBox(height: 20),
-              _buildInputFields(),
-              const SizedBox(height: 10),
-              ElevatedButton(
-                onPressed: _addCoordinate,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.darkRed,
-                  minimumSize: const Size(double.infinity, 50),
+      body: Form(
+        key: _formKey,
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextFormField(
+                  controller: _idController,
+                  decoration: const InputDecoration(labelText: 'ID/Name'),
+                  validator: (value) => value?.isEmpty ?? true ? 'Required' : null,
                 ),
-                child: const Text('Add Coordinate', style: TextStyle(color: Colors.white)),
-              ),
-              const SizedBox(height: 20),
-              const Text(
-                'Added Coordinates:',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 10),
-              Expanded(child: _buildCoordinateList()),
-              const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: _isLoading ? null : _saveCoordinates,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.darkRed,
-                  minimumSize: const Size(double.infinity, 50),
+                const SizedBox(height: 20),
+                _buildInputFields(),
+                const SizedBox(height: 10),
+                ElevatedButton(
+                  onPressed: _addCoordinate,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.darkRed,
+                    minimumSize: const Size(double.infinity, 50),
+                  ),
+                  child: const Text('Add Coordinate', style: TextStyle(color: Colors.white)),
                 ),
-                child: _isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text('Convert and View', style: TextStyle(color: Colors.white)),
-              ),
-            ],
+                const SizedBox(height: 20),
+                const Text(
+                  'Added Coordinates:',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 10),
+                
+                // Coordinate List
+                if (_coordinates.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.all(16.0),
+                    child: Text(
+                      'No coordinates added yet',
+                      style: TextStyle(color: Colors.grey),
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                else
+                  ..._coordinates.asMap().entries.map((entry) {
+                    final index = entry.key;
+                    final coord = entry.value;
+                    return Card(
+                      margin: const EdgeInsets.symmetric(vertical: 4),
+                      child: ListTile(
+                        title: Text(widget.isGridToGeo
+                            ? 'Easting: ${coord['easting']?.toStringAsFixed(2)} ft, Northing: ${coord['northing']?.toStringAsFixed(2)} ft'
+                            : 'Lat: ${coord['latitude']?.toStringAsFixed(6)}, Lon: ${coord['longitude']?.toStringAsFixed(6)}'),
+                        subtitle: !widget.isGridToGeo 
+                            ? Text('DMS: ${CoordinateConverter.decimalToDMS(coord['latitude']!, isLatitude: true)}\n'
+                                    'DMS: ${CoordinateConverter.decimalToDMS(coord['longitude']!, isLatitude: false)}')
+                            : null,
+                        trailing: IconButton(
+                          icon: const Icon(Icons.delete, color: Colors.red),
+                          onPressed: () => setState(() => _coordinates.removeAt(index)),
+                        ),
+                      ),
+                    );
+                  }),
+                
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  onPressed: _isLoading ? null : _saveCoordinates,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.darkRed,
+                    minimumSize: const Size(double.infinity, 50),
+                  ),
+                  child: _isLoading
+                      ? const CircularProgressIndicator(color: Colors.white)
+                      : const Text('Convert and View', style: TextStyle(color: Colors.white)),
+                ),
+                const SizedBox(height: 20), // Extra padding at bottom
+              ],
+            ),
           ),
         ),
       ),

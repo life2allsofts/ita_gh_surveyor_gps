@@ -30,7 +30,7 @@ android {
 
     defaultConfig {
         applicationId = "com.life2allsofts.ita_gh_surveyor_gps"
-        minSdk = 23
+        minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

@@ -305,7 +305,8 @@ Integration with Lands Commission systems
 
 <div align="center">
 Built with ❤️ for Ghana's Land Sector
+</div>
 
+<div align="center">
 Transforming Land Administration Through Technology
-
 </div> 

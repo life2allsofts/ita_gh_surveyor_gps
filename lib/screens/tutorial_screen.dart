@@ -13,6 +13,7 @@ class TutorialScreen extends StatefulWidget {
 
 class _TutorialScreenState extends State<TutorialScreen> {
   int _currentStep = 0;
+  late PageController _pageController; // Add PageController
   
   final List<TutorialStep> _tutorialSteps = [
     TutorialStep(
@@ -210,6 +211,18 @@ Happy surveying! 🗺️
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(); // Initialize PageController
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose(); // Dispose PageController
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -236,6 +249,7 @@ Happy surveying! 🗺️
           children: [
             Expanded(
               child: PageView.builder(
+                controller: _pageController, // Connect PageController
                 itemCount: _tutorialSteps.length,
                 onPageChanged: (index) {
                   setState(() => _currentStep = index);
@@ -301,7 +315,10 @@ Happy surveying! 🗺️
           if (_currentStep > 0)
             TextButton(
               onPressed: () {
-                setState(() => _currentStep--);
+                _pageController.previousPage(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeInOut,
+                );
               },
               child: const Row(
                 children: [
@@ -334,7 +351,10 @@ Happy surveying! 🗺️
           ElevatedButton(
             onPressed: () {
               if (_currentStep < _tutorialSteps.length - 1) {
-                setState(() => _currentStep++);
+                _pageController.nextPage(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeInOut,
+                );
               } else {
                 if (widget.showOnFirstLaunch) {
                   // Navigate to home screen

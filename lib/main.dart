@@ -10,8 +10,14 @@ import 'package:ita_gh_surveyor_gps/utils/geojson_converter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'dart:io';
+
+// Import the new screens
+import 'screens/faq_screen.dart';
+import 'screens/privacy_policy_screen.dart';
+import 'screens/terms_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -139,12 +145,63 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _loadBannerAd(); // Load ad when screen initializes
+    _checkFirstLaunch();
   }
 
   @override
   void dispose() {
     _bannerAd?.dispose();
     super.dispose();
+  }
+
+  Future<void> _checkFirstLaunch() async {
+    final prefs = await SharedPreferences.getInstance();
+    bool firstLaunch = prefs.getBool('first_launch') ?? true;
+    
+    if (firstLaunch && mounted) {
+      await showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => AlertDialog(
+          title: const Text('Welcome to ITA-Gh-Surveyor GPS!'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Please review our policies:'),
+                const SizedBox(height: 10),
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    Navigator.push(context,
+                      MaterialPageRoute(builder: (_) => PrivacyPolicyScreen()));
+                  },
+                  child: const Text('Privacy Policy'),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    Navigator.push(context,
+                      MaterialPageRoute(builder: (_) => TermsScreen()));
+                  },
+                  child: const Text('Terms of Service'),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                prefs.setBool('first_launch', false);
+                Navigator.pop(context);
+              },
+              child: const Text('I Agree & Continue'),
+            ),
+          ],
+        ),
+      );
+    }
   }
 
   void _loadBannerAd() {
@@ -368,6 +425,23 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Future<void> _launchEmail(String email) async {
+    final Uri emailLaunchUri = Uri(
+      scheme: 'mailto',
+      path: email,
+    );
+    
+    if (await canLaunch(emailLaunchUri.toString())) {
+      await launch(emailLaunchUri.toString());
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not launch email client')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -376,7 +450,64 @@ class _HomeScreenState extends State<HomeScreen> {
     double buttonWidth = screenWidth > 600 ? 250 : 180;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('ITA-Gh-Surveyor GPS')),
+      appBar: AppBar(
+        title: const Text('ITA-Gh-Surveyor GPS'),
+        actions: [
+          // Add menu button to app bar
+          PopupMenuButton<String>(
+            icon: Icon(Icons.more_vert, color: AppColors.lightGold),
+            onSelected: (value) {
+              switch (value) {
+                case 'faq':
+                  Navigator.push(context, 
+                    MaterialPageRoute(builder: (_) => FAQScreen()));
+                  break;
+                case 'privacy':
+                  Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => PrivacyPolicyScreen()));
+                  break;
+                case 'terms':
+                  Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => TermsScreen()));
+                  break;
+                case 'contact':
+                  _launchEmail('tettehapotey@gmail.com');
+                  break;
+              }
+            },
+            itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+              const PopupMenuItem<String>(
+                value: 'faq',
+                child: ListTile(
+                  leading: Icon(Icons.help_outline, color: Colors.blue),
+                  title: Text('FAQ'),
+                ),
+              ),
+              const PopupMenuItem<String>(
+                value: 'privacy',
+                child: ListTile(
+                  leading: Icon(Icons.privacy_tip, color: Colors.green),
+                  title: Text('Privacy Policy'),
+                ),
+              ),
+              const PopupMenuItem<String>(
+                value: 'terms',
+                child: ListTile(
+                  leading: Icon(Icons.description, color: Colors.orange),
+                  title: Text('Terms of Service'),
+                ),
+              ),
+              const PopupMenuItem<String>(
+                value: 'contact',
+                child: ListTile(
+                  leading: Icon(Icons.mail, color: Colors.red),
+                  title: Text('Contact Support'),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
       body: Center(
         child: SingleChildScrollView(
           child: ConstrainedBox(

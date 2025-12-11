@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:ita_gh_surveyor_gps/models/tutorial_step.dart';
 import 'package:ita_gh_surveyor_gps/screens/main_navigation_screen.dart';
+import 'package:ita_gh_surveyor_gps/utils/sample_downloader.dart';
 
 class TutorialScreen extends StatefulWidget {
   final bool showOnFirstLaunch;
@@ -13,7 +15,7 @@ class TutorialScreen extends StatefulWidget {
 
 class _TutorialScreenState extends State<TutorialScreen> {
   int _currentStep = 0;
-  late PageController _pageController; // Add PageController
+  late PageController _pageController;
   
   final List<TutorialStep> _tutorialSteps = [
     TutorialStep(
@@ -57,6 +59,9 @@ STEPS:
 7. Tap "View on Map" to see location
 ''',
       image: Icons.edit_location,
+      hasCopyButton: true,
+      copyText: 'SGGA EX/06/1, 1199669.57, 333455.78',
+      copyLabel: 'Copy Test Coordinates',
     ),
     TutorialStep(
       title: 'Manual Entry: Geo to Grid',
@@ -81,6 +86,9 @@ STEPS:
 8. Tap "Convert and View"
 ''',
       image: Icons.edit_location_alt,
+      hasCopyButton: true,
+      copyText: 'SGGA EX/06/1, 5.588219, -0.175130',
+      copyLabel: 'Copy Test Coordinates',
     ),
     TutorialStep(
       title: 'CSV Import: Grid to Geo',
@@ -88,7 +96,7 @@ STEPS:
 CREATE CSV WITH THESE HEADINGS:
 ID, Northing, Easting
 
-VERIFIED TEST DATA (Copy exactly):
+VERIFIED TEST DATA:
 ID,Northing,Easting
 SGGA EX/06/1,333455.777,1199669.571
 SG N 16/60/2,2241939.72,267125.04
@@ -101,8 +109,19 @@ STEPS:
 4. Select CSV file
 5. View results
 6. Tap "View on Map" for any point
+
+💡 **TIP:** Sample CSV files are included in the app!
 ''',
       image: Icons.upload_file,
+      hasCopyButton: true,
+      hasDownloadButton: true,
+      copyText: '''ID,Northing,Easting
+SGGA EX/06/1,333455.777,1199669.571
+SG N 16/60/2,2241939.72,267125.04
+SGW 3/03/306B1,278338.10,486341.21''',
+      copyLabel: 'Copy CSV Data',
+      downloadType: 'grid_to_geo',
+      downloadLabel: 'Download Sample CSV',
     ),
     TutorialStep(
       title: 'CSV Import: Geo to Grid',
@@ -110,7 +129,7 @@ STEPS:
 CREATE CSV WITH THESE HEADINGS:
 ID, Latitude, Longitude
 
-VERIFIED TEST DATA (Copy exactly):
+VERIFIED TEST DATA:
 ID,Latitude,Longitude
 SGGA EX/06/1,5.588219,-0.175130
 SG N 16/60/2,10.845183,-2.763999
@@ -124,8 +143,19 @@ STEPS:
 5. View converted grid coordinates
 
 Note: Use negative values for West longitudes
+
+💡 **TIP:** Sample CSV files are included in the app!
 ''',
       image: Icons.download,
+      hasCopyButton: true,
+      hasDownloadButton: true,
+      copyText: '''ID,Latitude,Longitude
+SGGA EX/06/1,5.588219,-0.175130
+SG N 16/60/2,10.845183,-2.763999
+SGW 3/03/306B1,5.435755,-2.137597''',
+      copyLabel: 'Copy CSV Data',
+      downloadType: 'geo_to_grid',
+      downloadLabel: 'Download Sample CSV',
     ),
     TutorialStep(
       title: 'Control Points Finder',
@@ -159,6 +189,9 @@ VERIFIED POINTS TO TEST:
 📊 DATABASE: 300+ verified points across Ghana
 ''',
       image: Icons.pin_drop,
+      hasCopyButton: true,
+      copyText: 'SGGA EX/06/1\nSG N 16/60/2\nSGW 3/03/306B1',
+      copyLabel: 'Copy Test IDs',
     ),
     TutorialStep(
       title: 'Real-World Scenarios',
@@ -194,6 +227,11 @@ SCENARIO 3: DIASPORA LAND VERIFICATION
       content: '''
 You're now ready to use ITA-Surveyor-GPS!
 
+📁 **SAMPLE FILES INCLUDED:**
+The app includes sample CSV files you can use for testing:
+• grid_to_geo_sample.csv - Grid to Geographic conversion
+• geo_to_grid_sample.csv - Geographic to Grid conversion
+
 📞 **Need Help?**
 Email: tettehapotey@gmail.com
 Phone: +233-559846747
@@ -213,12 +251,12 @@ Happy surveying! 🗺️
   @override
   void initState() {
     super.initState();
-    _pageController = PageController(); // Initialize PageController
+    _pageController = PageController();
   }
 
   @override
   void dispose() {
-    _pageController.dispose(); // Dispose PageController
+    _pageController.dispose();
     super.dispose();
   }
 
@@ -249,7 +287,7 @@ Happy surveying! 🗺️
           children: [
             Expanded(
               child: PageView.builder(
-                controller: _pageController, // Connect PageController
+                controller: _pageController,
                 itemCount: _tutorialSteps.length,
                 onPageChanged: (index) {
                   setState(() => _currentStep = index);
@@ -267,44 +305,95 @@ Happy surveying! 🗺️
   }
 
   Widget _buildTutorialPage(TutorialStep step) {
-    return Padding(
-      padding: const EdgeInsets.all(24.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            step.image,
-            size: 80,
-            color: Colors.blue[800],
+  return Padding(
+    padding: const EdgeInsets.all(24.0),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(
+          step.image,
+          size: 80,
+          color: Colors.blue[800],
+        ),
+        const SizedBox(height: 24),
+        Text(
+          step.title,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.blue[900],
           ),
-          const SizedBox(height: 24),
-          Text(
-            step.title,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Colors.blue[900],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Text(
-                step.content,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 16,
-                  height: 1.5,
-                  color: Colors.black87,
+        ),
+        const SizedBox(height: 16),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                Text(
+                  step.content,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    height: 1.5,
+                    color: Colors.black87,
+                  ),
                 ),
-              ),
+                if (step.hasCopyButton || step.hasDownloadButton)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 20),
+                    child: Column(
+                      children: [
+                        if (step.hasCopyButton)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: ElevatedButton.icon(
+                              icon: const Icon(Icons.copy, size: 18),
+                              label: Text(step.copyLabel ?? 'Copy to Clipboard'),
+                              onPressed: () {
+                                Clipboard.setData(
+                                  ClipboardData(text: step.copyText ?? ''),
+                                );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Copied to clipboard!'),
+                                    duration: Duration(seconds: 2),
+                                  ),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.green[700],
+                                foregroundColor: Colors.white,
+                              ),
+                            ),
+                          ),
+                        if (step.hasDownloadButton)
+                          ElevatedButton.icon(
+                            icon: const Icon(Icons.download, size: 18),
+                            label: Text(step.downloadLabel ?? 'Download Sample'),
+                            onPressed: () async {
+                              if (step.downloadType == 'grid_to_geo') {
+                                await SampleDownloader.downloadGridToGeoSample(context);  // FIXED
+                              } else if (step.downloadType == 'geo_to_grid') {
+                                await SampleDownloader.downloadGeoToGridSample(context);  // FIXED
+                              }
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.blue[700],
+                              foregroundColor: Colors.white,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
             ),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
+}
 
   Widget _buildNavigationButtons() {
     return Padding(

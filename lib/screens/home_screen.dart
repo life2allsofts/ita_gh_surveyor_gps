@@ -31,8 +31,11 @@ class _HomeScreenState extends State<HomeScreen> {
   String _status = '';
   bool _isLoading = false;
   bool _isGridToGeo = true;
-  final int _actionCount = 0; // Track user actions for smart ad showing
-
+  
+  // Track toggle interactions for smart ad frequency
+  int _toggleCount = 0;
+  DateTime? _lastToggleTime;
+  
   // Ad-related variables
   BannerAd? _bannerAd;
   bool _isAdLoaded = false;
@@ -40,12 +43,17 @@ class _HomeScreenState extends State<HomeScreen> {
   // Interstitial Ad variables
   InterstitialAd? _interstitialAd;
   bool _isInterstitialAdLoaded = false;
+  
+  // Toggle ad variables
+  InterstitialAd? _toggleInterstitialAd;
+  bool _isToggleAdLoaded = false;
 
   @override
   void initState() {
     super.initState();
     _loadBannerAd(); // Load banner ad when screen initializes
-    _loadInterstitialAd(); // Load interstitial ad on startup
+    _loadInterstitialAd(); // Load main interstitial ad on startup
+    _loadToggleInterstitialAd(); // Load dedicated ad for toggle
     _checkFirstLaunch();
   }
 
@@ -53,6 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     _bannerAd?.dispose();
     _interstitialAd?.dispose();
+    _toggleInterstitialAd?.dispose();
     super.dispose();
   }
 
@@ -149,7 +158,7 @@ class _HomeScreenState extends State<HomeScreen> {
     )..load();
   }
 
-  // ==================== INTERSTITIAL AD METHODS ====================
+  // ==================== MAIN INTERSTITIAL AD METHODS ====================
   
   void _loadInterstitialAd() {
     final adUnitId = Platform.isAndroid
@@ -166,30 +175,30 @@ class _HomeScreenState extends State<HomeScreen> {
         onAdLoaded: (InterstitialAd ad) {
           _interstitialAd = ad;
           _isInterstitialAdLoaded = true;
-          print('✅ Interstitial ad loaded successfully');
+          print('✅ Main interstitial ad loaded successfully');
           
           // Set up callbacks for when ad is shown/dismissed
           ad.fullScreenContentCallback = FullScreenContentCallback(
             onAdDismissedFullScreenContent: (InterstitialAd ad) {
-              print('Interstitial ad dismissed');
+              print('Main interstitial ad dismissed');
               ad.dispose();
               _loadInterstitialAd(); // Pre-load the next ad
             },
             onAdFailedToShowFullScreenContent: (InterstitialAd ad, AdError error) {
-              print('Failed to show interstitial: $error');
+              print('Failed to show main interstitial: $error');
               ad.dispose();
               _loadInterstitialAd();
             },
             onAdShowedFullScreenContent: (InterstitialAd ad) {
-              print('Interstitial ad showed full screen content');
+              print('Main interstitial ad showed full screen content');
             },
             onAdImpression: (InterstitialAd ad) {
-              print('Interstitial ad impression recorded');
+              print('Main interstitial ad impression recorded');
             },
           );
         },
         onAdFailedToLoad: (LoadAdError error) {
-          print('❌ Interstitial failed to load: $error');
+          print('❌ Main interstitial failed to load: $error');
           // Retry after delay
           Future.delayed(const Duration(seconds: 60), () {
             if (mounted) _loadInterstitialAd();
@@ -199,14 +208,124 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _showInterstitialAd() {
-  if (_isInterstitialAdLoaded && _interstitialAd != null) {
-    print('Showing interstitial ad now.');
-    _interstitialAd!.show();
-  } else {
-    print('Interstitial ad not ready or not loaded');
+  // ==================== TOGGLE INTERSTITIAL AD METHODS ====================
+  
+  void _loadToggleInterstitialAd() {
+    final adUnitId = Platform.isAndroid
+        ? 'ca-app-pub-4334052584109954/2942455509' // Same ad unit ID or different one
+        : 'ca-app-pub-4334052584109954/2942455509';
+
+    InterstitialAd.load(
+      adUnitId: adUnitId,
+      request: const AdRequest(
+        keywords: ['toggle', 'switch', 'conversion', 'mode', 'settings', 'surveying'],
+      ),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (InterstitialAd ad) {
+          _toggleInterstitialAd = ad;
+          _isToggleAdLoaded = true;
+          print('✅ Toggle interstitial ad loaded successfully');
+          
+          // Set up callbacks for when ad is shown/dismissed
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (InterstitialAd ad) {
+              print('Toggle interstitial ad dismissed');
+              ad.dispose();
+              _loadToggleInterstitialAd(); // Pre-load the next ad
+            },
+            onAdFailedToShowFullScreenContent: (InterstitialAd ad, AdError error) {
+              print('Failed to show toggle interstitial: $error');
+              ad.dispose();
+              _loadToggleInterstitialAd();
+            },
+            onAdShowedFullScreenContent: (InterstitialAd ad) {
+              print('Toggle interstitial ad showed full screen content');
+            },
+            onAdImpression: (InterstitialAd ad) {
+              print('Toggle interstitial ad impression recorded');
+            },
+          );
+        },
+        onAdFailedToLoad: (LoadAdError error) {
+          print('❌ Toggle interstitial failed to load: $error');
+          // Retry after delay
+          Future.delayed(const Duration(seconds: 45), () {
+            if (mounted) _loadToggleInterstitialAd();
+          });
+        },
+      ),
+    );
   }
-}
+
+  void _showInterstitialAd() {
+    if (_isInterstitialAdLoaded && _interstitialAd != null) {
+      print('Showing main interstitial ad now.');
+      _interstitialAd!.show();
+    } else {
+      print('Main interstitial ad not ready or not loaded');
+    }
+  }
+
+  void _showToggleInterstitialAd() {
+    if (_isToggleAdLoaded && _toggleInterstitialAd != null) {
+      print('Showing toggle interstitial ad now.');
+      _toggleInterstitialAd!.show();
+    } else {
+      print('Toggle interstitial ad not ready or not loaded');
+    }
+  }
+
+  // ==================== TOGGLE HANDLING WITH AD STRATEGY ====================
+
+  void _handleToggleChange(bool value) {
+    // Update the toggle state
+    setState(() {
+      _isGridToGeo = value;
+    });
+    
+    // Increment toggle count
+    _toggleCount++;
+    
+    // Record current time
+    final now = DateTime.now();
+    
+    // Smart ad showing strategy:
+    // 1. Show ad on every 3rd toggle (but not too frequently)
+    // 2. Minimum 30 seconds between toggle ads
+    // 3. First toggle after app start gets an ad
+    // 4. If user is toggling rapidly, show ad less frequently
+    
+    bool shouldShowAd = false;
+    
+    if (_lastToggleTime == null) {
+      // First toggle since app start - show ad
+      shouldShowAd = true;
+      print('🎯 First toggle - showing ad');
+    } else {
+      final timeSinceLastAd = now.difference(_lastToggleTime!);
+      
+      if (_toggleCount % 3 == 0 && timeSinceLastAd.inSeconds > 30) {
+        // Every 3rd toggle, but only if at least 30 seconds have passed
+        shouldShowAd = true;
+        print('🎯 3rd toggle (count: $_toggleCount) - showing ad');
+      } else if (timeSinceLastAd.inSeconds > 120) {
+        // If it's been more than 2 minutes since last toggle ad, show one
+        shouldShowAd = true;
+        print('🎯 2+ minutes since last toggle ad - showing ad');
+      }
+    }
+    
+    if (shouldShowAd) {
+      _showToggleInterstitialAd();
+      _toggleCount = 0; // Reset counter after showing ad
+      _lastToggleTime = now;
+    } else {
+      print('Toggle count: $_toggleCount - No ad this time');
+    }
+    
+    // Log toggle action
+    print('🔄 Toggle changed to: ${value ? "Grid to Geo" : "Geo to Grid"}');
+  }
 
   // ==================== APP FUNCTIONALITY METHODS ====================
 
@@ -354,32 +473,112 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildConversionToggle() {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            'Grid to Geo',
-            style: TextStyle(
-              color: _isGridToGeo ? AppColors.darkRed : Colors.grey,
-              fontWeight: _isGridToGeo ? FontWeight.bold : FontWeight.normal,
+          // Toggle labels
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Grid to Geo',
+                style: TextStyle(
+                  color: _isGridToGeo ? AppColors.darkRed : Colors.grey,
+                  fontWeight: _isGridToGeo ? FontWeight.bold : FontWeight.normal,
+                  fontSize: 16,
+                ),
+              ),
+              const SizedBox(width: 20),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: _isGridToGeo ? Colors.green[50] : Colors.blue[50],
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: _isGridToGeo ? Colors.green[200]! : Colors.blue[200]!,
+                  ),
+                ),
+                child: Text(
+                  _isGridToGeo ? 'Active' : 'Inactive',
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: _isGridToGeo ? Colors.green[700] : Colors.blue[700],
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          
+          // The actual toggle switch
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.grey[100],
+              borderRadius: BorderRadius.circular(30),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 4,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Grid to Geo',
+                  style: TextStyle(
+                    color: _isGridToGeo ? AppColors.darkRed : Colors.grey,
+                    fontWeight: _isGridToGeo ? FontWeight.bold : FontWeight.normal,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Switch(
+                  value: _isGridToGeo,
+                  onChanged: _handleToggleChange, // Updated to use new handler
+                  activeThumbColor: AppColors.darkRed,
+                  inactiveThumbColor: AppColors.lightGold,
+                  activeTrackColor: AppColors.darkRed.withOpacity(0.3),
+                  inactiveTrackColor: AppColors.lightGold.withOpacity(0.3),
+                  trackOutlineColor: MaterialStateProperty.resolveWith<Color?>(
+                    (Set<MaterialState> states) {
+                      if (states.contains(MaterialState.selected)) {
+                        return AppColors.darkRed;
+                      }
+                      return AppColors.lightGold;
+                    },
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  'Geo to Grid',
+                  style: TextStyle(
+                    color: !_isGridToGeo ? AppColors.darkRed : Colors.grey,
+                    fontWeight: !_isGridToGeo ? FontWeight.bold : FontWeight.normal,
+                  ),
+                ),
+              ],
             ),
           ),
-          Switch(
-            value: _isGridToGeo,
-            onChanged: (value) => setState(() => _isGridToGeo = value),
-            activeThumbColor: AppColors.darkRed,
-            inactiveThumbColor: AppColors.lightGold,
-          ),
+          const SizedBox(height: 8),
+          
+          // Description based on current mode
           Text(
-            'Geo to Grid',
+            _isGridToGeo 
+                ? 'Convert Ghana Grid coordinates to Latitude/Longitude'
+                : 'Convert Latitude/Longitude to Ghana Grid coordinates',
+            textAlign: TextAlign.center,
             style: TextStyle(
-              color: !_isGridToGeo ? AppColors.darkRed : Colors.grey,
-              fontWeight: !_isGridToGeo ? FontWeight.bold : FontWeight.normal,
+              fontSize: 12,
+              color: Colors.grey[600],
+              fontStyle: FontStyle.italic,
             ),
           ),
         ],
-      )
-      
+      ),
     );
   }
 
@@ -650,13 +849,22 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
                             Text(
-                              'Interstitial: ${_isInterstitialAdLoaded ? "✅ Loaded" : "❌ Not Loaded"}',
+                              'Main Interstitial: ${_isInterstitialAdLoaded ? "✅ Loaded" : "❌ Not Loaded"}',
                               style: const TextStyle(fontSize: 10),
                             ),
                             Text(
-                              'Action Count: $_actionCount',
+                              'Toggle Interstitial: ${_isToggleAdLoaded ? "✅ Loaded" : "❌ Not Loaded"}',
                               style: const TextStyle(fontSize: 10),
                             ),
+                            Text(
+                              'Toggle Count: $_toggleCount',
+                              style: const TextStyle(fontSize: 10),
+                            ),
+                            if (_lastToggleTime != null)
+                              Text(
+                                'Last Toggle Ad: ${_lastToggleTime!.toLocal().toString()}',
+                                style: const TextStyle(fontSize: 10),
+                              ),
                           ],
                         ),
                       ),

@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:ita_gh_surveyor_gps/utils/geojson_converter.dart';
 import 'package:ita_gh_surveyor_gps/geojson_viewer_page.dart';
@@ -37,6 +39,23 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
   double? _currentEasting;
   double? _currentNorthing;
 
+  // ==================== AD VARIABLES ====================
+  
+  // Banner Ad variables
+  BannerAd? _bannerAd;
+  bool _isBannerAdLoaded = false;
+  
+  // Interstitial Ad variables
+  InterstitialAd? _interstitialAd;
+  bool _isInterstitialAdLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBannerAd(); // Load banner ad when screen initializes
+    _loadInterstitialAd(); // Load interstitial ad on startup
+  }
+
   @override
   void dispose() {
     _idController.dispose();
@@ -44,8 +63,108 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
     _northingController.dispose();
     _latitudeController.dispose();
     _longitudeController.dispose();
+    _bannerAd?.dispose(); // Dispose banner ad
+    _interstitialAd?.dispose(); // Dispose interstitial ad
     super.dispose();
   }
+
+  // ==================== BANNER AD METHODS ====================
+  
+  void _loadBannerAd() {
+    final adUnitId = Platform.isAndroid
+        ? 'ca-app-pub-4334052584109954/3711544443' // Your existing banner ID
+        : 'ca-app-pub-4334052584109954/7691970296';
+
+    _bannerAd = BannerAd(
+      adUnitId: adUnitId,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (Ad ad) {
+          setState(() {
+            _isBannerAdLoaded = true;
+          });
+          print('✅ Manual screen banner ad loaded successfully');
+        },
+        onAdFailedToLoad: (Ad ad, LoadAdError error) {
+          print('❌ Manual screen banner ad failed to load: $error');
+          ad.dispose();
+          // Retry after delay
+          Future.delayed(const Duration(seconds: 30), () {
+            if (mounted) _loadBannerAd();
+          });
+        },
+        onAdOpened: (Ad ad) => print('Manual screen banner ad opened'),
+        onAdClosed: (Ad ad) => print('Manual screen banner ad closed'),
+        onAdImpression: (Ad ad) => print('Manual screen banner ad impression'),
+      ),
+    )..load();
+  }
+
+  // ==================== INTERSTITIAL AD METHODS ====================
+  
+  void _loadInterstitialAd() {
+    final adUnitId = Platform.isAndroid
+        ? 'ca-app-pub-4334052584109954/2942455509' // Your interstitial ad unit ID
+        : 'ca-app-pub-4334052584109954/2942455509';
+
+    InterstitialAd.load(
+      adUnitId: adUnitId,
+      request: const AdRequest(
+        keywords: ['conversion', 'surveying', 'coordinates', 'manual entry'],
+      ),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (InterstitialAd ad) {
+          _interstitialAd = ad;
+          _isInterstitialAdLoaded = true;
+          print('✅ Manual screen interstitial ad loaded successfully');
+          
+          // Set up callbacks for when ad is shown/dismissed[citation:2]
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (InterstitialAd ad) {
+              print('Manual screen interstitial ad dismissed');
+              ad.dispose();
+              _loadInterstitialAd(); // Pre-load the next ad
+            },
+            onAdFailedToShowFullScreenContent: (InterstitialAd ad, AdError error) {
+              print('Failed to show manual screen interstitial: $error');
+              ad.dispose();
+              _loadInterstitialAd();
+            },
+            onAdShowedFullScreenContent: (InterstitialAd ad) {
+              print('Manual screen interstitial ad showed full screen content');
+            },
+            onAdImpression: (InterstitialAd ad) {
+              print('Manual screen interstitial ad impression recorded');
+            },
+            onAdClicked: (InterstitialAd ad) {
+              print('Manual screen interstitial ad was clicked');
+            },
+          );
+        },
+        onAdFailedToLoad: (LoadAdError error) {
+          print('❌ Manual screen interstitial failed to load: $error');
+          // Retry after delay
+          Future.delayed(const Duration(seconds: 60), () {
+            if (mounted) _loadInterstitialAd();
+          });
+        },
+      ),
+    );
+  }
+
+  void _showInterstitialAd() {
+    if (_isInterstitialAdLoaded && _interstitialAd != null) {
+      print('Showing manual screen interstitial ad now.');
+      _interstitialAd!.show();
+    } else {
+      print('Manual screen interstitial ad not ready or not loaded');
+      // If ad isn't ready, just proceed with navigation
+      _proceedToGeoJsonViewer();
+    }
+  }
+
+  // ==================== APP FUNCTIONALITY METHODS ====================
 
   void _addCoordinate() {
     if (_formKey.currentState!.validate()) {
@@ -123,24 +242,32 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
         isGridToGeo: widget.isGridToGeo,
       );
 
-      if (mounted) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => GeoJsonViewerPage(geoJsonPath: widget.outputPath),
-          ),
-        );
-      }
+      // Show interstitial ad BEFORE navigation
+      _showInterstitialAd();
+      
     } catch (e) {
       if (mounted) {
+        setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Error: ${e.toString()}')),
         );
       }
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
     }
   }
+
+  void _proceedToGeoJsonViewer() {
+    if (mounted) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => GeoJsonViewerPage(geoJsonPath: widget.outputPath),
+        ),
+      );
+    }
+    if (mounted) setState(() => _isLoading = false);
+  }
+
+  // ==================== UI WIDGETS ====================
 
   Widget _buildInputFields() {
     return widget.isGridToGeo
@@ -234,6 +361,24 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
           );
   }
 
+  Widget _buildBannerAd() {
+    if (!_isBannerAdLoaded || _bannerAd == null) {
+      return const SizedBox.shrink();
+    }
+
+    return Container(
+      width: _bannerAd!.size.width.toDouble(),
+      height: _bannerAd!.size.height.toDouble(),
+      alignment: Alignment.center,
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey[300]!),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: AdWidget(ad: _bannerAd!),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -244,79 +389,88 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
         key: _formKey,
         child: Padding(
           padding: const EdgeInsets.all(16.0),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TextFormField(
-                  controller: _idController,
-                  decoration: const InputDecoration(labelText: 'ID/Name'),
-                  validator: (value) => value?.isEmpty ?? true ? 'Required' : null,
-                ),
-                const SizedBox(height: 20),
-                _buildInputFields(),
-                const SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: _addCoordinate,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.darkRed,
-                    minimumSize: const Size(double.infinity, 50),
-                  ),
-                  child: const Text('Add Coordinate', style: TextStyle(color: Colors.white)),
-                ),
-                const SizedBox(height: 20),
-                const Text(
-                  'Added Coordinates:',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 10),
-                
-                // Coordinate List
-                if (_coordinates.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.all(16.0),
-                    child: Text(
-                      'No coordinates added yet',
-                      style: TextStyle(color: Colors.grey),
-                      textAlign: TextAlign.center,
-                    ),
-                  )
-                else
-                  ..._coordinates.asMap().entries.map((entry) {
-                    final index = entry.key;
-                    final coord = entry.value;
-                    return Card(
-                      margin: const EdgeInsets.symmetric(vertical: 4),
-                      child: ListTile(
-                        title: Text(widget.isGridToGeo
-                            ? 'Easting: ${coord['easting']?.toStringAsFixed(2)} ft, Northing: ${coord['northing']?.toStringAsFixed(2)} ft'
-                            : 'Lat: ${coord['latitude']?.toStringAsFixed(6)}, Lon: ${coord['longitude']?.toStringAsFixed(6)}'),
-                        subtitle: !widget.isGridToGeo 
-                            ? Text('DMS: ${CoordinateConverter.decimalToDMS(coord['latitude']!, isLatitude: true)}\n'
-                                    'DMS: ${CoordinateConverter.decimalToDMS(coord['longitude']!, isLatitude: false)}')
-                            : null,
-                        trailing: IconButton(
-                          icon: const Icon(Icons.delete, color: Colors.red),
-                          onPressed: () => setState(() => _coordinates.removeAt(index)),
-                        ),
+          child: Column(
+            children: [
+              // Banner Ad at the top[citation:1]
+              _buildBannerAd(),
+              
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      TextFormField(
+                        controller: _idController,
+                        decoration: const InputDecoration(labelText: 'ID/Name'),
+                        validator: (value) => value?.isEmpty ?? true ? 'Required' : null,
                       ),
-                    );
-                  }),
-                
-                const SizedBox(height: 20),
-                ElevatedButton(
-                  onPressed: _isLoading ? null : _saveCoordinates,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.darkRed,
-                    minimumSize: const Size(double.infinity, 50),
+                      const SizedBox(height: 20),
+                      _buildInputFields(),
+                      const SizedBox(height: 10),
+                      ElevatedButton(
+                        onPressed: _addCoordinate,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.darkRed,
+                          minimumSize: const Size(double.infinity, 50),
+                        ),
+                        child: const Text('Add Coordinate', style: TextStyle(color: Colors.white)),
+                      ),
+                      const SizedBox(height: 20),
+                      const Text(
+                        'Added Coordinates:',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 10),
+                      
+                      // Coordinate List
+                      if (_coordinates.isEmpty)
+                        const Padding(
+                          padding: EdgeInsets.all(16.0),
+                          child: Text(
+                            'No coordinates added yet',
+                            style: TextStyle(color: Colors.grey),
+                            textAlign: TextAlign.center,
+                          ),
+                        )
+                      else
+                        ..._coordinates.asMap().entries.map((entry) {
+                          final index = entry.key;
+                          final coord = entry.value;
+                          return Card(
+                            margin: const EdgeInsets.symmetric(vertical: 4),
+                            child: ListTile(
+                              title: Text(widget.isGridToGeo
+                                  ? 'Easting: ${coord['easting']?.toStringAsFixed(2)} ft, Northing: ${coord['northing']?.toStringAsFixed(2)} ft'
+                                  : 'Lat: ${coord['latitude']?.toStringAsFixed(6)}, Lon: ${coord['longitude']?.toStringAsFixed(6)}'),
+                              subtitle: !widget.isGridToGeo 
+                                  ? Text('DMS: ${CoordinateConverter.decimalToDMS(coord['latitude']!, isLatitude: true)}\n'
+                                          'DMS: ${CoordinateConverter.decimalToDMS(coord['longitude']!, isLatitude: false)}')
+                                  : null,
+                              trailing: IconButton(
+                                icon: const Icon(Icons.delete, color: Colors.red),
+                                onPressed: () => setState(() => _coordinates.removeAt(index)),
+                              ),
+                            ),
+                          );
+                        }),
+                      
+                      const SizedBox(height: 20),
+                      ElevatedButton(
+                        onPressed: _isLoading ? null : _saveCoordinates,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.darkRed,
+                          minimumSize: const Size(double.infinity, 50),
+                        ),
+                        child: _isLoading
+                            ? const CircularProgressIndicator(color: Colors.white)
+                            : const Text('Convert and View', style: TextStyle(color: Colors.white)),
+                      ),
+                      const SizedBox(height: 20), // Extra padding at bottom
+                    ],
                   ),
-                  child: _isLoading
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text('Convert and View', style: TextStyle(color: Colors.white)),
                 ),
-                const SizedBox(height: 20), // Extra padding at bottom
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

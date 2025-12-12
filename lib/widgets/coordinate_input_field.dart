@@ -9,12 +9,12 @@ class CoordinateInputField extends StatefulWidget {
   final bool isGridCoordinate;
 
   const CoordinateInputField({
-    Key? key,
+    super.key,
     required this.onCoordinateEntered,
     required this.isLatitude,
     required this.label,
     this.isGridCoordinate = false,
-  }) : super(key: key);
+  });
 
   @override
   _CoordinateInputFieldState createState() => _CoordinateInputFieldState();
@@ -194,11 +194,11 @@ class _CoordinateInputFieldState extends State<CoordinateInputField> {
             SizedBox(height: 8),
             ElevatedButton(
               onPressed: _processCoordinate,
-              child: Text('Set ${widget.label}'),
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 40),
                 backgroundColor: Colors.blue[700],
               ),
+              child: Text('Set ${widget.label}'),
             ),
           ],
         ),

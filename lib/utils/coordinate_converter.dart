@@ -72,7 +72,7 @@ class CoordinateConverter {
         ? (decimal >= 0 ? 'N' : 'S')
         : (decimal >= 0 ? 'E' : 'W');
     
-    return "${degrees}° ${minutes}' ${seconds.toStringAsFixed(2)}\" $hemisphere";
+    return "$degrees° $minutes' ${seconds.toStringAsFixed(2)}\" $hemisphere";
   }
 
   /// Validate Ghana coordinate ranges

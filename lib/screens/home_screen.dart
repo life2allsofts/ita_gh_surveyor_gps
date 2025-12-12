@@ -1,4 +1,7 @@
+// home_screen.dart - COMPLETE VERSION WITH INTERSTITIAL ADS
+
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -28,21 +31,28 @@ class _HomeScreenState extends State<HomeScreen> {
   String _status = '';
   bool _isLoading = false;
   bool _isGridToGeo = true;
+  final int _actionCount = 0; // Track user actions for smart ad showing
 
   // Ad-related variables
   BannerAd? _bannerAd;
   bool _isAdLoaded = false;
+  
+  // Interstitial Ad variables
+  InterstitialAd? _interstitialAd;
+  bool _isInterstitialAdLoaded = false;
 
   @override
   void initState() {
     super.initState();
-    _loadBannerAd(); // Load ad when screen initializes
+    _loadBannerAd(); // Load banner ad when screen initializes
+    _loadInterstitialAd(); // Load interstitial ad on startup
     _checkFirstLaunch();
   }
 
   @override
   void dispose() {
     _bannerAd?.dispose();
+    _interstitialAd?.dispose();
     super.dispose();
   }
 
@@ -111,9 +121,11 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  // ==================== BANNER AD METHODS ====================
+  
   void _loadBannerAd() {
     final adUnitId = Platform.isAndroid
-        ? 'ca-app-pub-4334052584109954/3711544443'
+        ? 'ca-app-pub-4334052584109954/3711544443' // Your existing banner ID
         : 'ca-app-pub-4334052584109954/7691970296';
 
     _bannerAd = BannerAd(
@@ -127,6 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
         onAdFailedToLoad: (Ad ad, LoadAdError error) {
+          print('Banner ad failed to load: $error');
           ad.dispose();
           Future.delayed(const Duration(seconds: 30), () {
             if (mounted) _loadBannerAd();
@@ -135,6 +148,67 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     )..load();
   }
+
+  // ==================== INTERSTITIAL AD METHODS ====================
+  
+  void _loadInterstitialAd() {
+    final adUnitId = Platform.isAndroid
+        ? 'ca-app-pub-4334052584109954/2942455509' // YOUR NEW INTERSTITIAL AD UNIT ID
+        : 'ca-app-pub-4334052584109954/2942455509'; // Use same for iOS or get specific iOS ID
+
+    InterstitialAd.load(
+      adUnitId: adUnitId,
+      request: const AdRequest(
+        // Optional: Add keywords to get more relevant ads
+        keywords: ['surveying', 'ghana', 'tools', 'conversion', 'education', 'engineering'],
+      ),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (InterstitialAd ad) {
+          _interstitialAd = ad;
+          _isInterstitialAdLoaded = true;
+          print('✅ Interstitial ad loaded successfully');
+          
+          // Set up callbacks for when ad is shown/dismissed
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (InterstitialAd ad) {
+              print('Interstitial ad dismissed');
+              ad.dispose();
+              _loadInterstitialAd(); // Pre-load the next ad
+            },
+            onAdFailedToShowFullScreenContent: (InterstitialAd ad, AdError error) {
+              print('Failed to show interstitial: $error');
+              ad.dispose();
+              _loadInterstitialAd();
+            },
+            onAdShowedFullScreenContent: (InterstitialAd ad) {
+              print('Interstitial ad showed full screen content');
+            },
+            onAdImpression: (InterstitialAd ad) {
+              print('Interstitial ad impression recorded');
+            },
+          );
+        },
+        onAdFailedToLoad: (LoadAdError error) {
+          print('❌ Interstitial failed to load: $error');
+          // Retry after delay
+          Future.delayed(const Duration(seconds: 60), () {
+            if (mounted) _loadInterstitialAd();
+          });
+        },
+      ),
+    );
+  }
+
+  void _showInterstitialAd() {
+  if (_isInterstitialAdLoaded && _interstitialAd != null) {
+    print('Showing interstitial ad now.');
+    _interstitialAd!.show();
+  } else {
+    print('Interstitial ad not ready or not loaded');
+  }
+}
+
+  // ==================== APP FUNCTIONALITY METHODS ====================
 
   Future<void> _handleFileImport() async {
     setState(() {
@@ -174,6 +248,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         );
+        
+        // Show interstitial ad AFTER successful import
+        _showInterstitialAd();
       }
     } catch (e) {
       setState(() => _status = '❌ Error: ${e.toString()}');
@@ -197,8 +274,13 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       );
+      
+      // Show interstitial ad AFTER returning from manual entry
+      _showInterstitialAd();
     }
   }
+
+  // ==================== UI WIDGETS ====================
 
   Widget _buildLogo(double logoSize) {
     return Column(
@@ -296,7 +378,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ],
-      ),
+      )
+      
     );
   }
 
@@ -326,6 +409,11 @@ class _HomeScreenState extends State<HomeScreen> {
           width: containerWidth,
           height: adHeight,
           alignment: Alignment.center,
+          margin: const EdgeInsets.only(bottom: 16), // Added spacing
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey[300]!),
+            borderRadius: BorderRadius.circular(4),
+          ),
           child: AdWidget(ad: _bannerAd!),
         );
       },
@@ -360,7 +448,6 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('ITA-Gh-Surveyor GPS'),
         actions: [
-          // Add menu button to app bar
           PopupMenuButton<String>(
             icon: Icon(Icons.more_vert, color: AppColors.lightGold),
             onSelected: (value) {
@@ -372,6 +459,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       builder: (_) => const TutorialScreen(),
                     ),
                   );
+                  // Show ad after tutorial completion
+                  Future.delayed(const Duration(milliseconds: 500), () {
+                    _showInterstitialAd();
+                  });
                   break;
                 case 'faq':
                   Navigator.push(
@@ -456,9 +547,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  _buildAdBanner(),
-                  if (_isAdLoaded && _bannerAd != null)
-                    const SizedBox(height: 20),
+                  _buildAdBanner(), // Banner ad at the top
                   _buildLogo(logoSize),
                   const SizedBox(height: 20),
                   _buildConversionToggle(),
@@ -544,6 +633,35 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
+                  // Optional: Debug info for testing (remove in production)
+                  if (kDebugMode) ...[
+                    const SizedBox(height: 20),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          children: [
+                            Text(
+                              'Ad Debug Info',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.grey[700],
+                              ),
+                            ),
+                            Text(
+                              'Interstitial: ${_isInterstitialAdLoaded ? "✅ Loaded" : "❌ Not Loaded"}',
+                              style: const TextStyle(fontSize: 10),
+                            ),
+                            Text(
+                              'Action Count: $_actionCount',
+                              style: const TextStyle(fontSize: 10),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

@@ -1,3 +1,4 @@
+// tutorial_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ita_gh_surveyor_gps/models/tutorial_step.dart';
@@ -260,140 +261,131 @@ Happy surveying! 🗺️
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.showOnFirstLaunch ? 'Welcome!' : 'How to Use'),
-        backgroundColor: Colors.blue[800],
-        actions: widget.showOnFirstLaunch
-            ? []
-            : [
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ],
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Colors.blue[50]!, Colors.white],
+  Widget _buildTutorialPage(TutorialStep step) {
+    return Padding(
+      padding: const EdgeInsets.all(24.0),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            step.image,
+            size: 80,
+            color: Colors.blue[800],
           ),
-        ),
-        child: Column(
-          children: [
-            Expanded(
-              child: PageView.builder(
-                controller: _pageController,
-                itemCount: _tutorialSteps.length,
-                onPageChanged: (index) {
-                  setState(() => _currentStep = index);
-                },
-                itemBuilder: (context, index) {
-                  return _buildTutorialPage(_tutorialSteps[index]);
-                },
-              ),
+          const SizedBox(height: 24),
+          Text(
+            step.title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: Colors.blue[900],
             ),
-            _buildNavigationButtons(),
+          ),
+          const SizedBox(height: 16),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Text(
+                    step.content,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      height: 1.5,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  if (step.hasCopyButton || step.hasDownloadButton)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: Column(
+                        children: [
+                          if (step.hasCopyButton)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: ElevatedButton.icon(
+                                icon: const Icon(Icons.copy, size: 18),
+                                label: Text(step.copyLabel ?? 'Copy to Clipboard'),
+                                onPressed: () {
+                                  Clipboard.setData(
+                                    ClipboardData(text: step.copyText ?? ''),
+                                  );
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Copied to clipboard!'),
+                                      duration: Duration(seconds: 2),
+                                    ),
+                                  );
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.green[700],
+                                  foregroundColor: Colors.white,
+                                ),
+                              ),
+                            ),
+                          if (step.hasDownloadButton)
+                            // In your tutorial_screen.dart, update the download button:
+ElevatedButton.icon(
+  icon: const Icon(Icons.download, size: 18),
+  label: Text(step.downloadLabel ?? 'Download Sample CSV'),
+  onPressed: () async {
+    // Show loading indicator
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const AlertDialog(
+        content: Row(
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(width: 20),
+            Text('Opening file saver...'),
           ],
         ),
       ),
     );
-  }
 
-  Widget _buildTutorialPage(TutorialStep step) {
-  return Padding(
-    padding: const EdgeInsets.all(24.0),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(
-          step.image,
-          size: 80,
-          color: Colors.blue[800],
+    try {
+      // This will use the system file picker which handles permissions
+      if (step.downloadType == 'grid_to_geo') {
+        await SampleDownloader.downloadGridToGeoSample(context);
+      } else if (step.downloadType == 'geo_to_grid') {
+        await SampleDownloader.downloadGeoToGridSample(context);
+      }
+      
+      // Close loading dialog
+      if (mounted) Navigator.of(context).pop();
+      
+    } catch (e) {
+      // Close loading dialog if still showing
+      if (mounted) Navigator.of(context).pop();
+      
+      // Show error message
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Please choose a different location to save the file.'),
+          backgroundColor: Colors.red,
+          duration: const Duration(seconds: 4),
         ),
-        const SizedBox(height: 24),
-        Text(
-          step.title,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.blue[900],
-          ),
-        ),
-        const SizedBox(height: 16),
-        Expanded(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Text(
-                  step.content,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    height: 1.5,
-                    color: Colors.black87,
-                  ),
-                ),
-                if (step.hasCopyButton || step.hasDownloadButton)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 20),
-                    child: Column(
-                      children: [
-                        if (step.hasCopyButton)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: ElevatedButton.icon(
-                              icon: const Icon(Icons.copy, size: 18),
-                              label: Text(step.copyLabel ?? 'Copy to Clipboard'),
-                              onPressed: () {
-                                Clipboard.setData(
-                                  ClipboardData(text: step.copyText ?? ''),
-                                );
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Copied to clipboard!'),
-                                    duration: Duration(seconds: 2),
-                                  ),
-                                );
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.green[700],
-                                foregroundColor: Colors.white,
-                              ),
-                            ),
-                          ),
-                        if (step.hasDownloadButton)
-                          ElevatedButton.icon(
-                            icon: const Icon(Icons.download, size: 18),
-                            label: Text(step.downloadLabel ?? 'Download Sample'),
-                            onPressed: () async {
-                              if (step.downloadType == 'grid_to_geo') {
-                                await SampleDownloader.downloadGridToGeoSample(context);  // FIXED
-                              } else if (step.downloadType == 'geo_to_grid') {
-                                await SampleDownloader.downloadGeoToGridSample(context);  // FIXED
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue[700],
-                              foregroundColor: Colors.white,
-                            ),
-                          ),
-                      ],
+      );
+    }
+  },
+  style: ElevatedButton.styleFrom(
+    backgroundColor: Colors.blue[700],
+    foregroundColor: Colors.white,
+  ),
+),
+                        ],
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      ],
-    ),
-  );
-}
+        ],
+      ),
+    );
+  }
 
   Widget _buildNavigationButtons() {
     return Padding(
@@ -469,6 +461,50 @@ Happy surveying! 🗺️
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.showOnFirstLaunch ? 'Welcome!' : 'How to Use'),
+        backgroundColor: Colors.blue[800],
+        actions: widget.showOnFirstLaunch
+            ? []
+            : [
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ],
+      ),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.blue[50]!, Colors.white],
+          ),
+        ),
+        child: Column(
+          children: [
+            Expanded(
+              child: PageView.builder(
+                controller: _pageController,
+                itemCount: _tutorialSteps.length,
+                onPageChanged: (index) {
+                  setState(() => _currentStep = index);
+                },
+                itemBuilder: (context, index) {
+                  return _buildTutorialPage(_tutorialSteps[index]);
+                },
+              ),
+            ),
+            _buildNavigationButtons(),
+          ],
+        ),
       ),
     );
   }

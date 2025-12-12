@@ -1,3 +1,4 @@
+// control_points_screen.dart - UPDATED WITH BUTTONS
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:ita_gh_surveyor_gps/screens/control_point_detail_screen.dart';
 
 class ControlPointsScreen extends StatefulWidget {
   const ControlPointsScreen({super.key});
@@ -25,27 +27,32 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
   BannerAd? _bannerAd;
   bool _isAdLoaded = false;
   late List<GlobalKey> _cardKeys;
+  
+  // Interstitial Ad variables
+  InterstitialAd? _interstitialAd;
+  bool _isInterstitialAdLoaded = false;
 
   @override
   void initState() {
     super.initState();
     _loadControlPoints();
     _searchController.addListener(_filterPoints);
-    _loadBannerAd(); // Initialize the ad
+    _loadBannerAd();
+    _loadInterstitialAd();
   }
 
   @override
   void dispose() {
     _searchController.dispose();
     _bannerAd?.dispose();
+    _interstitialAd?.dispose();
     super.dispose();
   }
 
   void _loadBannerAd() {
-    // Platform-specific ad unit IDs
     final adUnitId = Platform.isAndroid 
-        ? 'ca-app-pub-4334052584109954/3711544443' // Android banner
-        : 'ca-app-pub-4334052584109954/7691970296'; // iOS banner
+        ? 'ca-app-pub-4334052584109954/3711544443'
+        : 'ca-app-pub-4334052584109954/7691970296';
     
     _bannerAd = BannerAd(
       adUnitId: adUnitId,
@@ -56,19 +63,62 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
           setState(() {
             _isAdLoaded = true;
           });
-          print('Ad loaded successfully on ${Platform.operatingSystem}');
         },
         onAdFailedToLoad: (Ad ad, LoadAdError error) {
           ad.dispose();
-          print('Ad failed to load on ${Platform.operatingSystem}: $error');
-          
-          // Retry after a delay
           Future.delayed(const Duration(seconds: 30), () {
             if (mounted) _loadBannerAd();
           });
         },
       ),
     )..load();
+  }
+
+  void _loadInterstitialAd() {
+    final adUnitId = Platform.isAndroid
+        ? 'ca-app-pub-4334052584109954/2942455509'
+        : 'ca-app-pub-4334052584109954/2942455509';
+
+    InterstitialAd.load(
+      adUnitId: adUnitId,
+      request: const AdRequest(
+        keywords: ['maps', 'navigation', 'surveying', 'ghana', 'gps'],
+      ),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (InterstitialAd ad) {
+          _interstitialAd = ad;
+          _isInterstitialAdLoaded = true;
+          
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (InterstitialAd ad) {
+              ad.dispose();
+              _loadInterstitialAd();
+            },
+            onAdFailedToShowFullScreenContent: (InterstitialAd ad, AdError error) {
+              ad.dispose();
+              _loadInterstitialAd();
+            },
+          );
+        },
+        onAdFailedToLoad: (LoadAdError error) {
+          Future.delayed(const Duration(seconds: 60), () {
+            if (mounted) _loadInterstitialAd();
+          });
+        },
+      ),
+    );
+  }
+
+  void _showInterstitialAd() {
+    if (_isInterstitialAdLoaded && _interstitialAd != null) {
+      _interstitialAd!.show();
+    }
+  }
+
+  Future<void> _launchGoogleMapsWithAd(double lat, double lon) async {
+    _showInterstitialAd();
+    await Future.delayed(const Duration(milliseconds: 100));
+    await _launchGoogleMaps(lat, lon);
   }
 
   Future<void> _loadControlPoints() async {
@@ -99,7 +149,6 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
       setState(() {
         _controlPoints = points;
         _filteredPoints = points;
-        // Initialize card keys for scrolling
         _cardKeys = List.generate(_controlPoints.length, (index) => GlobalKey());
       });
     } catch (e) {
@@ -136,7 +185,7 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
       }
     }
 
-    return allSuggestions.toSet().toList(); // Remove duplicates
+    return allSuggestions.toSet().toList();
   }
 
   void _searchAndScroll(String id) {
@@ -152,6 +201,24 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
     }
   }
 
+  void _openControlPointDetails(Feature point) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ControlPointDetailScreen(
+          controlPoint: point,
+          onNavigateToMaps: () {
+            _launchGoogleMapsWithAd(point.lat, point.lon);
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          },
+          onExportToCSV: () {
+            // Export will be handled in the detail screen
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -160,7 +227,6 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
       ),
       body: Column(
         children: [
-          // Ad banner at the top
           if (_isAdLoaded && _bannerAd != null)
             Container(
               alignment: Alignment.center,
@@ -275,21 +341,56 @@ class _ControlPointsScreenState extends State<ControlPointsScreen> {
                   ? Icons.warning
                   : Icons.location_pin,
               color: AppColors.darkRed,
+              size: 30,
             ),
-            title: Text(point.id),
-            subtitle: Text(point.town ?? 'Unknown location'),
-            trailing: IconButton(
-              icon: const Icon(Icons.navigation),
-              onPressed: () => _launchGoogleMaps(point.lat, point.lon),
+            title: Text(
+              point.id,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            onTap: () => _showPointDetails(point),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(point.town ?? 'Unknown location'),
+                const SizedBox(height: 4),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    ElevatedButton.icon(
+                      icon: const Icon(Icons.visibility, size: 16),
+                      label: const Text('Details'),
+                      onPressed: () => _openControlPointDetails(point),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.darkRed,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        minimumSize: const Size(0, 30),
+                      ),
+                    ),
+                    ElevatedButton.icon(
+                      icon: const Icon(Icons.map, size: 16),
+                      label: const Text('View on Maps'),
+                      onPressed: () => _launchGoogleMapsWithAd(point.lat, point.lon),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue[700],
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        minimumSize: const Size(0, 30),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         );
       },
     );
   }
 
-Future<void> _launchGoogleMaps(double lat, double lon) async {
+  Future<void> _launchGoogleMaps(double lat, double lon) async {
     final urls = [
       Uri.parse('https://www.google.com/maps/search/?api=1&query=$lat,$lon'),
       Uri.parse('https://maps.google.com/maps?q=$lat,$lon'),
@@ -315,44 +416,5 @@ Future<void> _launchGoogleMaps(double lat, double lon) async {
         ),
       );
     }
-  }
-
-  void _showPointDetails(Feature point) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(point.id),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Town: ${point.town ?? "N/A"}'),
-            Text('Lat: ${point.lat.toStringAsFixed(6)}'),
-            Text('Lon: ${point.lon.toStringAsFixed(6)}'),
-            if (point.properties.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              const Divider(),
-              const Text('Properties:'),
-              ...point.properties.entries.map(
-                (e) => Text('${e.key}: ${e.value}'),
-              ),
-            ],
-          ],
-        ),
-        actions: [
-          TextButton(
-            child: const Text('Close'),
-            onPressed: () => Navigator.pop(ctx),
-          ),
-          TextButton(
-            child: const Text('Navigate'),
-            onPressed: () {
-              Navigator.pop(ctx);
-              _launchGoogleMaps(point.lat, point.lon);
-            },
-          ),
-        ],
-      ),
-    );
   }
 }

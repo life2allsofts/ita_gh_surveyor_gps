@@ -1,10 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:share_plus/share_plus.dart'; // Add this import
 
 class GeoJsonViewerPage extends StatefulWidget {
   final String geoJsonPath;
@@ -29,7 +33,7 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
   String? _searchResultMessage;
   final List<GlobalKey> _cardKeys = [];
   bool _isLoading = false;
-  
+
   // Ad-related variables
   BannerAd? _bannerAd;
   bool _isAdLoaded = false;
@@ -39,7 +43,7 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
     super.initState();
     _loadGeoJson();
     _searchController.addListener(_filterFeatures);
-    _loadBannerAd(); // Initialize the ad
+    _loadBannerAd();
   }
 
   @override
@@ -50,27 +54,20 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
   }
 
   void _loadBannerAd() {
-    // Platform-specific ad unit IDs
-    final adUnitId = Platform.isAndroid 
-        ? 'ca-app-pub-4334052584109954/3711544443' // Android banner
-        : 'ca-app-pub-4334052584109954/7691970296'; // iOS banner
-    
+    final adUnitId = Platform.isAndroid
+        ? 'ca-app-pub-4334052584109954/3711544443'
+        : 'ca-app-pub-4334052584109954/7691970296';
+
     _bannerAd = BannerAd(
       adUnitId: adUnitId,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (Ad ad) {
-          setState(() {
-            _isAdLoaded = true;
-          });
-          print('Ad loaded successfully on ${Platform.operatingSystem}');
+          setState(() => _isAdLoaded = true);
         },
         onAdFailedToLoad: (Ad ad, LoadAdError error) {
           ad.dispose();
-          print('Ad failed to load on ${Platform.operatingSystem}: $error');
-          
-          // Optional: Retry after a delay
           Future.delayed(const Duration(seconds: 30), () {
             if (mounted) _loadBannerAd();
           });
@@ -127,7 +124,6 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
       _filteredFeatures = _features
           .where((feature) => feature.matchesQuery(query))
           .toList();
-
       _searchResultMessage = _filteredFeatures.isEmpty
           ? 'No matching IDs or towns found'
           : null;
@@ -154,7 +150,6 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
     final allSuggestions = <String>[];
     final lowerQuery = query.toLowerCase();
 
-    // Add IDs and towns
     for (final feature in _features) {
       if (feature.id.toLowerCase().contains(lowerQuery)) {
         allSuggestions.add(feature.id);
@@ -165,7 +160,7 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
       }
     }
 
-    return allSuggestions.toSet().toList(); // Remove duplicates
+    return allSuggestions.toSet().toList();
   }
 
   Future<void> _launchGoogleMaps(double lat, double lon) async {
@@ -208,10 +203,9 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
     return "$degrees° $minutes′ $seconds″ $direction";
   }
 
-  // Helper method to safely convert values to double and format them
   String _safeFormatNumber(dynamic value, [int decimalPlaces = 2]) {
     if (value == null) return 'N/A';
-    
+
     try {
       final numValue = value is num ? value : double.tryParse(value.toString());
       return numValue?.toStringAsFixed(decimalPlaces) ?? 'N/A';
@@ -222,7 +216,6 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
 
   Map<String, String> _getDisplayValues(Feature feature) {
     if (widget.reverseConversion) {
-      // Grid coordinates display (when in reverseConversion mode)
       return {
         'Easting (ft)': _safeFormatNumber(feature.properties['easting_ft']),
         'Northing (ft)': _safeFormatNumber(feature.properties['northing_ft']),
@@ -230,7 +223,6 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
         'Northing (m)': _safeFormatNumber(feature.properties['northing_m']),
       };
     } else {
-      // Geo coordinates display (normal mode)
       return {
         'Latitude': feature.lat.toStringAsFixed(6),
         'Longitude': feature.lon.toStringAsFixed(6),
@@ -245,26 +237,317 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
     final originalValues = <String, String>{};
 
     if (widget.reverseConversion) {
-      // In grid-to-geo mode, show original geo coordinates
       originalValues.addAll({
         'Original Latitude': feature.lat.toStringAsFixed(6),
         'Original Longitude': feature.lon.toStringAsFixed(6),
       });
     } else {
-      // In geo-to-grid mode, show original grid values (like in screenshot)
       originalValues.addAll({
         'Original Easting (ft)': _safeFormatNumber(
           props['easting'] ?? props['Original Easting'] ?? props['easting_ft'],
-          2
+          2,
         ),
         'Original Northing (ft)': _safeFormatNumber(
-          props['northing'] ?? props['Original Northing'] ?? props['northing_ft'],
-          2
+          props['northing'] ??
+              props['Original Northing'] ??
+              props['northing_ft'],
+          2,
         ),
       });
     }
 
     return originalValues;
+  }
+
+  // Generate CSV content for features
+  String _generateCSVContent(List<Feature> features) {
+    final csvBuffer = StringBuffer();
+
+    // Headers
+    final headers = ['ID', 'Town', 'Latitude', 'Longitude'];
+    if (widget.reverseConversion) {
+      headers.addAll([
+        'Easting (ft)',
+        'Northing (ft)',
+        'Easting (m)',
+        'Northing (m)',
+      ]);
+    } else {
+      headers.addAll([
+        'Lat (DMS)',
+        'Lon (DMS)',
+        'Original Easting (ft)',
+        'Original Northing (ft)',
+      ]);
+    }
+    csvBuffer.writeln(headers.join(','));
+
+    // Data rows
+    for (final feature in features) {
+      final displayValues = _getDisplayValues(feature);
+      final originalValues = _getOriginalValues(feature);
+
+      final row = [
+        feature.id,
+        feature.town ?? '',
+        feature.lat.toString(),
+        feature.lon.toString(),
+      ];
+
+      if (widget.reverseConversion) {
+        row.addAll([
+          displayValues['Easting (ft)'] ?? '',
+          displayValues['Northing (ft)'] ?? '',
+          displayValues['Easting (m)'] ?? '',
+          displayValues['Northing (m)'] ?? '',
+        ]);
+      } else {
+        row.addAll([
+          displayValues['Lat (DMS)'] ?? '',
+          displayValues['Lon (DMS)'] ?? '',
+          originalValues['Original Easting (ft)'] ?? '',
+          originalValues['Original Northing (ft)'] ?? '',
+        ]);
+      }
+
+      // Quote fields that might contain commas
+      final quotedRow = row.map((value) {
+        if (value.contains(',') || value.contains('"')) {
+          return '"${value.replaceAll('"', '""')}"';
+        }
+        return value;
+      }).toList();
+
+      csvBuffer.writeln(quotedRow.join(','));
+    }
+
+    return csvBuffer.toString();
+  }
+
+  // Sanitize file name
+  String _sanitizeFileName(String input) {
+    return input
+        .replaceAll(RegExp(r'[^\w\s-]'), '')
+        .replaceAll(RegExp(r'\s+'), '_');
+  }
+
+  // Show export dialog for multiple features
+  Future<void> _showExportDialog(
+    List<Feature> features, {
+    bool isSinglePoint = false,
+  }) async {
+    if (features.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('No data to export'),
+          backgroundColor: AppColors.errorRed,
+        ),
+      );
+      return;
+    }
+
+    final csvContent = _generateCSVContent(features);
+    String sanitizedId = isSinglePoint
+        ? _sanitizeFileName(features.first.id)
+        : 'multiple';
+    String timestamp = DateTime.now().millisecondsSinceEpoch.toString();
+    String fileName = widget.reverseConversion
+        ? 'grid_coordinates_${sanitizedId}_$timestamp.csv'
+        : 'geo_coordinates_${sanitizedId}_$timestamp.csv';
+
+    await showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(
+            isSinglePoint ? 'Export Single Point' : 'Export Multiple Points',
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isSinglePoint
+                    ? 'Export: ${features.first.id}'
+                    : 'Export ${features.length} points',
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'File: $fileName',
+                style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                _shareCSV(csvContent, fileName, features);
+              },
+              child: const Text('SHARE VIA APPS'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                _saveCSVWithFilePicker(csvContent, fileName);
+              },
+              child: const Text('SAVE TO DEVICE'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // Share CSV via apps
+  Future<void> _shareCSV(
+    String csvContent,
+    String fileName,
+    List<Feature> features,
+  ) async {
+    try {
+      // Save to temporary directory first
+      final dir = await getTemporaryDirectory();
+      final filePath = '${dir.path}/$fileName';
+      final file = File(filePath);
+      await file.writeAsString(csvContent);
+
+      if (!await file.exists()) {
+        throw Exception('Failed to create temporary file for sharing');
+      }
+
+      // Share via apps
+      await Share.shareXFiles(
+        [XFile(filePath)],
+        text: features.length == 1
+            ? 'Point ${features.first.id} - Coordinates Data'
+            : '${features.length} Points - Coordinates Data',
+        subject: 'Coordinates Data Export',
+      );
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('CSV shared successfully!'),
+            backgroundColor: Colors.green,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error sharing CSV: $e'),
+            backgroundColor: AppColors.errorRed,
+            duration: const Duration(seconds: 3),
+          ),
+        );
+      }
+    }
+  }
+
+  // Save CSV with file picker (same as ControlPointsFinder)
+  Future<void> _saveCSVWithFilePicker(
+    String csvContent,
+    String fileName,
+  ) async {
+    try {
+      // Show loading indicator
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => const AlertDialog(
+          content: Row(
+            children: [
+              CircularProgressIndicator(),
+              SizedBox(width: 20),
+              Text('Saving file...'),
+            ],
+          ),
+        ),
+      );
+
+      // Convert the CSV string to bytes
+      final csvBytes = Uint8List.fromList(utf8.encode(csvContent));
+
+      // Use file_picker to save the file
+      String? outputPath = await FilePicker.platform.saveFile(
+        dialogTitle: 'Save CSV File',
+        fileName: fileName,
+        type: FileType.custom,
+        allowedExtensions: ['csv'],
+        bytes: csvBytes,
+      );
+
+      // Close loading dialog
+      if (mounted) Navigator.of(context).pop();
+
+      if (outputPath == null) {
+        // User cancelled
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Save cancelled'),
+              backgroundColor: Colors.orange,
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+        return;
+      }
+
+      // Show success message
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('✅ CSV saved successfully!'),
+                const SizedBox(height: 4),
+                Text(
+                  'Saved as: $fileName',
+                  style: const TextStyle(fontSize: 12, color: Colors.white70),
+                ),
+              ],
+            ),
+            backgroundColor: Colors.green,
+            duration: const Duration(seconds: 4),
+            action: SnackBarAction(
+              label: 'OK',
+              textColor: Colors.white,
+              onPressed: () {},
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      // Close loading dialog if still showing
+      if (mounted) Navigator.of(context).pop();
+
+      String errorMessage = 'Failed to save file';
+
+      if (e.toString().contains('Permission denied')) {
+        errorMessage =
+            'Storage permission denied. Please check app permissions.';
+      } else if (e.toString().contains('Invalid argument')) {
+        errorMessage = 'Could not save file. Please try a different location.';
+      } else if (e.toString().contains('cancel')) {
+        errorMessage = 'Save was cancelled.';
+      }
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(errorMessage),
+            backgroundColor: AppColors.errorRed,
+            duration: const Duration(seconds: 4),
+          ),
+        );
+      }
+    }
   }
 
   @override
@@ -281,17 +564,25 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
             icon: const Icon(Icons.refresh),
             onPressed: _isLoading ? null : _loadGeoJson,
           ),
+          // Export all button
+          if (_filteredFeatures.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.download),
+              onPressed: _isLoading
+                  ? null
+                  : () => _showExportDialog(_filteredFeatures),
+              tooltip: 'Export all visible points',
+            ),
         ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            // Ad banner at the top - Fixed container constraints
             if (_isAdLoaded && _bannerAd != null)
               Container(
                 alignment: Alignment.center,
-                width: double.infinity, // Use full width
+                width: double.infinity,
                 height: _bannerAd!.size.height.toDouble(),
                 constraints: BoxConstraints(
                   minWidth: _bannerAd!.size.width.toDouble(),
@@ -302,7 +593,7 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
                 child: AdWidget(ad: _bannerAd!),
               ),
             if (_isAdLoaded && _bannerAd != null) const SizedBox(height: 16),
-            
+
             Autocomplete<String>(
               optionsBuilder: (TextEditingValue textEditingValue) {
                 return _getSuggestions(textEditingValue.text);
@@ -312,23 +603,24 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
                 _filterFeatures();
                 _searchAndScroll(selection);
               },
-              fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
-                return TextField(
-                  controller: _searchController,
-                  focusNode: focusNode,
-                  decoration: InputDecoration(
-                    labelText: 'Search by ID or Town',
-                    prefixIcon: const Icon(Icons.search),
-                    border: const OutlineInputBorder(),
-                  ),
-                  onSubmitted: (value) {
-                    _filterFeatures();
-                    if (_filteredFeatures.isNotEmpty) {
-                      _searchAndScroll(_filteredFeatures.first.id);
-                    }
+              fieldViewBuilder:
+                  (context, controller, focusNode, onFieldSubmitted) {
+                    return TextField(
+                      controller: _searchController,
+                      focusNode: focusNode,
+                      decoration: InputDecoration(
+                        labelText: 'Search by ID or Town',
+                        prefixIcon: const Icon(Icons.search),
+                        border: const OutlineInputBorder(),
+                      ),
+                      onSubmitted: (value) {
+                        _filterFeatures();
+                        if (_filteredFeatures.isNotEmpty) {
+                          _searchAndScroll(_filteredFeatures.first.id);
+                        }
+                      },
+                    );
                   },
-                );
-              },
             ),
             if (_searchResultMessage != null) ...[
               const SizedBox(height: 8),
@@ -375,20 +667,40 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                // ID Section
-                                Text(
-                                  'ID: ${feature.id}',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                    color: AppColors.darkRed,
-                                  ),
+                                // ID Section with Export button
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        'ID: ${feature.id}',
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 16,
+                                          color: AppColors.darkRed,
+                                        ),
+                                      ),
+                                    ),
+                                    IconButton(
+                                      icon: const Icon(
+                                        Icons.download,
+                                        size: 20,
+                                      ),
+                                      onPressed: () => _showExportDialog([
+                                        feature,
+                                      ], isSinglePoint: true),
+                                      tooltip: 'Export this point to CSV',
+                                      padding: EdgeInsets.zero,
+                                      constraints: const BoxConstraints(),
+                                    ),
+                                  ],
                                 ),
                                 const SizedBox(height: 12),
                                 const Divider(height: 1),
                                 const SizedBox(height: 12),
 
-                                // Converted Values Section
+                                // Display values based on conversion mode
                                 if (widget.reverseConversion) ...[
                                   const Text(
                                     'Converted Values:',
@@ -398,79 +710,24 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
                                     ),
                                   ),
                                   const SizedBox(height: 6),
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 6),
-                                    child: Row(
-                                      children: [
-                                        Text(
-                                          'Easting (ft): ',
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            color: AppColors.textDark,
+                                  ...displayValues.entries.map(
+                                    (entry) => Padding(
+                                      padding: const EdgeInsets.only(bottom: 6),
+                                      child: Row(
+                                        children: [
+                                          Text(
+                                            '${entry.key}: ',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.textDark,
+                                            ),
                                           ),
-                                        ),
-                                        Text(
-                                          displayValues['Easting (ft)'] ??
-                                              'N/A',
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 6),
-                                    child: Row(
-                                      children: [
-                                        Text(
-                                          'Northing (ft): ',
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            color: AppColors.textDark,
-                                          ),
-                                        ),
-                                        Text(
-                                          displayValues['Northing (ft)'] ??
-                                              'N/A',
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 6),
-                                    child: Row(
-                                      children: [
-                                        Text(
-                                          'Easting (m): ',
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            color: AppColors.textDark,
-                                          ),
-                                        ),
-                                        Text(
-                                          displayValues['Easting (m)'] ?? 'N/A',
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 6),
-                                    child: Row(
-                                      children: [
-                                        Text(
-                                          'Northing (m): ',
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            color: AppColors.textDark,
-                                          ),
-                                        ),
-                                        Text(
-                                          displayValues['Northing (m)'] ??
-                                              'N/A',
-                                        ),
-                                      ],
+                                          Text(entry.value),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ] else ...[
-                                  // Default Geo Coordinates display
                                   ...displayValues.entries.map(
                                     (entry) => Padding(
                                       padding: const EdgeInsets.only(bottom: 6),
@@ -503,104 +760,65 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
                                     ),
                                   ),
                                   const SizedBox(height: 6),
-                                  if (widget.reverseConversion) ...[
-                                    // For grid-to-geo mode, show original geo coordinates
-                                    Padding(
+                                  ...originalValues.entries.map(
+                                    (entry) => Padding(
                                       padding: const EdgeInsets.only(bottom: 6),
                                       child: Row(
                                         children: [
                                           Text(
-                                            'Original Latitude: ',
+                                            '${entry.key}: ',
                                             style: TextStyle(
                                               fontWeight: FontWeight.bold,
                                               color: AppColors.textDark,
                                             ),
                                           ),
-                                          Text(
-                                            originalValues['Original Latitude'] ??
-                                                'N/A',
-                                          ),
+                                          Text(entry.value),
                                         ],
                                       ),
                                     ),
-                                    Padding(
-                                      padding: const EdgeInsets.only(bottom: 6),
-                                      child: Row(
-                                        children: [
-                                          Text(
-                                            'Original Longitude: ',
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: AppColors.textDark,
-                                            ),
-                                          ),
-                                          Text(
-                                            originalValues['Original Longitude'] ??
-                                                'N/A',
-                                          ),
-                                        ],
+                                  ),
+                                ],
+
+                                // Action buttons
+                                const SizedBox(height: 12),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    ElevatedButton(
+                                      onPressed: () => _launchGoogleMaps(
+                                        feature.lat,
+                                        feature.lon,
                                       ),
-                                    ),
-                                  ] else ...[
-                                    // For geo-to-grid mode, show original grid values
-                                    Padding(
-                                      padding: const EdgeInsets.only(bottom: 6),
-                                      child: Row(
-                                        children: [
-                                          Text(
-                                            'Original Easting (ft): ',
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: AppColors.textDark,
-                                            ),
-                                          ),
-                                          Text(
-                                            originalValues['Original Easting (ft)'] ??
-                                                'N/A',
-                                          ),
-                                        ],
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: AppColors.darkRed,
+                                        foregroundColor: Colors.white,
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 8,
+                                          horizontal: 16,
+                                        ),
                                       ),
+                                      child: const Text('View on Map'),
                                     ),
-                                    Padding(
-                                      padding: const EdgeInsets.only(bottom: 6),
-                                      child: Row(
-                                        children: [
-                                          Text(
-                                            'Original Northing (ft): ',
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: AppColors.textDark,
-                                            ),
-                                          ),
-                                          Text(
-                                            originalValues['Original Northing (ft)'] ??
-                                                'N/A',
-                                          ),
-                                        ],
+                                    ElevatedButton.icon(
+                                      onPressed: () => _showExportDialog([
+                                        feature,
+                                      ], isSinglePoint: true),
+                                      icon: const Icon(
+                                        Icons.download,
+                                        size: 16,
+                                      ),
+                                      label: const Text('Export'),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.green[700],
+                                        foregroundColor: Colors.white,
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 8,
+                                          horizontal: 16,
+                                        ),
                                       ),
                                     ),
                                   ],
-                                ],
-
-                                // View on Map Button
-                                const SizedBox(height: 12),
-                                Align(
-                                  alignment: Alignment.centerRight,
-                                  child: ElevatedButton(
-                                    onPressed: () => _launchGoogleMaps(
-                                      feature.lat,
-                                      feature.lon,
-                                    ),
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: AppColors.darkRed,
-                                      foregroundColor: Colors.white,
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 8,
-                                        horizontal: 16,
-                                      ),
-                                    ),
-                                    child: const Text('View on Map'),
-                                  ),
                                 ),
                               ],
                             ),
@@ -612,6 +830,17 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
           ],
         ),
       ),
+      // Floating action button for exporting all
+      floatingActionButton: _filteredFeatures.isNotEmpty
+          ? FloatingActionButton.extended(
+              onPressed: _isLoading
+                  ? null
+                  : () => _showExportDialog(_filteredFeatures),
+              icon: const Icon(Icons.download),
+              label: Text('Export All (${_filteredFeatures.length})'),
+              backgroundColor: AppColors.darkRed,
+            )
+          : null,
     );
   }
 }

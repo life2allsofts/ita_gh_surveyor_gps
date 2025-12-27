@@ -9,7 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:ita_gh_surveyor_gps/screens/multi_point_map_screen.dart';
+import 'package:ita_gh_surveyor_gps/screens/multi_point_map/multi_point_map_screen.dart';
 
 class GeoJsonViewerPage extends StatefulWidget {
   final String geoJsonPath;
@@ -373,12 +373,6 @@ class _GeoJsonViewerPageState extends State<GeoJsonViewerPage> {
     return csvBuffer.toString();
   }
 
-  String _formatPropertyKey(String key) {
-    return key.replaceAll('_', ' ').replaceAllMapped(
-      RegExp(r'\b\w'),
-      (match) => match.group(0)!.toUpperCase(),
-    );
-  }
 
   String _sanitizeFileName(String input) {
     return input.replaceAll(RegExp(r'[^\w\s-]'), '').replaceAll(RegExp(r'\s+'), '_');

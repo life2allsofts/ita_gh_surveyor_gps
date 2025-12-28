@@ -8,6 +8,7 @@ import 'widgets/point_details_sheet.dart';
 import 'utils/area_calculator.dart';
 import 'utils/map_utils.dart';
 import 'area_calculation_page.dart';
+import 'bearing_distance_page.dart';
 
 class MultiPointMapScreen extends StatelessWidget {
   final List<Feature> points;
@@ -32,6 +33,7 @@ class MultiPointMapScreen extends StatelessWidget {
         points: points,
         onShowList: () => _showListDialog(context),
         onShowArea: () => _showAreaDialog(context),
+        onShowBearing: () => _showBearingDistanceDialog(context),
       ),
     );
   }
@@ -87,6 +89,40 @@ class MultiPointMapScreen extends StatelessWidget {
       ],
     );
   }
+
+  void _showBearingDistanceDialog(BuildContext context) {
+  if (points.length < 2) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('Need at least 2 points for bearing/distance'),
+        backgroundColor: AppColors.errorRed,
+      ),
+    );
+    return;
+  }
+
+  // Determine coordinate type
+  final firstFeature = points.first;
+  bool useGridCoordinates = false;
+  
+  if (firstFeature.properties.containsKey('easting_ft') || 
+      firstFeature.properties.containsKey('easting_m')) {
+    useGridCoordinates = true;
+  } else {
+    useGridCoordinates = firstFeature.lat.abs() > 90 || firstFeature.lon.abs() > 180;
+  }
+
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => BearingDistancePage(
+        features: points,
+        title: 'Bearing & Distance - ${points.length} Points',
+        useGridCoordinates: useGridCoordinates,
+      ),
+    ),
+  );
+}
 
   void _runDebugTest(BuildContext context) {
     // Test with actual points if we have them

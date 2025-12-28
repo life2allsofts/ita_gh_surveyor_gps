@@ -8,12 +8,14 @@ class BottomBar extends StatelessWidget {
   final List<Feature> points;
   final VoidCallback onShowList;
   final VoidCallback onShowArea;
+  final VoidCallback onShowBearing; // Added bearing callback
 
   const BottomBar({
     super.key,
     required this.points,
     required this.onShowList,
     required this.onShowArea,
+    required this.onShowBearing, // Added parameter
   });
 
   @override
@@ -22,6 +24,7 @@ class BottomBar extends StatelessWidget {
         ? DistanceCalculator.calculateTotalDistance(points)
         : 0.0;
     final canCalculateArea = points.length >= 3;
+    final canCalculateBearing = points.length >= 2; // Minimum 2 points for bearing
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -40,15 +43,16 @@ class BottomBar extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildTopRow(totalDistance, canCalculateArea),
+          _buildTopRow(totalDistance, canCalculateArea, canCalculateBearing),
           _buildAreaInfoSection(),
+          _buildBearingInfoSection(canCalculateBearing),
           _buildStatsSection(totalDistance),
         ],
       ),
     );
   }
 
-  Widget _buildTopRow(double totalDistance, bool canCalculateArea) {
+  Widget _buildTopRow(double totalDistance, bool canCalculateArea, bool canCalculateBearing) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -83,7 +87,25 @@ class BottomBar extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             ElevatedButton.icon(
-              onPressed: onShowArea,
+              onPressed: canCalculateBearing ? onShowBearing : null,
+              icon: const Icon(Icons.navigation, size: 18),
+              label: const Text('B&D'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: canCalculateBearing
+                    ? Colors.blue[700]
+                    : Colors.grey[300],
+                foregroundColor: canCalculateBearing
+                    ? Colors.white
+                    : Colors.grey[600],
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            ElevatedButton.icon(
+              onPressed: canCalculateArea ? onShowArea : null,
               icon: const Icon(Icons.square_foot, size: 18),
               label: const Text('Area'),
               style: ElevatedButton.styleFrom(
@@ -143,6 +165,63 @@ class BottomBar extends StatelessWidget {
     return const SizedBox();
   }
 
+  Widget _buildBearingInfoSection(bool canCalculateBearing) {
+    if (canCalculateBearing) {
+      return Column(
+        children: [
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.green[50],
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Colors.green[200]!),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.navigation, size: 16, color: Colors.green),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '${points.length} lines available for bearing/distance calculation',
+                    style: const TextStyle(fontSize: 12, color: Colors.green),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    } else if (points.length == 1) {
+      return Column(
+        children: [
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.orange[50],
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Colors.orange[200]!),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.info, size: 16, color: Colors.orange),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Add 1 more point for bearing/distance calculation',
+                    style: const TextStyle(fontSize: 12, color: Colors.orange),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+    return const SizedBox();
+  }
+
   Widget _buildStatsSection(double totalDistance) {
     if (points.length <= 1) return const SizedBox();
 
@@ -172,6 +251,14 @@ class BottomBar extends StatelessWidget {
                 label: 'Lon Range',
                 value: '${DistanceCalculator.getLonRange(points)}°',
               ),
+              if (points.length >= 2) ...[
+                const SizedBox(width: 8),
+                _buildStatCard(
+                  icon: Icons.navigation,
+                  label: 'Total Lines',
+                  value: '${points.length}',
+                ),
+              ],
             ],
           ),
         ),

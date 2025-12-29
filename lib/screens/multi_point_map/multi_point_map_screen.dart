@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
+import 'utils/kml_service.dart'; 
 import 'widgets/bottom_bar.dart';
 import 'widgets/map_controls.dart';
 import 'widgets/point_list_dialog.dart';
@@ -35,6 +36,7 @@ class MultiPointMapScreen extends StatelessWidget {
         onShowList: () => _showListDialog(context),
         onShowArea: () => _showAreaDialog(context),
         onShowBearing: () => _showBearingDistanceDialog(context),
+        onExportKML: () => _showKMLExportDialog(context), // FIXED: Was empty function
       ),
     );
   }
@@ -75,6 +77,11 @@ class MultiPointMapScreen extends StatelessWidget {
           icon: const Icon(Icons.open_in_new, size: 22),
           onPressed: () => MapUtils.openInGoogleMaps(points, context),
           tooltip: 'Open in Google Maps',
+        ),
+        IconButton(
+          icon: const Icon(Icons.map, size: 22),
+          onPressed: () => _showKMLExportDialog(context),
+          tooltip: 'Export as KML for Google Earth',
         ),
         IconButton(
           icon: const Icon(Icons.info_outline, size: 22),
@@ -120,11 +127,10 @@ class MultiPointMapScreen extends StatelessWidget {
 
   void _showBearingDistanceDialog(BuildContext context) {
     if (points.length < 2) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Need at least 2 points for bearing/distance'),
-          backgroundColor: AppColors.errorRed,
-        ),
+      _showSnackbar(
+        context,
+        'Need at least 2 points for bearing/distance',
+        isError: true,
       );
       return;
     }
@@ -151,6 +157,28 @@ class MultiPointMapScreen extends StatelessWidget {
       ),
     );
   }
+
+  void _showKMLExportDialog(BuildContext context) {
+  if (points.isEmpty) {
+    _showSnackbar(context, 'No points to export', isError: true);
+    return;
+  }
+
+  try {
+    final kmlContent = KMLService.generatePointsKML(points);
+    final fileName = 'survey_points_${DateTime.now().millisecondsSinceEpoch}.kml';
+    
+    KMLService.showKMLExportDialog(
+      context: context,
+      kmlContent: kmlContent,
+      defaultFileName: fileName,
+      title: 'Export Points as KML',
+      description: 'Export ${points.length} point${points.length > 1 ? 's' : ''} for Google Earth',
+    );
+  } catch (e) {
+    _showSnackbar(context, 'Error preparing KML: $e', isError: true);
+  }
+}
 
   void _runDebugTest(BuildContext context) {
     // Test with actual points if we have them
@@ -181,6 +209,16 @@ class MultiPointMapScreen extends StatelessWidget {
               const Text('Calculation Results:'),
               const SizedBox(height: 8),
               Text(actualPointsTest),
+              const SizedBox(height: 16),
+              const Text(
+                'KML Export Features:',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const Text('• Export points with markers'),
+              const Text('• Connection lines between points'),
+              const Text('• Full point details and properties'),
+              const Text('• Google Earth compatible'),
+              const Text('• Share via any app'),
               const SizedBox(height: 16),
               const Text(
                 'Coordinate System Info:',
@@ -230,8 +268,27 @@ class MultiPointMapScreen extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              '• Navigation to points with compass guidance', // NEW
+              '• Navigation to points with compass guidance',
               style: TextStyle(color: Colors.blue[700], fontWeight: FontWeight.bold),
+            ),
+            Text(
+              '• KML export for Google Earth',
+              style: TextStyle(color: Colors.green[700], fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'KML Export Features:',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              '• Export points with markers\n'
+              '• Connection lines between points\n'
+              '• Full point details and properties\n'
+              '• Google Earth compatible format\n'
+              '• Share via email, WhatsApp, etc.\n'
+              '• Import into QGIS, ArcGIS',
+              style: TextStyle(fontSize: 12),
             ),
             const SizedBox(height: 16),
             const Text(
@@ -263,9 +320,10 @@ class MultiPointMapScreen extends StatelessWidget {
             const SizedBox(height: 8),
             const Text(
               '• Tap markers for point details\n'
-              '• Use bottom buttons for lists/area\n'
+              '• Use bottom buttons for lists/area/bearing\n'
               '• Need 3+ points for area calculation\n'
               '• Pinch to zoom, drag to pan\n'
+              '• Use KML export for Google Earth\n'
               '• Use debug button to test calculations\n'
               '• Tap Navigation icon to navigate to points',
             ),
@@ -296,29 +354,25 @@ class MultiPointMapScreen extends StatelessWidget {
       points: points,
       onPointTap: (point) => _showPointDetails(context, point),
       onLaunchPoint: (point) => MapUtils.launchSinglePoint(point),
-      onNavigateToPoint: (point) => _navigateToPoint(context, point), // NEW
+      onNavigateToPoint: (point) => _navigateToPoint(context, point),
     );
   }
 
   void _showPointDetails(BuildContext context, Feature point) {
-    // Store context for navigation
-    PointDetailsSheet.globalContext = context;
-    
     PointDetailsSheet.show(
       context: context,
       point: point,
       allPoints: points,
-      onNavigateToPoint: (targetPoint) => _navigateToPoint(context, targetPoint), // NEW
+      onNavigateToPoint: (targetPoint) => _navigateToPoint(context, targetPoint),
     );
   }
 
   void _showAreaDialog(BuildContext context) {
     if (points.length < 3) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Need at least 3 points to calculate area'),
-          backgroundColor: AppColors.errorRed,
-        ),
+      _showSnackbar(
+        context,
+        'Need at least 3 points to calculate area',
+        isError: true,
       );
       return;
     }
@@ -333,8 +387,7 @@ class MultiPointMapScreen extends StatelessWidget {
       useGridCoordinates = true;
     } else {
       // Check coordinate values - if they look like grid coordinates
-      useGridCoordinates =
-          firstFeature.lat.abs() > 90 || firstFeature.lon.abs() > 180;
+      useGridCoordinates = firstFeature.lat.abs() > 90 || firstFeature.lon.abs() > 180;
     }
 
     Navigator.push(
@@ -345,6 +398,15 @@ class MultiPointMapScreen extends StatelessWidget {
           title: 'Area Calculation - ${points.length} Points',
           useGridCoordinates: useGridCoordinates,
         ),
+      ),
+    );
+  }
+
+  void _showSnackbar(BuildContext context, String message, {bool isError = false}) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: isError ? AppColors.errorRed : Colors.green,
       ),
     );
   }

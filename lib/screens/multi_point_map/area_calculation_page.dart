@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:ita_gh_surveyor_gps/models/feature.dart';
+import 'package:ita_gh_surveyor_gps/screens/multi_point_map/utils/kml_service.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:latlong2/latlong.dart';
 
 class AreaCalculationPage extends StatefulWidget {
   final List<Feature> features;
   final String title;
-  final bool useGridCoordinates; // true = use grid coords, false = use geo coords
+  final bool useGridCoordinates;
 
   const AreaCalculationPage({
     super.key,
@@ -38,20 +39,12 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
       return;
     }
 
-    // Get coordinates based on whether we should use grid or geo coordinates
     final coordinates = _getCoordinatesForCalculation();
-    
-    // Calculate area using Shoelace formula
     _areaSqFt = _calculateAreaShoelace(coordinates);
-    
-    // Generate calculation rows for display
     _calculationRows = _generateCalculationRows(coordinates);
-    
-    // Convert area to various units
     _areaConversions = _convertArea(_areaSqFt);
   }
 
-  /// Get appropriate coordinates based on conversion type
   List<LatLng> _getCoordinatesForCalculation() {
     final List<LatLng> coordinates = [];
     
@@ -59,39 +52,31 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
       double x, y;
       
       if (widget.useGridCoordinates) {
-        // Use grid coordinates (easting, northing)
-        // Check if properties contain grid coordinates
         if (feature.properties.containsKey('easting_ft') && 
             feature.properties.containsKey('northing_ft')) {
-          // Use feet values from properties
           x = double.tryParse(feature.properties['easting_ft'].toString()) ?? 0;
           y = double.tryParse(feature.properties['northing_ft'].toString()) ?? 0;
         } else if (feature.properties.containsKey('easting_m') && 
                    feature.properties.containsKey('northing_m')) {
-          // Use meter values from properties
           x = double.tryParse(feature.properties['easting_m'].toString()) ?? 0;
           y = double.tryParse(feature.properties['northing_m'].toString()) ?? 0;
-          // Convert meters to feet for area calculation
-          x *= 3.28084; // meters to feet
-          y *= 3.28084; // meters to feet
+          x *= 3.28084;
+          y *= 3.28084;
         } else {
-          // Fallback: use lat/lon as if they're grid coordinates
           x = feature.lon;
           y = feature.lat;
         }
       } else {
-        // Use geographic coordinates (lat/lon)
         x = feature.lon;
         y = feature.lat;
       }
       
-      coordinates.add(LatLng(y, x)); // LatLng(latitude=y, longitude=x)
+      coordinates.add(LatLng(y, x));
     }
     
     return coordinates;
   }
 
-  /// Calculate area using Shoelace formula (Gauss's area formula)
   double _calculateAreaShoelace(List<LatLng> coordinates) {
     double sum1 = 0, sum2 = 0;
     
@@ -99,18 +84,13 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
       final current = coordinates[i];
       final next = coordinates[(i + 1) % coordinates.length];
       
-      // sum1 = Σ(Y(i) * X(i+1))
       sum1 += current.latitude * next.longitude;
-      
-      // sum2 = Σ(X(i) * Y(i+1))
       sum2 += current.longitude * next.latitude;
     }
     
-    // Area = |sum1 - sum2| / 2
     return (sum1 - sum2).abs() / 2;
   }
 
-  /// Generate calculation rows for display
   List<Map<String, double>> _generateCalculationRows(List<LatLng> coordinates) {
     final List<Map<String, double>> rows = [];
     
@@ -132,9 +112,7 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
     return rows;
   }
 
-  /// Convert area from square feet to other units
   Map<String, double> _convertArea(double areaSqFt) {
-    // Precise conversion factors
     const sqFtToSqM = 0.09290304;
     const sqFtToAcres = 1 / 43560.0;
     const sqMToHectares = 1 / 10000.0;
@@ -151,6 +129,46 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
     };
   }
 
+  /// Show KML export options
+  void _showKMLExportDialog() {
+    if (widget.features.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('No points to export'),
+          backgroundColor: AppColors.errorRed,
+        ),
+      );
+      return;
+    }
+
+    try {
+      final coordinates = _getCoordinatesForCalculation();
+      final kmlContent = KMLService.generatePolygonKML(
+        features: widget.features,
+        areaConversions: _areaConversions,
+        title: widget.title,
+        coordinates: coordinates,
+      );
+      
+      final fileName = 'survey_area_${DateTime.now().millisecondsSinceEpoch}.kml';
+      
+      KMLService.showKMLExportDialog(
+        context: context,
+        kmlContent: kmlContent,
+        defaultFileName: fileName,
+        title: 'Export Survey Area as KML',
+        description: 'Export polygon area with ${widget.features.length} points for Google Earth',
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error preparing KML: $e'),
+          backgroundColor: AppColors.errorRed,
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
@@ -162,6 +180,14 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
       appBar: AppBar(
         title: Text(widget.title),
         backgroundColor: AppColors.darkRed,
+        actions: [
+          if (widget.features.length >= 3)
+            IconButton(
+              icon: const Icon(Icons.map),
+              onPressed: _showKMLExportDialog,
+              tooltip: 'Export KML for Google Earth',
+            ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -451,6 +477,59 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
                             Colors.purple,
                           ),
                         ],
+                      ),
+                      
+                      const SizedBox(height: 16),
+                      
+                      // KML Export section
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.green[50],
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: Colors.green[200]!),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(Icons.map, color: Colors.green[800]),
+                                const SizedBox(width: 8),
+                                Text(
+                                  'Export to Google Earth',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.green[800],
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Generate KML file with polygon area and point details for Google Earth, QGIS, or other GIS software',
+                              style: TextStyle(
+                                color: Colors.green[700],
+                                fontSize: 12,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              width: double.infinity,
+                              child: ElevatedButton.icon(
+                                onPressed: _showKMLExportDialog,
+                                icon: const Icon(Icons.map_outlined),
+                                label: const Text('Export KML File'),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.green[600],
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(vertical: 12),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       
                       const SizedBox(height: 16),

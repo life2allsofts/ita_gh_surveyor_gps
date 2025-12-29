@@ -9,6 +9,7 @@ import 'utils/area_calculator.dart';
 import 'utils/map_utils.dart';
 import 'area_calculation_page.dart';
 import 'bearing_distance_page.dart';
+import 'navigation/navigation_to_point_page.dart';
 
 class MultiPointMapScreen extends StatelessWidget {
   final List<Feature> points;
@@ -90,39 +91,66 @@ class MultiPointMapScreen extends StatelessWidget {
     );
   }
 
-  void _showBearingDistanceDialog(BuildContext context) {
-  if (points.length < 2) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('Need at least 2 points for bearing/distance'),
-        backgroundColor: AppColors.errorRed,
+  void _navigateToPoint(BuildContext context, Feature targetPoint) {
+    if (points.isEmpty) return;
+    
+    // Determine coordinate type
+    final firstFeature = points.first;
+    bool useGridCoordinates = false;
+    
+    if (firstFeature.properties.containsKey('easting_ft') || 
+        firstFeature.properties.containsKey('easting_m')) {
+      useGridCoordinates = true;
+    } else {
+      useGridCoordinates = firstFeature.lat.abs() > 90 || firstFeature.lon.abs() > 180;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => NavigationToPointPage(
+          targetPoint: targetPoint,
+          allPoints: points,
+          title: 'Navigate to ${targetPoint.id}',
+          useGridCoordinates: useGridCoordinates,
+        ),
       ),
     );
-    return;
   }
 
-  // Determine coordinate type
-  final firstFeature = points.first;
-  bool useGridCoordinates = false;
-  
-  if (firstFeature.properties.containsKey('easting_ft') || 
-      firstFeature.properties.containsKey('easting_m')) {
-    useGridCoordinates = true;
-  } else {
-    useGridCoordinates = firstFeature.lat.abs() > 90 || firstFeature.lon.abs() > 180;
-  }
+  void _showBearingDistanceDialog(BuildContext context) {
+    if (points.length < 2) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Need at least 2 points for bearing/distance'),
+          backgroundColor: AppColors.errorRed,
+        ),
+      );
+      return;
+    }
 
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => BearingDistancePage(
-        features: points,
-        title: 'Bearing & Distance - ${points.length} Points',
-        useGridCoordinates: useGridCoordinates,
+    // Determine coordinate type
+    final firstFeature = points.first;
+    bool useGridCoordinates = false;
+    
+    if (firstFeature.properties.containsKey('easting_ft') || 
+        firstFeature.properties.containsKey('easting_m')) {
+      useGridCoordinates = true;
+    } else {
+      useGridCoordinates = firstFeature.lat.abs() > 90 || firstFeature.lon.abs() > 180;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => BearingDistancePage(
+          features: points,
+          title: 'Bearing & Distance - ${points.length} Points',
+          useGridCoordinates: useGridCoordinates,
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 
   void _runDebugTest(BuildContext context) {
     // Test with actual points if we have them
@@ -181,16 +209,16 @@ class MultiPointMapScreen extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text('Map Features', style: TextStyle(color: AppColors.darkRed)),
-        content: const Column(
+        content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               'This map view includes:',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 8),
-            Text(
+            const SizedBox(height: 8),
+            const Text(
               '• Interactive OpenStreetMap tiles\n'
               '• Numbered markers for each point\n'
               '• Connection lines between points\n'
@@ -200,40 +228,46 @@ class MultiPointMapScreen extends StatelessWidget {
               '• Google Maps integration\n'
               '• Zoom and pan controls',
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 8),
             Text(
+              '• Navigation to points with compass guidance', // NEW
+              style: TextStyle(color: Colors.blue[700], fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+            const Text(
               'Coordinate System:',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 4),
-            Text(
+            const SizedBox(height: 4),
+            const Text(
               '• Coordinates in feet (Ghana Grid)\n'
               '• Auto-converted to meters for calculations\n'
               '• 1 foot = 0.3048 meters conversion applied',
               style: TextStyle(fontSize: 12),
             ),
-            SizedBox(height: 16),
-            Text(
+            const SizedBox(height: 16),
+            const Text(
               'Area Calculations:',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 4),
-            Text(
+            const SizedBox(height: 4),
+            const Text(
               '• Uses Shoelace formula for polygon area\n'
               '• Accounts for feet→meters conversion\n'
               '• 1 plot = 100ft × 70ft = 650.3 m²\n'
               '• 1 acre = 4046.86 m²',
               style: TextStyle(fontSize: 12),
             ),
-            SizedBox(height: 16),
-            Text('Tips:', style: TextStyle(fontWeight: FontWeight.bold)),
-            SizedBox(height: 8),
-            Text(
+            const SizedBox(height: 16),
+            const Text('Tips:', style: TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            const Text(
               '• Tap markers for point details\n'
               '• Use bottom buttons for lists/area\n'
               '• Need 3+ points for area calculation\n'
               '• Pinch to zoom, drag to pan\n'
-              '• Use debug button to test calculations',
+              '• Use debug button to test calculations\n'
+              '• Tap Navigation icon to navigate to points',
             ),
           ],
         ),
@@ -260,8 +294,21 @@ class MultiPointMapScreen extends StatelessWidget {
     PointListDialog.show(
       context: context,
       points: points,
-      onPointTap: (point) => PointDetailsSheet.show(context, point),
+      onPointTap: (point) => _showPointDetails(context, point),
       onLaunchPoint: (point) => MapUtils.launchSinglePoint(point),
+      onNavigateToPoint: (point) => _navigateToPoint(context, point), // NEW
+    );
+  }
+
+  void _showPointDetails(BuildContext context, Feature point) {
+    // Store context for navigation
+    PointDetailsSheet.globalContext = context;
+    
+    PointDetailsSheet.show(
+      context: context,
+      point: point,
+      allPoints: points,
+      onNavigateToPoint: (targetPoint) => _navigateToPoint(context, targetPoint), // NEW
     );
   }
 

@@ -21,7 +21,7 @@ class BearingDistanceCalculator {
     final distanceMeters = sqrt(dx * dx + dy * dy);
     
     // Convert to requested unit
-    final distance = _convertDistance(distanceMeters, outputUnit);
+    final distance = convertDistance(distanceMeters, outputUnit);
     
     // Calculate bearing in degrees
     final bearingDegrees = _calculateBearing(dx, dy);
@@ -56,8 +56,8 @@ class BearingDistanceCalculator {
     );
   }
   
-  /// Convert distance to requested unit
-  static double _convertDistance(double distanceMeters, String unit) {
+  /// Convert distance to requested unit (PUBLIC - changed from private)
+  static double convertDistance(double distanceMeters, String unit) {
     switch (unit) {
       case 'Meters':
         return distanceMeters;
@@ -198,5 +198,26 @@ class BearingDistanceCalculator {
   static String formatDistance(double distance, String unit) {
     final abbreviation = getUnitAbbreviation(unit);
     return '${distance.toStringAsFixed(3)} $abbreviation';
+  }
+  
+  /// Calculate total perimeter from calculations list
+  static double calculateTotalPerimeter(List<Map<String, dynamic>> calculations) {
+    double total = 0;
+    for (final calc in calculations) {
+      total += calc['distance'] as double;
+    }
+    return total;
+  }
+  
+  /// Convert geographic coordinates to grid (simple approximation)
+  /// Note: For accurate conversion, use proper projection library
+  static LatLng geographicToGridApprox(LatLng geographic) {
+    // Simple approximation: 1 degree ≈ 111km
+    // This is for testing/demo purposes only
+    // In production, use proper UTM or Ghana Grid conversion
+    return LatLng(
+      geographic.latitude * 111320,  // Convert degrees to meters approx
+      geographic.longitude * 111320 * cos(geographic.latitude * pi / 180),
+    );
   }
 }

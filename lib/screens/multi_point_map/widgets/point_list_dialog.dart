@@ -8,6 +8,7 @@ class PointListDialog {
     required List<Feature> points,
     required Function(Feature) onPointTap,
     required Function(Feature) onLaunchPoint,
+    required Function(Feature) onNavigateToPoint,
   }) {
     showModalBottomSheet(
       context: context,
@@ -33,6 +34,7 @@ class PointListDialog {
                   points,
                   onPointTap,
                   onLaunchPoint,
+                  onNavigateToPoint,
                 ),
               ],
             ),
@@ -83,6 +85,7 @@ class PointListDialog {
     List<Feature> points,
     Function(Feature) onPointTap,
     Function(Feature) onLaunchPoint,
+    Function(Feature) onNavigateToPoint,
   ) {
     return Expanded(
       child: ListView.builder(
@@ -128,11 +131,23 @@ class PointListDialog {
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // Navigation Button
+                  IconButton(
+                    icon: const Icon(Icons.navigation, size: 20),
+                    onPressed: () {
+                      Navigator.pop(context);
+                      onNavigateToPoint(point);
+                    },
+                    tooltip: 'Navigate to Point',
+                    color: Colors.blue[700],
+                  ),
+                  // Launch in Maps Button
                   IconButton(
                     icon: const Icon(Icons.map, size: 20),
                     onPressed: () => onLaunchPoint(point),
                     tooltip: 'Open in Maps',
                   ),
+                  // Details Button
                   IconButton(
                     icon: const Icon(Icons.info, size: 20),
                     onPressed: () {
@@ -143,7 +158,7 @@ class PointListDialog {
                   ),
                 ],
               ),
-              onTap: () => onLaunchPoint(point),
+              onTap: () => onPointTap(point),
             ),
           );
         },

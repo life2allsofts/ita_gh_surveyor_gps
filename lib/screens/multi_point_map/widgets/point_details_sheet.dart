@@ -3,7 +3,12 @@ import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 
 class PointDetailsSheet {
-  static void show(BuildContext context, Feature point) {
+  static void show({
+    required BuildContext context,
+    required Feature point,
+    required List<Feature> allPoints,
+    required Function(Feature) onNavigateToPoint,
+  }) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -22,7 +27,7 @@ class PointDetailsSheet {
               children: [
                 _buildDragHandle(),
                 _buildHeader(context),
-                _buildContent(scrollController, point),
+                _buildContent(scrollController, point, allPoints, onNavigateToPoint),
               ],
             ),
           );
@@ -66,12 +71,22 @@ class PointDetailsSheet {
     );
   }
 
-  static Widget _buildContent(ScrollController scrollController, Feature point) {
+  static Widget _buildContent(
+    ScrollController scrollController,
+    Feature point,
+    List<Feature> allPoints,
+    Function(Feature) onNavigateToPoint,
+  ) {
     return Expanded(
       child: ListView(
         controller: scrollController,
         padding: const EdgeInsets.all(20),
         children: [
+          // Navigation Action Card
+          _buildActionCard(point, allPoints, onNavigateToPoint),
+          
+          const SizedBox(height: 16),
+          
           _buildDetailCard(
             title: 'Basic Information',
             icon: Icons.info,
@@ -88,6 +103,7 @@ class PointDetailsSheet {
             ],
           ),
           const SizedBox(height: 16),
+          
           _buildDetailCard(
             title: 'Geographic Details',
             icon: Icons.map,
@@ -108,20 +124,103 @@ class PointDetailsSheet {
             ],
           ),
           const SizedBox(height: 16),
-          _buildDetailCard(
-            title: 'Properties',
-            icon: Icons.description,
-            children: point.properties.entries
-                .where((entry) => entry.key != 'elevation')
-                .map(
-                  (entry) => _buildDetailItem(
-                    entry.key.replaceAll('_', ' '),
-                    entry.value.toString(),
-                  ),
-                )
-                .toList(),
-          ),
+          
+          if (point.properties.isNotEmpty)
+            _buildDetailCard(
+              title: 'Properties',
+              icon: Icons.description,
+              children: point.properties.entries
+                  .where((entry) => entry.key != 'elevation')
+                  .map(
+                    (entry) => _buildDetailItem(
+                      entry.key.replaceAll('_', ' '),
+                      entry.value.toString(),
+                    ),
+                  )
+                  .toList(),
+            ),
         ],
+      ),
+    );
+  }
+
+  static Widget _buildActionCard(
+    Feature point,
+    List<Feature> allPoints,
+    Function(Feature) onNavigateToPoint,
+  ) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.blue[50],
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.blue[200]!),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Icon(Icons.navigation, size: 24, color: Colors.blue[700]),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Navigate to this point',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.blue[800],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      Navigator.pop(globalContext!); // Close details sheet
+                      onNavigateToPoint(point);
+                    },
+                    icon: const Icon(Icons.navigation, size: 20),
+                    label: const Text('Start Navigation'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue[700],
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                IconButton(
+                  icon: const Icon(Icons.info_outline, size: 24),
+                  onPressed: () {
+                    showDialog(
+                      context: globalContext!,
+                      builder: (context) => AlertDialog(
+                        title: const Text('Navigation Feature'),
+                        content: const Text(
+                          'Navigate to this point with real-time distance and bearing information. '
+                          'The navigation screen will guide you with visual cues and vibrate when you arrive.',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text('OK'),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                  tooltip: 'Navigation info',
+                  color: Colors.blue[600],
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -191,4 +290,7 @@ class PointDetailsSheet {
       ),
     );
   }
+  
+  // Helper to get global context
+  static BuildContext? globalContext;
 }

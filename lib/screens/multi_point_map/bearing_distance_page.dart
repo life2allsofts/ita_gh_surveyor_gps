@@ -3,6 +3,8 @@ import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/screens/multi_point_map/utils/bearing_distance_calculator.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:ita_gh_surveyor_gps/screens/multi_point_map/navigation/services/ad_service.dart';
 
 class BearingDistancePage extends StatefulWidget {
   final List<Feature> features;
@@ -24,13 +26,25 @@ class _BearingDistancePageState extends State<BearingDistancePage> {
   late List<Map<String, dynamic>> _calculations;
   late String _selectedUnit = 'Meters';
   late bool _coordinatesInFeet = false;
+  late NavigationAdService _adService;
+  BannerAd? _bannerAd;
+  bool _isBannerLoaded = false;
 
   final List<String> _units = ['Meters', 'Feet', 'Kilometers', 'Miles'];
 
   @override
   void initState() {
     super.initState();
+    _adService = NavigationAdService();
     _initializeCalculations();
+    _initializeAds();
+  }
+
+  @override
+  void dispose() {
+    _adService.dispose();
+    _bannerAd?.dispose();
+    super.dispose();
   }
 
   void _initializeCalculations() {
@@ -50,6 +64,49 @@ class _BearingDistancePageState extends State<BearingDistancePage> {
       coordinates,
       _coordinatesInFeet,
       _selectedUnit,
+    );
+  }
+
+  void _initializeAds() async {
+    _bannerAd = await _adService.loadBannerAd(
+      onBannerLoaded: (loaded) => setState(() => _isBannerLoaded = loaded),
+    );
+    // Preload interstitial ad for future use
+    _adService.loadInterstitialAd();
+  }
+
+  Widget _buildBannerAd() {
+    if (!_isBannerLoaded || _bannerAd == null) {
+      return Container(
+        width: 320,
+        height: 50,
+        decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.grey[300]!),
+        ),
+        child: const Center(
+          child: Text(
+            'Ad Loading...',
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.grey,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      width: _bannerAd!.size.width.toDouble(),
+      height: _bannerAd!.size.height.toDouble(),
+      alignment: Alignment.center,
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey[300]!),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: AdWidget(ad: _bannerAd!),
     );
   }
 
@@ -155,6 +212,11 @@ class _BearingDistancePageState extends State<BearingDistancePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Banner Ad
+            Center(child: _buildBannerAd()),
+            
+            const SizedBox(height: 16),
+            
             // Header information
             Card(
               elevation: 2,
@@ -197,6 +259,14 @@ class _BearingDistancePageState extends State<BearingDistancePage> {
                       'Coordinate system: ${widget.useGridCoordinates ? 'Grid' : 'Geographic'}',
                       style: TextStyle(color: textColor),
                     ),
+                    if (_calculations.isNotEmpty)
+                      Text(
+                        'Total perimeter: ${_calculateTotalPerimeter().toStringAsFixed(3)} ${BearingDistanceCalculator.getUnitAbbreviation(_selectedUnit)}',
+                        style: TextStyle(
+                          color: Colors.blue[700],
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                   ],
                 ),
               ),

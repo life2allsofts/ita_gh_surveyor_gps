@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'dart:io';
 
@@ -50,6 +52,35 @@ class NavigationAdService {
     )..load();
 
     return _bannerAd;
+  }
+
+  // NEW METHOD: Create banner ad for PointListDialog
+  Future<BannerAd?> createBannerAd({
+    VoidCallback? onAdLoaded,
+    Function(LoadAdError)? onAdFailedToLoad,
+  }) async {
+    final adUnitId = Platform.isAndroid ? _bannerAdIdAndroid : _bannerAdIdIOS;
+
+    final bannerAd = BannerAd(
+      adUnitId: adUnitId,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (Ad ad) {
+          onAdLoaded?.call();
+        },
+        onAdFailedToLoad: (Ad ad, LoadAdError error) {
+          print('PointListDialog Banner ad failed to load: $error');
+          ad.dispose();
+          onAdFailedToLoad?.call(error);
+        },
+        onAdClicked: (Ad ad) => print('Banner ad clicked.'),
+        onAdImpression: (Ad ad) => print('Banner ad impression.'),
+      ),
+    );
+
+    await bannerAd.load();
+    return bannerAd;
   }
 
   Future<void> loadInterstitialAd() async {

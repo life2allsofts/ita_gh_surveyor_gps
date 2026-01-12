@@ -33,7 +33,7 @@ class BottomBar extends StatelessWidget {
     final canExportKML = points.isNotEmpty;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(top: BorderSide(color: Colors.grey[300]!)),
@@ -49,264 +49,240 @@ class BottomBar extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildTopRow(
-            totalDistance,
+          // Top row: Points count and perimeter
+          _buildStatsRow(totalDistance, isSmallScreen),
+          
+          const SizedBox(height: 8),
+          
+          // Second row: Action buttons
+          _buildActionButtonsRow(
             canCalculateArea,
             canCalculateBearing,
             canExportKML,
             isSmallScreen,
             isVerySmallScreen,
           ),
+          
+          // Info sections (area, bearing, KML)
           _buildAreaInfoSection(),
           _buildBearingInfoSection(canCalculateBearing),
           _buildKMLInfoSection(canExportKML, isSmallScreen),
-          _buildStatsSection(totalDistance, isSmallScreen),
+          
+          // Additional stats (only shown if there are points)
+          if (points.length > 1) _buildAdditionalStatsSection(totalDistance, isSmallScreen),
         ],
       ),
     );
   }
 
-  Widget _buildTopRow(
-    double totalDistance,
-    bool canCalculateArea,
-    bool canCalculateBearing,
-    bool canExportKML,
-    bool isSmallScreen,
-    bool isVerySmallScreen,
-  ) {
+  Widget _buildStatsRow(double totalDistance, bool isSmallScreen) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        // Left side - Point count and perimeter
-        Flexible(
-          flex: isSmallScreen ? 2 : 3,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${points.length} point${points.length > 1 ? 's' : ''}',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: isSmallScreen ? 16 : 18,
-                ),
+        // Points count
+        Text(
+          '${points.length} Point${points.length > 1 ? 's' : ''}',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: isSmallScreen ? 14 : 16,
+            color: AppColors.darkRed,
+          ),
+        ),
+        
+        // Perimeter
+        if (points.length > 1)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.blue[50],
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.blue[200]!),
+            ),
+            child: Text(
+              'Perimeter: ${totalDistance.toStringAsFixed(2)} km',
+              style: TextStyle(
+                fontSize: isSmallScreen ? 11 : 12,
+                color: Colors.blue[700],
+                fontWeight: FontWeight.w500,
               ),
-              if (points.length > 1)
-                Text(
-                  'Perimeter: ${totalDistance.toStringAsFixed(2)} km',
-                  style: TextStyle(
-                    fontSize: isSmallScreen ? 11 : 13,
-                    color: Colors.grey[600],
-                  ),
-                ),
-            ],
+            ),
           ),
-        ),
-
-        // Right side - Action buttons
-        Flexible(
-          flex: isSmallScreen ? 3 : 4,
-          child: _buildActionButtons(
-            canCalculateArea,
-            canCalculateBearing,
-            canExportKML,
-            isSmallScreen,
-            isVerySmallScreen,
-          ),
-        ),
       ],
     );
   }
 
-  Widget _buildActionButtons(
+  Widget _buildActionButtonsRow(
     bool canCalculateArea,
     bool canCalculateBearing,
     bool canExportKML,
     bool isSmallScreen,
     bool isVerySmallScreen,
   ) {
-    if (isVerySmallScreen) {
-      // For very small screens, use a dropdown menu
-      return Row(
+    return SizedBox(
+      height: isSmallScreen ? 44 : 48,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(
-            child: _buildIconButton(
-              icon: Icons.map,
-              tooltip: 'Export KML',
-              onPressed: canExportKML ? onExportKML : null,
-              color: canExportKML ? Colors.green[700] : Colors.grey[400],
-              isSmallScreen: true,
-            ),
-          ),
-          const SizedBox(width: 4),
-          Expanded(
-            child: _buildIconButton(
-              icon: Icons.list,
-              tooltip: 'List Points',
-              onPressed: onShowList,
-              color: Colors.grey[700],
-              isSmallScreen: true,
-            ),
-          ),
-          const SizedBox(width: 4),
-          Expanded(
-            child: _buildIconButton(
-              icon: Icons.navigation,
-              tooltip: 'Bearing & Distance',
-              onPressed: canCalculateBearing ? onShowBearing : null,
-              color: canCalculateBearing ? Colors.blue[700] : Colors.grey[400],
-              isSmallScreen: true,
-            ),
-          ),
-          const SizedBox(width: 4),
-          Expanded(
-            child: _buildIconButton(
-              icon: Icons.square_foot,
-              tooltip: 'Area Calculation',
-              onPressed: canCalculateArea ? onShowArea : null,
-              color: canCalculateArea ? AppColors.darkRed : Colors.grey[400],
-              isSmallScreen: true,
-            ),
-          ),
-        ],
-      );
-    } else if (isSmallScreen) {
-      // For small screens, use smaller buttons with icons only
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          _buildIconButton(
+          // KML Export Button
+          _buildActionButton(
             icon: Icons.map,
-            tooltip: 'Export KML',
-            onPressed: canExportKML ? onExportKML : null,
-            color: canExportKML ? Colors.green[700] : Colors.grey[400],
-            isSmallScreen: true,
-          ),
-          const SizedBox(width: 4),
-          _buildIconButton(
-            icon: Icons.list,
-            tooltip: 'List',
-            onPressed: onShowList,
-            color: Colors.grey[700],
-            isSmallScreen: true,
-          ),
-          const SizedBox(width: 4),
-          _buildIconButton(
-            icon: Icons.navigation,
-            tooltip: 'B&D',
-            onPressed: canCalculateBearing ? onShowBearing : null,
-            color: canCalculateBearing ? Colors.blue[700] : Colors.grey[400],
-            isSmallScreen: true,
-          ),
-          const SizedBox(width: 4),
-          _buildIconButton(
-            icon: Icons.square_foot,
-            tooltip: 'Area',
-            onPressed: canCalculateArea ? onShowArea : null,
-            color: canCalculateArea ? AppColors.darkRed : Colors.grey[400],
-            isSmallScreen: true,
-          ),
-        ],
-      );
-    } else {
-      // For normal screens, use full buttons with text
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          _buildIconButton(
-            icon: Icons.map,
+            label: isSmallScreen ? 'KML' : 'Export KML',
             tooltip: 'Export KML for Google Earth',
             onPressed: canExportKML ? onExportKML : null,
             color: canExportKML ? Colors.green[700] : Colors.grey[400],
-            isSmallScreen: false,
+            isSmallScreen: isSmallScreen,
+            isEnabled: canExportKML,
           ),
-          const SizedBox(width: 8),
-          _buildTextButton(
-            icon: Icons.list,
-            label: 'List',
+          
+          // NAV Button (formerly List) - Navigation to points
+          _buildActionButton(
+            icon: Icons.navigation, // Changed from Icons.list
+            label: 'Nav', // Changed from 'List'
+            tooltip: 'Navigate to Points (List + Navigation)',
             onPressed: onShowList,
-            backgroundColor: Colors.grey[100],
+            color: Colors.blue[700], // Changed from grey[700] to blue
+            isSmallScreen: isSmallScreen,
+            isEnabled: true,
           ),
-          const SizedBox(width: 8),
-          _buildTextButton(
-            icon: Icons.navigation,
-            label: 'B&D',
+          
+          // B&D Button (with new compass icon)
+          _buildActionButton(
+            icon: Icons.explore, // Changed from Icons.navigation
+            label: isSmallScreen ? 'Bearing' : 'B&D',
+            tooltip: 'Calculate Bearing & Distance',
             onPressed: canCalculateBearing ? onShowBearing : null,
-            backgroundColor: canCalculateBearing
-                ? Colors.blue[700]!
-                : Colors.grey[300]!,
-            textColor: canCalculateBearing ? Colors.white : Colors.grey[600]!,
+            color: canCalculateBearing ? Colors.purple[700] : Colors.grey[400], // Changed to purple
+            isSmallScreen: isSmallScreen,
+            isEnabled: canCalculateBearing,
           ),
-          const SizedBox(width: 8),
-          _buildTextButton(
-            icon: Icons.square_foot,
-            label: 'Area',
-            onPressed: canCalculateArea ? onShowArea : null,
-            backgroundColor: canCalculateArea
-                ? AppColors.darkRed
-                : Colors.grey[300]!,
-            textColor: canCalculateArea ? Colors.white : Colors.grey[600]!,
+          
+          // Area Button - Full width with distinct styling
+          Expanded(
+            child: _buildAreaButton(canCalculateArea, isSmallScreen),
           ),
         ],
-      );
-    }
+      ),
+    );
   }
 
-  Widget _buildIconButton({
+  Widget _buildActionButton({
     required IconData icon,
+    required String label,
     required String tooltip,
     required VoidCallback? onPressed,
     required Color? color,
     required bool isSmallScreen,
+    required bool isEnabled,
   }) {
     return Container(
-      decoration: BoxDecoration(
-        color: onPressed != null ? color?.withOpacity(0.1) : Colors.grey[100],
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: onPressed != null ? color ?? Colors.grey : Colors.grey[300]!,
-          width: 1,
-        ),
-      ),
-      child: IconButton(
-        icon: Icon(icon, size: isSmallScreen ? 18 : 20),
-        color: onPressed != null ? color : Colors.grey[400],
+      margin: const EdgeInsets.only(right: 6),
+      child: ElevatedButton.icon(
         onPressed: onPressed,
-        tooltip: tooltip,
-        padding: const EdgeInsets.all(8),
-        constraints: BoxConstraints(
-          minWidth: isSmallScreen ? 36 : 40,
-          minHeight: isSmallScreen ? 36 : 40,
+        icon: Icon(
+          icon,
+          size: isSmallScreen ? 16 : 18,
+          color: isEnabled ? Colors.white : Colors.grey[600],
+        ),
+        label: Text(
+          label,
+          style: TextStyle(
+            fontSize: isSmallScreen ? 12 : 13,
+            color: isEnabled ? Colors.white : Colors.grey[600],
+          ),
+        ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: isEnabled ? color : Colors.grey[300],
+          foregroundColor: isEnabled ? Colors.white : Colors.grey[600],
+          padding: EdgeInsets.symmetric(
+            horizontal: isSmallScreen ? 8 : 12,
+            vertical: 6,
+          ),
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          elevation: 2,
         ),
       ),
     );
   }
 
-  Widget _buildTextButton({
-    required IconData icon,
-    required String label,
-    required VoidCallback? onPressed,
-    required Color? backgroundColor,
-    Color textColor = Colors.black87,
-  }) {
-    return ElevatedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon, size: 18),
-      label: Text(label, style: TextStyle(fontSize: 14)),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: backgroundColor,
-        foregroundColor: textColor,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        minimumSize: const Size(0, 40),
+  Widget _buildAreaButton(bool canCalculateArea, bool isSmallScreen) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: canCalculateArea 
+                ? AppColors.darkRed.withOpacity(0.3)
+                : Colors.grey.withOpacity(0.3),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: ElevatedButton.icon(
+        onPressed: canCalculateArea ? onShowArea : null,
+        icon: Icon(
+          Icons.square_foot,
+          size: isSmallScreen ? 18 : 20,
+          color: canCalculateArea ? Colors.white : Colors.grey[600],
+        ),
+        label: Text(
+          'Area',
+          style: TextStyle(
+            fontSize: isSmallScreen ? 13 : 14,
+            fontWeight: FontWeight.w600,
+            color: canCalculateArea ? Colors.white : Colors.grey[600],
+          ),
+        ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: canCalculateArea ? AppColors.darkRed : Colors.grey[300],
+          foregroundColor: canCalculateArea ? Colors.white : Colors.grey[600],
+          padding: EdgeInsets.symmetric(
+            horizontal: isSmallScreen ? 10 : 14,
+            vertical: 8,
+          ),
+          minimumSize: const Size(double.infinity, 0),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          elevation: 0,
+        ),
       ),
     );
   }
 
   Widget _buildAreaInfoSection() {
     if (points.length >= 3) {
-      return const Column(
+      return Column(
         children: [
-          SizedBox(height: 8),
-          // AreaDisplay would be shown here
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: Colors.red[50],
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: Colors.red[200]!),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.square_foot, size: 16, color: AppColors.darkRed),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    'Ready to calculate area for ${points.length} points',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.darkRed,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       );
     } else if (points.length > 1) {
@@ -327,7 +303,10 @@ class BottomBar extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Add ${3 - points.length} more point${points.length == 1 ? 's' : ''} for area',
-                    style: const TextStyle(fontSize: 12, color: Colors.blue),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.blue,
+                    ),
                   ),
                 ),
               ],
@@ -353,12 +332,16 @@ class BottomBar extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.navigation, size: 16, color: Colors.green),
+                Icon(Icons.explore, size: 16, color: Colors.purple[700]), // Changed icon
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     '${points.length} lines for bearing/distance',
-                    style: const TextStyle(fontSize: 12, color: Colors.green),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.purple[700], // Changed color
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               ],
@@ -384,7 +367,10 @@ class BottomBar extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Add 1 more point for bearing',
-                    style: const TextStyle(fontSize: 12, color: Colors.orange),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.orange,
+                    ),
                   ),
                 ),
               ],
@@ -417,7 +403,11 @@ class BottomBar extends StatelessWidget {
                     isSmallScreen
                         ? 'Export to Google Earth'
                         : 'Export to Google Earth for visualization',
-                    style: const TextStyle(fontSize: 12, color: Colors.purple),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.purple,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
                 IconButton(
@@ -439,9 +429,7 @@ class BottomBar extends StatelessWidget {
     return const SizedBox();
   }
 
-  Widget _buildStatsSection(double totalDistance, bool isSmallScreen) {
-    if (points.length <= 1) return const SizedBox();
-
+  Widget _buildAdditionalStatsSection(double totalDistance, bool isSmallScreen) {
     return Column(
       children: [
         const SizedBox(height: 8),
@@ -452,7 +440,7 @@ class BottomBar extends StatelessWidget {
             children: [
               _buildStatCard(
                 icon: Icons.arrow_right_alt,
-                label: isSmallScreen ? 'Avg' : 'Avg Dist',
+                label: isSmallScreen ? 'Avg Dist' : 'Avg Distance',
                 value:
                     '${(totalDistance / (points.length - 1)).toStringAsFixed(isSmallScreen ? 1 : 2)} km',
               ),
@@ -468,16 +456,12 @@ class BottomBar extends StatelessWidget {
                 label: 'Lon Range',
                 value: '${DistanceCalculator.getLonRange(points)}°',
               ),
-              if (points.length >= 2) ...[
-                const SizedBox(width: 6),
-                _buildStatCard(
-                  icon: Icons.navigation,
-                  label: 'Lines',
-                  value: '${points.length}',
-                ),
-              ],
               const SizedBox(width: 6),
-              _buildStatCard(icon: Icons.map, label: 'KML', value: 'Yes'),
+              _buildStatCard(
+                icon: Icons.navigation, // Navigation icon for lines
+                label: 'Lines',
+                value: '${points.length}',
+              ),
             ],
           ),
         ),

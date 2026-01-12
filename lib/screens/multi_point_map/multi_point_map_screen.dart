@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'utils/kml_service.dart'; 
 import 'widgets/bottom_bar.dart';
 import 'widgets/map_controls.dart';
@@ -11,8 +12,9 @@ import 'utils/map_utils.dart';
 import 'area_calculation_page.dart';
 import 'bearing_distance_page.dart';
 import 'navigation/navigation_to_point_page.dart';
+import 'navigation/services/ad_service.dart';
 
-class MultiPointMapScreen extends StatelessWidget {
+class MultiPointMapScreen extends StatefulWidget {
   final List<Feature> points;
   final String title;
 
@@ -23,8 +25,178 @@ class MultiPointMapScreen extends StatelessWidget {
   });
 
   @override
+  State<MultiPointMapScreen> createState() => _MultiPointMapScreenState();
+}
+
+class _MultiPointMapScreenState extends State<MultiPointMapScreen> {
+  late NavigationAdService _adService;
+  BannerAd? _bannerAd;
+  bool _isBannerLoaded = false;
+  
+  // Store last ad time for each feature type
+  final Map<String, DateTime> _lastFeatureAdTime = {
+    'kml': DateTime.now().subtract(const Duration(minutes: 10)),
+    'nav': DateTime.now().subtract(const Duration(minutes: 10)),
+    'bearing': DateTime.now().subtract(const Duration(minutes: 10)),
+    'area': DateTime.now().subtract(const Duration(minutes: 10)),
+  };
+  
+  // Store whether user has seen ad in current session
+  bool _hasSeenAdThisSession = false;
+  DateTime _sessionStartTime = DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    _adService = NavigationAdService();
+    _initializeAds();
+  }
+
+  @override
+  void dispose() {
+    _adService.dispose();
+    _bannerAd?.dispose();
+    super.dispose();
+  }
+
+  void _initializeAds() async {
+    _bannerAd = await _adService.loadBannerAd(
+      onBannerLoaded: (loaded) => setState(() => _isBannerLoaded = loaded),
+    );
+    _adService.loadInterstitialAd();
+  }
+
+  Widget _buildBannerAd() {
+    if (!_isBannerLoaded || _bannerAd == null) {
+      return const SizedBox.shrink();
+    }
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final maxWidth = constraints.maxWidth;
+        final adWidth = _bannerAd!.size.width.toDouble();
+        final adHeight = _bannerAd!.size.height.toDouble();
+        final containerWidth = adWidth > maxWidth ? maxWidth : adWidth;
+
+        return Container(
+          width: containerWidth,
+          height: adHeight,
+          alignment: Alignment.center,
+          margin: const EdgeInsets.only(bottom: 16),
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey[300]!),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: AdWidget(ad: _bannerAd!),
+        );
+      },
+    );
+  }
+
+  void _handleFeatureAction(String featureType, VoidCallback action) {
+    final now = DateTime.now();
+    
+    // Check if we should show ad for this feature
+    bool shouldShowAd = _shouldShowAdForFeature(featureType, now);
+    
+    if (shouldShowAd) {
+      // Update last ad time for this feature
+      _lastFeatureAdTime[featureType] = now;
+      _hasSeenAdThisSession = true;
+      
+      // Show ad first, then execute action
+      _adService.showInterstitial();
+      
+      // Add a small delay to ensure ad loads before action
+      Future.delayed(const Duration(milliseconds: 500), action);
+    } else {
+      // Execute action immediately
+      action();
+    }
+  }
+
+  bool _shouldShowAdForFeature(String featureType, DateTime now) {
+    // Always load a new ad in case we need it
+    _adService.loadInterstitialAd();
+    
+    // Check session timeout (30 minutes)
+    final sessionDuration = now.difference(_sessionStartTime);
+    if (sessionDuration.inMinutes > 30) {
+      // Reset session
+      _sessionStartTime = now;
+      _hasSeenAdThisSession = false;
+      
+      // Reset all feature timers for new session
+      for (var key in _lastFeatureAdTime.keys) {
+        _lastFeatureAdTime[key] = now.subtract(const Duration(minutes: 10));
+      }
+    }
+    
+    // Different ad logic for different features
+    switch (featureType) {
+      case 'kml':
+        // KML export - always show ad if not in same session
+        if (!_hasSeenAdThisSession) return true;
+        
+        // Otherwise, show ad every 10 minutes for KML
+        final lastAdTime = _lastFeatureAdTime['kml']!;
+        return now.difference(lastAdTime).inMinutes >= 10;
+        
+      case 'nav':
+        // Navigation - show ad if no ad in this session
+        if (!_hasSeenAdThisSession) return true;
+        
+        // Or if it's been 15 minutes since last nav ad
+        final lastAdTime = _lastFeatureAdTime['nav']!;
+        return now.difference(lastAdTime).inMinutes >= 15;
+        
+      case 'bearing':
+        // B&D - show ad if no ad in this session
+        if (!_hasSeenAdThisSession) return true;
+        
+        // Or if it's been 20 minutes since last B&D ad
+        final lastAdTime = _lastFeatureAdTime['bearing']!;
+        return now.difference(lastAdTime).inMinutes >= 20;
+        
+      case 'area':
+        // Area calculation - HIGH VALUE, always show ad
+        return true;
+        
+      default:
+        return true;
+    }
+  }
+
+  void _handleAreaCalculation() {
+    _handleFeatureAction('area', () {
+      _showAreaDialog(context);
+    });
+  }
+
+  void _handleBearingDistance() {
+    _handleFeatureAction('bearing', () {
+      // Add a small delay to ensure ad is loaded before showing dialog
+      Future.delayed(const Duration(milliseconds: 100), () {
+        _showBearingDistanceDialog(context);
+      });
+    });
+  }
+
+  void _handleKMLExport() {
+    _handleFeatureAction('kml', () {
+      _showKMLExportDialog(context);
+    });
+  }
+
+  void _handleNavigation() {
+    _handleFeatureAction('nav', () {
+      _showListDialog(context);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (points.isEmpty) {
+    if (widget.points.isEmpty) {
       return _buildEmptyState();
     }
 
@@ -32,18 +204,21 @@ class MultiPointMapScreen extends StatelessWidget {
       appBar: _buildAppBar(context),
       body: _buildMapContent(),
       bottomNavigationBar: BottomBar(
-        points: points,
-        onShowList: () => _showListDialog(context),
-        onShowArea: () => _showAreaDialog(context),
-        onShowBearing: () => _showBearingDistanceDialog(context),
-        onExportKML: () => _showKMLExportDialog(context), // FIXED: Was empty function
+        points: widget.points,
+        onShowList: _handleNavigation, // Updated to use new handler
+        onShowArea: _handleAreaCalculation,
+        onShowBearing: _handleBearingDistance,
+        onExportKML: _handleKMLExport,
       ),
     );
   }
 
   Scaffold _buildEmptyState() {
     return Scaffold(
-      appBar: AppBar(title: Text(title), backgroundColor: AppColors.darkRed),
+      appBar: AppBar(
+        title: Text(widget.title),
+        backgroundColor: AppColors.darkRed,
+      ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -68,19 +243,19 @@ class MultiPointMapScreen extends StatelessWidget {
   AppBar _buildAppBar(BuildContext context) {
     return AppBar(
       title: Text(
-        title,
+        widget.title,
         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
       ),
       backgroundColor: AppColors.darkRed,
       actions: [
         IconButton(
           icon: const Icon(Icons.open_in_new, size: 22),
-          onPressed: () => MapUtils.openInGoogleMaps(points, context),
+          onPressed: () => MapUtils.openInGoogleMaps(widget.points, context),
           tooltip: 'Open in Google Maps',
         ),
         IconButton(
           icon: const Icon(Icons.map, size: 22),
-          onPressed: () => _showKMLExportDialog(context),
+          onPressed: _handleKMLExport,
           tooltip: 'Export as KML for Google Earth',
         ),
         IconButton(
@@ -88,7 +263,6 @@ class MultiPointMapScreen extends StatelessWidget {
           onPressed: () => _showEnhancedMapInfoDialog(context),
           tooltip: 'Map Information',
         ),
-        // Debug button to test calculations
         IconButton(
           icon: const Icon(Icons.bug_report, size: 22),
           onPressed: () => _runDebugTest(context),
@@ -99,10 +273,9 @@ class MultiPointMapScreen extends StatelessWidget {
   }
 
   void _navigateToPoint(BuildContext context, Feature targetPoint) {
-    if (points.isEmpty) return;
+    if (widget.points.isEmpty) return;
     
-    // Determine coordinate type
-    final firstFeature = points.first;
+    final firstFeature = widget.points.first;
     bool useGridCoordinates = false;
     
     if (firstFeature.properties.containsKey('easting_ft') || 
@@ -117,7 +290,7 @@ class MultiPointMapScreen extends StatelessWidget {
       MaterialPageRoute(
         builder: (context) => NavigationToPointPage(
           targetPoint: targetPoint,
-          allPoints: points,
+          allPoints: widget.points,
           title: 'Navigate to ${targetPoint.id}',
           useGridCoordinates: useGridCoordinates,
         ),
@@ -126,7 +299,7 @@ class MultiPointMapScreen extends StatelessWidget {
   }
 
   void _showBearingDistanceDialog(BuildContext context) {
-    if (points.length < 2) {
+    if (widget.points.length < 2) {
       _showSnackbar(
         context,
         'Need at least 2 points for bearing/distance',
@@ -135,8 +308,7 @@ class MultiPointMapScreen extends StatelessWidget {
       return;
     }
 
-    // Determine coordinate type
-    final firstFeature = points.first;
+    final firstFeature = widget.points.first;
     bool useGridCoordinates = false;
     
     if (firstFeature.properties.containsKey('easting_ft') || 
@@ -150,8 +322,8 @@ class MultiPointMapScreen extends StatelessWidget {
       context,
       MaterialPageRoute(
         builder: (context) => BearingDistancePage(
-          features: points,
-          title: 'Bearing & Distance - ${points.length} Points',
+          features: widget.points,
+          title: 'Bearing & Distance - ${widget.points.length} Points',
           useGridCoordinates: useGridCoordinates,
         ),
       ),
@@ -159,33 +331,32 @@ class MultiPointMapScreen extends StatelessWidget {
   }
 
   void _showKMLExportDialog(BuildContext context) {
-  if (points.isEmpty) {
-    _showSnackbar(context, 'No points to export', isError: true);
-    return;
-  }
+    if (widget.points.isEmpty) {
+      _showSnackbar(context, 'No points to export', isError: true);
+      return;
+    }
 
-  try {
-    final kmlContent = KMLService.generatePointsKML(points);
-    final fileName = 'survey_points_${DateTime.now().millisecondsSinceEpoch}.kml';
-    
-    KMLService.showKMLExportDialog(
-      context: context,
-      kmlContent: kmlContent,
-      defaultFileName: fileName,
-      title: 'Export Points as KML',
-      description: 'Export ${points.length} point${points.length > 1 ? 's' : ''} for Google Earth',
-    );
-  } catch (e) {
-    _showSnackbar(context, 'Error preparing KML: $e', isError: true);
+    try {
+      final kmlContent = KMLService.generatePointsKML(widget.points);
+      final fileName = 'survey_points_${DateTime.now().millisecondsSinceEpoch}.kml';
+      
+      KMLService.showKMLExportDialog(
+        context: context,
+        kmlContent: kmlContent,
+        defaultFileName: fileName,
+        title: 'Export Points as KML',
+        description: 'Export ${widget.points.length} point${widget.points.length > 1 ? 's' : ''} for Google Earth',
+      );
+    } catch (e) {
+      _showSnackbar(context, 'Error preparing KML: $e', isError: true);
+    }
   }
-}
 
   void _runDebugTest(BuildContext context) {
-    // Test with actual points if we have them
     String actualPointsTest = '';
-    if (points.length >= 3) {
+    if (widget.points.length >= 3) {
       final actualArea = AreaCalculator.calculateAreaWithUnits(
-        points.map((p) => MapUtils.latLngFromFeature(p)).toList(),
+        widget.points.map((p) => MapUtils.latLngFromFeature(p)).toList(),
       );
       actualPointsTest =
           'Actual Points Test:\n'
@@ -342,8 +513,15 @@ class MultiPointMapScreen extends StatelessWidget {
   Widget _buildMapContent() {
     return Stack(
       children: [
-        MapUtils.buildFlutterMap(points),
+        MapUtils.buildFlutterMap(widget.points),
         const Positioned(bottom: 100, right: 16, child: MapControls()),
+        // Banner Ad positioned at top
+        Positioned(
+          top: 16,
+          left: 0,
+          right: 0,
+          child: Center(child: _buildBannerAd()),
+        ),
       ],
     );
   }
@@ -351,7 +529,7 @@ class MultiPointMapScreen extends StatelessWidget {
   void _showListDialog(BuildContext context) {
     PointListDialog.show(
       context: context,
-      points: points,
+      points: widget.points,
       onPointTap: (point) => _showPointDetails(context, point),
       onLaunchPoint: (point) => MapUtils.launchSinglePoint(point),
       onNavigateToPoint: (point) => _navigateToPoint(context, point),
@@ -362,13 +540,13 @@ class MultiPointMapScreen extends StatelessWidget {
     PointDetailsSheet.show(
       context: context,
       point: point,
-      allPoints: points,
+      allPoints: widget.points,
       onNavigateToPoint: (targetPoint) => _navigateToPoint(context, targetPoint),
     );
   }
 
   void _showAreaDialog(BuildContext context) {
-    if (points.length < 3) {
+    if (widget.points.length < 3) {
       _showSnackbar(
         context,
         'Need at least 3 points to calculate area',
@@ -377,16 +555,13 @@ class MultiPointMapScreen extends StatelessWidget {
       return;
     }
 
-    // Determine what type of coordinates we have
-    final firstFeature = points.first;
+    final firstFeature = widget.points.first;
     bool useGridCoordinates = false;
 
-    // Check if we have grid coordinates in properties
     if (firstFeature.properties.containsKey('easting_ft') ||
         firstFeature.properties.containsKey('easting_m')) {
       useGridCoordinates = true;
     } else {
-      // Check coordinate values - if they look like grid coordinates
       useGridCoordinates = firstFeature.lat.abs() > 90 || firstFeature.lon.abs() > 180;
     }
 
@@ -394,8 +569,8 @@ class MultiPointMapScreen extends StatelessWidget {
       context,
       MaterialPageRoute(
         builder: (context) => AreaCalculationPage(
-          features: points,
-          title: 'Area Calculation - ${points.length} Points',
+          features: widget.points,
+          title: 'Area Calculation - ${widget.points.length} Points',
           useGridCoordinates: useGridCoordinates,
         ),
       ),

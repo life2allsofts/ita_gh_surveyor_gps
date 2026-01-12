@@ -3,6 +3,8 @@ import 'package:ita_gh_surveyor_gps/models/feature.dart';
 import 'package:ita_gh_surveyor_gps/screens/multi_point_map/utils/kml_service.dart';
 import 'package:ita_gh_surveyor_gps/utils/colors.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:ita_gh_surveyor_gps/screens/multi_point_map/navigation/services/ad_service.dart';
 
 class AreaCalculationPage extends StatefulWidget {
   final List<Feature> features;
@@ -24,11 +26,24 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
   late List<Map<String, double>> _calculationRows;
   late double _areaSqFt;
   late Map<String, double> _areaConversions;
+  late NavigationAdService _adService;
+  BannerAd? _bannerAd;
+  bool _isBannerLoaded = false;
+  bool _isExportingKML = false;
 
   @override
   void initState() {
     super.initState();
+    _adService = NavigationAdService();
     _initializeCalculations();
+    _initializeAds();
+  }
+
+  @override
+  void dispose() {
+    _adService.dispose();
+    _bannerAd?.dispose();
+    super.dispose();
   }
 
   void _initializeCalculations() {
@@ -43,6 +58,49 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
     _areaSqFt = _calculateAreaShoelace(coordinates);
     _calculationRows = _generateCalculationRows(coordinates);
     _areaConversions = _convertArea(_areaSqFt);
+  }
+
+  void _initializeAds() async {
+    _bannerAd = await _adService.loadBannerAd(
+      onBannerLoaded: (loaded) => setState(() => _isBannerLoaded = loaded),
+    );
+    // Always preload interstitial ad for KML export
+    _adService.loadInterstitialAd();
+  }
+
+  Widget _buildBannerAd() {
+    if (!_isBannerLoaded || _bannerAd == null) {
+      return Container(
+        width: 320,
+        height: 50,
+        decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.grey[300]!),
+        ),
+        child: const Center(
+          child: Text(
+            'Ad Loading...',
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.grey,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      width: _bannerAd!.size.width.toDouble(),
+      height: _bannerAd!.size.height.toDouble(),
+      alignment: Alignment.center,
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey[300]!),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: AdWidget(ad: _bannerAd!),
+    );
   }
 
   List<LatLng> _getCoordinatesForCalculation() {
@@ -129,8 +187,8 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
     };
   }
 
-  /// Show KML export options
-  void _showKMLExportDialog() {
+  /// Show KML export options with interstitial ad
+  Future<void> _showKMLExportDialog() async {
     if (widget.features.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -141,7 +199,21 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
       return;
     }
 
+    if (_isExportingKML) return;
+    
+    setState(() {
+      _isExportingKML = true;
+    });
+
     try {
+      // Check if we should show interstitial ad for KML export
+      if (_adService.shouldShowInterstitial()) {
+        _adService.showInterstitial();
+        
+        // Small delay to allow ad to show before dialog
+        await Future.delayed(const Duration(milliseconds: 500));
+      }
+
       final coordinates = _getCoordinatesForCalculation();
       final kmlContent = KMLService.generatePolygonKML(
         features: widget.features,
@@ -151,6 +223,9 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
       );
       
       final fileName = 'survey_area_${DateTime.now().millisecondsSinceEpoch}.kml';
+      
+      // Reload interstitial ad for next use
+      _adService.loadInterstitialAd();
       
       KMLService.showKMLExportDialog(
         context: context,
@@ -166,6 +241,10 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
           backgroundColor: AppColors.errorRed,
         ),
       );
+    } finally {
+      setState(() {
+        _isExportingKML = false;
+      });
     }
   }
 
@@ -183,8 +262,14 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
         actions: [
           if (widget.features.length >= 3)
             IconButton(
-              icon: const Icon(Icons.map),
-              onPressed: _showKMLExportDialog,
+              icon: _isExportingKML 
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.map),
+              onPressed: _isExportingKML ? null : _showKMLExportDialog,
               tooltip: 'Export KML for Google Earth',
             ),
         ],
@@ -194,6 +279,11 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Banner Ad
+            Center(child: _buildBannerAd()),
+            
+            const SizedBox(height: 16),
+            
             // Header information
             Card(
               elevation: 2,
@@ -223,6 +313,16 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
                       'Calculation method: Shoelace Formula',
                       style: TextStyle(color: textColor),
                     ),
+                    const SizedBox(height: 8),
+                    if (widget.features.length >= 3)
+                      Text(
+                        'Double tap KML icon to export with area details',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.blue[700],
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -494,13 +594,16 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
                           children: [
                             Row(
                               children: [
-                                Icon(Icons.map, color: Colors.green[800]),
+                                Icon(
+                                  Icons.map,
+                                  color: _isExportingKML ? Colors.grey : Colors.green[800],
+                                ),
                                 const SizedBox(width: 8),
                                 Text(
                                   'Export to Google Earth',
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.green[800],
+                                    color: _isExportingKML ? Colors.grey : Colors.green[800],
                                     fontSize: 16,
                                   ),
                                 ),
@@ -510,7 +613,7 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
                             Text(
                               'Generate KML file with polygon area and point details for Google Earth, QGIS, or other GIS software',
                               style: TextStyle(
-                                color: Colors.green[700],
+                                color: _isExportingKML ? Colors.grey : Colors.green[700],
                                 fontSize: 12,
                               ),
                             ),
@@ -518,13 +621,27 @@ class _AreaCalculationPageState extends State<AreaCalculationPage> {
                             SizedBox(
                               width: double.infinity,
                               child: ElevatedButton.icon(
-                                onPressed: _showKMLExportDialog,
-                                icon: const Icon(Icons.map_outlined),
-                                label: const Text('Export KML File'),
+                                onPressed: _isExportingKML ? null : _showKMLExportDialog,
+                                icon: _isExportingKML
+                                    ? const SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: Colors.white,
+                                        ),
+                                      )
+                                    : const Icon(Icons.map_outlined),
+                                label: _isExportingKML
+                                    ? const Text('Preparing KML...')
+                                    : const Text('Export KML File'),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.green[600],
+                                  backgroundColor: _isExportingKML
+                                      ? Colors.grey[400]
+                                      : Colors.green[600],
                                   foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(vertical: 12),
+                                  disabledBackgroundColor: Colors.grey[400],
                                 ),
                               ),
                             ),

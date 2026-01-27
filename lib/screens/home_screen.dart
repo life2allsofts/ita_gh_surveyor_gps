@@ -1,12 +1,12 @@
-// home_screen.dart - COMPLETE VERSION WITH INTERSTITIAL ADS
-
+// screens/home_screen.dart - UPDATED WITH COPY EMAIL DIALOG
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher.dart'; // Keep for other URLs
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:io';
 
@@ -399,6 +399,69 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  // ==================== CONTACT SUPPORT (UPDATED) ====================
+  
+  Future<void> _showContactSupportDialog() async {
+    final email = 'tettehapotey@gmail.com';
+    
+    await showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Contact Support'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('Please email us at:'),
+            const SizedBox(height: 10),
+            SelectableText(
+              email,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF3498DB),
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text('You can copy this email to your clipboard.'),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              _copyToClipboard(email);
+              Navigator.pop(context);
+              _showSnackBar('Email address copied to clipboard');
+            },
+            child: const Text('Copy Email'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _copyToClipboard(String text) async {
+    try {
+      await Clipboard.setData(ClipboardData(text: text));
+    } catch (e) {
+      print('Copy to clipboard error: $e');
+    }
+  }
+
+  void _showSnackBar(String message) {
+    if (!mounted) return;
+    
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        duration: const Duration(seconds: 3),
+      ),
+    );
+  }
+
   // ==================== UI WIDGETS ====================
 
   Widget _buildLogo(double logoSize) {
@@ -538,7 +601,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(width: 12),
                 Switch(
                   value: _isGridToGeo,
-                  onChanged: _handleToggleChange, // Updated to use new handler
+                  onChanged: _handleToggleChange,
                   activeThumbColor: AppColors.darkRed,
                   inactiveThumbColor: AppColors.lightGold,
                   activeTrackColor: AppColors.darkRed.withOpacity(0.3),
@@ -586,7 +649,12 @@ class _HomeScreenState extends State<HomeScreen> {
     return IconButton(
       icon: FaIcon(icon, size: 20),
       color: AppColors.darkRed,
-      onPressed: () => launchUrl(Uri.parse(url)),
+      onPressed: () async {
+        final uri = Uri.parse(url);
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri);
+        }
+      },
       padding: EdgeInsets.zero,
       constraints: const BoxConstraints(),
     );
@@ -608,7 +676,7 @@ class _HomeScreenState extends State<HomeScreen> {
           width: containerWidth,
           height: adHeight,
           alignment: Alignment.center,
-          margin: const EdgeInsets.only(bottom: 16), // Added spacing
+          margin: const EdgeInsets.only(bottom: 16),
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey[300]!),
             borderRadius: BorderRadius.circular(4),
@@ -617,23 +685,6 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       },
     );
-  }
-
-  Future<void> _launchEmail(String email) async {
-    final Uri emailLaunchUri = Uri(
-      scheme: 'mailto',
-      path: email,
-    );
-    
-    if (await canLaunch(emailLaunchUri.toString())) {
-      await launch(emailLaunchUri.toString());
-    } else {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not launch email client')),
-        );
-      }
-    }
   }
 
   @override
@@ -667,7 +718,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) =>  FAQScreen(),
+                      builder: (_) => FAQScreen(),
                     ),
                   );
                   break;
@@ -683,12 +734,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) =>  TermsScreen(),
+                      builder: (_) => TermsScreen(),
                     ),
                   );
                   break;
                 case 'contact':
-                  _launchEmail('tettehapotey@gmail.com');
+                  _showContactSupportDialog(); // UPDATED: Show dialog instead of launching email
                   break;
               }
             },

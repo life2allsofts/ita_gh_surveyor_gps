@@ -234,6 +234,10 @@
 			<string>3qcr597p9d.skadnetwork</string>
 		</dict>
 	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+    <string>mailto</string>
+	</array>
 	
 	<!-- For App Tracking Transparency (iOS 14+) -->
 	<key>NSUserTrackingUsageDescription</key>

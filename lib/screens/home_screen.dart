@@ -645,7 +645,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildCompactSocialIcon(IconData icon, String url) {
+  Widget _buildCompactSocialIcon(FaIconData icon, String url) {
     return IconButton(
       icon: FaIcon(icon, size: 20),
       color: AppColors.darkRed,

@@ -8,8 +8,8 @@
 
 *Version 1.5.0 - Complete Office-to-Field-to-GIS Surveying Workflow*
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.19-blue.svg)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.3-blue.svg)](https://dart.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-blue.svg)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.8%2B-blue.svg)](https://dart.dev)
 [![Professional](https://img.shields.io/badge/GhIS-Certified-red.svg)](https://ghis.com.gh)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-1.5.0-brightgreen.svg)](https://github.com/life2allsofts/ita_gh_surveyor_gps/releases/tag/v1.5.0)
@@ -161,7 +161,7 @@ v1.5.0: share_plus + file_picker + KML Service (GIS Export)
 ## 📱 Installation & Quick Start
 
 ### Requirements:
-- Flutter SDK 3.19.0+
+- Flutter SDK with Dart 3.8.1 or newer (see `pubspec.yaml`)
 - Android/iOS device with GPS
 - Google Maps API key (optional, for external navigation)
 - Storage permissions (for KML export)

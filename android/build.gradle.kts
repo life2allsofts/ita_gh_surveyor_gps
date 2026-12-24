@@ -1,20 +1,7 @@
 import org.gradle.api.tasks.Delete
 
-buildscript {
-    // Use double quotes for strings in .kts files
-    val kotlinVersion = "1.7.10"
-    
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath("com.android.tools.build:gradle:8.11.1")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
-        classpath("com.google.gms:google-services:4.3.15") // Google Services plugin
-    }
-}
+// Plugin versions are declared centrally in settings.gradle.kts.
+// Do NOT add a second buildscript classpath for AGP or Kotlin here.
 
 allprojects {
     repositories {
@@ -23,16 +10,13 @@ allprojects {
     }
 }
 
-// Optional: Custom build directory configuration
-val newBuildDir: File = rootProject.layout.buildDirectory.dir("../../build").get().asFile
+val newBuildDir: Directory =
+    rootProject.layout.buildDirectory.dir("../../build").get()
 rootProject.layout.buildDirectory.set(newBuildDir)
 
 subprojects {
-    val newSubprojectBuildDir: File = File(newBuildDir, project.name)
+    val newSubprojectBuildDir = newBuildDir.dir(project.name)
     project.layout.buildDirectory.set(newSubprojectBuildDir)
-}
-
-subprojects {
     project.evaluationDependsOn(":app")
 }
 
